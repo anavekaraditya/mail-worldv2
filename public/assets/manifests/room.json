@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "0.1.0",
+  "coordinateSystem": "isometric-world",
+  "texturePolicy": "retina-master",
+  "sliceManifests": [
+    "/assets/slices/room-kit/manifest.json",
+    "/assets/slices/furniture-kit/manifest.json",
+    "/assets/slices/mail-states/manifest.json"
+  ],
+  "atlases": [
+    { "id": "room_kit", "source": "/assets/mailroom-room-kit-atlas.png", "status": "needs-slicing" },
+    { "id": "geometry_variants", "source": "/assets/mailroom-geometry-variants-atlas.png", "status": "needs-slicing" },
+    { "id": "furniture_kit", "source": "/assets/mailroom-furniture-kit-atlas.png", "status": "needs-slicing" },
+    { "id": "mail_states", "source": "/assets/mailroom-mail-states-atlas.png", "status": "needs-slicing" },
+    { "id": "interaction_effects", "source": "/assets/mailroom-interaction-effects-atlas.png", "status": "needs-slicing" }
+  ],
+  "requiredSlices": [
+    "floor_platform", "wall_left", "wall_right", "window", "door", "threshold_mat", "whiteboard", "bookcase", "coat_rack", "wall_lamp",
+    "desk_manager", "desk_finance", "desk_calendar", "desk_tasks", "desk_applications", "desk_user", "meeting_table", "chair", "mail_cart", "filing_cabinet",
+    "inbox_tray", "mail_stack", "envelope", "paper", "receipt", "invoice", "meeting_invite", "application_packet", "payment_notice",
+    "walk_marker", "selection_ring", "handoff_trail", "attention_bubble", "urgent_marker", "success_burst", "sync_effect"
+  ],
+  "runtimeRules": {
+    "sortKey": "worldY",
+    "foregroundOccluders": ["front_wall_fascia", "front_platform_edge", "foreground_furniture"],
+    "interactionHotspots": ["door_drop_zone", "manager_desk", "specialist_desks", "user_home_base", "meeting_table"],
+    "allSlicesRequire": ["stableId", "rect", "pivot", "logicalSize", "collision", "occludes"]
+  }
+}

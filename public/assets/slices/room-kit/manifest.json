@@ -1,0 +1,250 @@
+{
+  "schemaVersion": "0.1.0",
+  "group": "room-kit",
+  "source": "/assets/mailroom-room-kit-atlas.png",
+  "extraction": "connected-component-alpha",
+  "slices": [
+    {
+      "id": "room-kit_01",
+      "source": "/assets/mailroom-room-kit-atlas.png",
+      "slice": "/assets/slices/room-kit/room-kit-01.png",
+      "sourceRect": [
+        22,
+        40,
+        435,
+        324
+      ],
+      "trimmedSize": [
+        435,
+        324
+      ],
+      "sourceComponentArea": 73018,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "room-kit_02",
+      "source": "/assets/mailroom-room-kit-atlas.png",
+      "slice": "/assets/slices/room-kit/room-kit-02.png",
+      "sourceRect": [
+        496,
+        55,
+        419,
+        314
+      ],
+      "trimmedSize": [
+        419,
+        314
+      ],
+      "sourceComponentArea": 67981,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "room-kit_03",
+      "source": "/assets/mailroom-room-kit-atlas.png",
+      "slice": "/assets/slices/room-kit/room-kit-03.png",
+      "sourceRect": [
+        956,
+        141,
+        216,
+        186
+      ],
+      "trimmedSize": [
+        216,
+        186
+      ],
+      "sourceComponentArea": 21277,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "room-kit_04",
+      "source": "/assets/mailroom-room-kit-atlas.png",
+      "slice": "/assets/slices/room-kit/room-kit-04.png",
+      "sourceRect": [
+        49,
+        367,
+        335,
+        431
+      ],
+      "trimmedSize": [
+        335,
+        431
+      ],
+      "sourceComponentArea": 88114,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "room-kit_05",
+      "source": "/assets/mailroom-room-kit-atlas.png",
+      "slice": "/assets/slices/room-kit/room-kit-05.png",
+      "sourceRect": [
+        451,
+        381,
+        326,
+        422
+      ],
+      "trimmedSize": [
+        326,
+        422
+      ],
+      "sourceComponentArea": 83944,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "room-kit_06",
+      "source": "/assets/mailroom-room-kit-atlas.png",
+      "slice": "/assets/slices/room-kit/room-kit-06.png",
+      "sourceRect": [
+        861,
+        386,
+        328,
+        387
+      ],
+      "trimmedSize": [
+        328,
+        387
+      ],
+      "sourceComponentArea": 67470,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "room-kit_07",
+      "source": "/assets/mailroom-room-kit-atlas.png",
+      "slice": "/assets/slices/room-kit/room-kit-07.png",
+      "sourceRect": [
+        629,
+        780,
+        248,
+        457
+      ],
+      "trimmedSize": [
+        248,
+        457
+      ],
+      "sourceComponentArea": 85460,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "room-kit_08",
+      "source": "/assets/mailroom-room-kit-atlas.png",
+      "slice": "/assets/slices/room-kit/room-kit-08.png",
+      "sourceRect": [
+        50,
+        784,
+        204,
+        434
+      ],
+      "trimmedSize": [
+        204,
+        434
+      ],
+      "sourceComponentArea": 62081,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "room-kit_09",
+      "source": "/assets/mailroom-room-kit-atlas.png",
+      "slice": "/assets/slices/room-kit/room-kit-09.png",
+      "sourceRect": [
+        908,
+        822,
+        141,
+        397
+      ],
+      "trimmedSize": [
+        141,
+        397
+      ],
+      "sourceComponentArea": 17133,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "room-kit_10",
+      "source": "/assets/mailroom-room-kit-atlas.png",
+      "slice": "/assets/slices/room-kit/room-kit-10.png",
+      "sourceRect": [
+        315,
+        857,
+        268,
+        299
+      ],
+      "trimmedSize": [
+        268,
+        299
+      ],
+      "sourceComponentArea": 47797,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "room-kit_11",
+      "source": "/assets/mailroom-room-kit-atlas.png",
+      "slice": "/assets/slices/room-kit/room-kit-11.png",
+      "sourceRect": [
+        1077,
+        865,
+        113,
+        131
+      ],
+      "trimmedSize": [
+        113,
+        131
+      ],
+      "sourceComponentArea": 6510,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    }
+  ]
+}

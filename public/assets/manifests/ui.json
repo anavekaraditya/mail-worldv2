@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "0.1.0",
+  "status": "production-ready-vector-set",
+  "format": "SVG",
+  "colorSafe": true,
+  "assets": [
+    { "id": "mail_connected", "sprite": "/assets/ui/mailroom-status-icons.svg", "viewBox": "0 0 128 128", "state": "connected" },
+    { "id": "mail_syncing", "sprite": "/assets/ui/mailroom-status-icons.svg", "viewBox": "128 0 128 128", "state": "syncing" },
+    { "id": "mail_offline", "sprite": "/assets/ui/mailroom-status-icons.svg", "viewBox": "256 0 128 128", "state": "offline" },
+    { "id": "mail_error", "sprite": "/assets/ui/mailroom-status-icons.svg", "viewBox": "384 0 128 128", "state": "error" },
+    { "id": "gmail_connect_illustration", "sprite": "/assets/ui/mailroom-state-illustrations.svg", "viewBox": "0 0 192 192", "state": "permission_denied" },
+    { "id": "gmail_sync_illustration", "sprite": "/assets/ui/mailroom-state-illustrations.svg", "viewBox": "192 0 192 192", "state": "syncing" },
+    { "id": "gmail_offline_illustration", "sprite": "/assets/ui/mailroom-state-illustrations.svg", "viewBox": "384 0 192 192", "state": "offline" },
+    { "id": "gmail_error_illustration", "sprite": "/assets/ui/mailroom-state-illustrations.svg", "viewBox": "576 0 192 192", "state": "classification_failed" }
+  ],
+  "accessibility": { "requiresTextLabel": true, "statusCannotUseColorAlone": true, "reducedMotion": "static-frame" }
+}

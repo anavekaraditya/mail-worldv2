@@ -1,0 +1,458 @@
+client:
+  name: basic
+  file-system: device-agnostic
+tools: {}
+targets:
+  "MailroomMac-arm64-apple-macosx-debug.exe": ["<MailroomMac-arm64-apple-macosx-debug.exe>"]
+  "MailroomMac-arm64-apple-macosx-debug.module": ["<MailroomMac-arm64-apple-macosx-debug.module>"]
+  "PackageStructure": ["<PackageStructure>"]
+  "main": ["<MailroomMac-arm64-apple-macosx-debug.exe>","<MailroomMac-arm64-apple-macosx-debug.module>"]
+  "test": ["<MailroomMac-arm64-apple-macosx-debug.exe>","<MailroomMac-arm64-apple-macosx-debug.module>"]
+default: "main"
+nodes:
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac":
+    is-mutated: true
+commands:
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac-entitlement.plist":
+    tool: write-auxiliary-file
+    inputs: ["<entitlement-plist>","<com.apple.security.get-task-allow>"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac-entitlement.plist"]
+    description: "Write auxiliary file /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac-entitlement.plist"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/App.swift","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/ContentView.swift","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/GmailService.swift","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/MailroomScene.swift","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Models.swift","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/DerivedSources/resource_bundle_accessor.swift"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/sources"]
+    description: "Write auxiliary file /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/sources"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.product/Objects.LinkFileList":
+    tool: write-auxiliary-file
+    inputs: ["<link-file-list>","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/App.swift.o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/ContentView.swift.o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/GmailService.swift.o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/MailroomScene.swift.o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/Models.swift.o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/resource_bundle_accessor.swift.o"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.product/Objects.LinkFileList"]
+    description: "Write auxiliary file /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.product/Objects.LinkFileList"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/cleo-normalized.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/cleo-normalized.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/cleo-normalized.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/cleo-normalized.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/courier-normalized.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/courier-normalized.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/courier-normalized.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/courier-normalized.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/door.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/door.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/door.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/door.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/doormat.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/doormat.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/doormat.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/doormat.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/fin-normalized.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/fin-normalized.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/fin-normalized.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/fin-normalized.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/floorTile.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/floorTile.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/floorTile.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/floorTile.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-01.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-01.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-01.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-01.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-02.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-02.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-02.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-02.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-03.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-03.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-03.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-03.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-04.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-04.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-04.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-04.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-05.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-05.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-05.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-05.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-06.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-06.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-06.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-06.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-07.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-07.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-07.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-07.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-08.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-08.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-08.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-08.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-09.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-09.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-09.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-09.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-10.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-10.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-10.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-10.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-11.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-11.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-11.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-11.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-12.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-12.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-12.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-12.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-13.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-13.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-13.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-13.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-14.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-14.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-14.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-14.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-15.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-15.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-15.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-15.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-16.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-16.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-16.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-16.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-17.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-17.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-17.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-17.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-18.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-18.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-18.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-18.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-19.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-19.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-19.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-19.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-20.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-20.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-20.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-20.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/june-normalized.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/june-normalized.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/june-normalized.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/june-normalized.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-01.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-01.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-01.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-01.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-02.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-02.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-02.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-02.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-03.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-03.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-03.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-03.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-04.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-04.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-04.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-04.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-05.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-05.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-05.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-05.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-06.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-06.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-06.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-06.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-07.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-07.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-07.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-07.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-08.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-08.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-08.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-08.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-09.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-09.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-09.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-09.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-10.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-10.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-10.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-10.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-11.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-11.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-11.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-11.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-12.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-12.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-12.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-12.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-13.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-13.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-13.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-13.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-14.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-14.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-14.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-14.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-15.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-15.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-15.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-15.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-16.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-16.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-16.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-16.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mara-normalized.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/mara-normalized.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mara-normalized.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/mara-normalized.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-01.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-01.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-01.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-01.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-02.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-02.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-02.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-02.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-03.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-03.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-03.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-03.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-04.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-04.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-04.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-04.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-05.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-05.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-05.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-05.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-06.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-06.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-06.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-06.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-07.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-07.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-07.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-07.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-08-right.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-08-right.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-08-right.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-08-right.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-08.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-08.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-08.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-08.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-09.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-09.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-09.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-09.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-10.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-10.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-10.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-10.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-11.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-11.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-11.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-11.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/toby-normalized.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/toby-normalized.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/toby-normalized.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/toby-normalized.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/user_female-normalized.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/user_female-normalized.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/user_female-normalized.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/user_female-normalized.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/user_male-normalized.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/user_male-normalized.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/user_male-normalized.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/user_male-normalized.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/window.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/window.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/window.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/window.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/wood-floor-tile.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/wood-floor-tile.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/wood-floor-tile.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/wood-floor-tile.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/wood-floor-top-tile.png":
+    tool: copy-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/wood-floor-top-tile.png"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/wood-floor-top-tile.png"]
+    description: "Copying /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/wood-floor-top-tile.png"
+
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt":
+    tool: write-auxiliary-file
+    inputs: ["<swift-get-version>","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"]
+    always-out-of-date: "true"
+    description: "Write auxiliary file /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+
+  "<MailroomMac-arm64-apple-macosx-debug.exe>":
+    tool: phony
+    inputs: ["<MailroomMac-arm64-apple-macosx-debug.exe-CodeSigning>"]
+    outputs: ["<MailroomMac-arm64-apple-macosx-debug.exe>"]
+
+  "<MailroomMac-arm64-apple-macosx-debug.module>":
+    tool: phony
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/App.swift.o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/ContentView.swift.o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/GmailService.swift.o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/MailroomScene.swift.o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/Models.swift.o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/resource_bundle_accessor.swift.o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/Modules/MailroomMac.swiftmodule"]
+    outputs: ["<MailroomMac-arm64-apple-macosx-debug.module>"]
+
+  "C.MailroomMac-arm64-apple-macosx-debug.exe":
+    tool: shell
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/App.swift.o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/ContentView.swift.o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/GmailService.swift.o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/MailroomScene.swift.o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/Models.swift.o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/resource_bundle_accessor.swift.o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.product/Objects.LinkFileList"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac"]
+    description: "Linking ./.build/arm64-apple-macosx/debug/MailroomMac"
+    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","-L","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug","-o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac","-module-name","MailroomMac","-Xlinker","-no_warn_duplicate_libraries","-emit-executable","-Xlinker","-alias","-Xlinker","_MailroomMac_main","-Xlinker","_main","-Xlinker","-rpath","-Xlinker","@loader_path","@/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.product/Objects.LinkFileList","-Xlinker","-rpath","-Xlinker","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-6.2/macosx","-target","arm64-apple-macosx14.0","-Xlinker","-add_ast_path","-Xlinker","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/Modules/MailroomMac.swiftmodule","-plugin-path","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing","-sdk","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-I","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-L","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-g"]
+
+  "C.MailroomMac-arm64-apple-macosx-debug.exe-entitlements":
+    tool: shell
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac-entitlement.plist"]
+    outputs: ["<MailroomMac-arm64-apple-macosx-debug.exe-CodeSigning>"]
+    description: "Applying debug entitlements to ./.build/arm64-apple-macosx/debug/MailroomMac"
+    args: ["codesign","--force","--sign","-","--entitlements","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac-entitlement.plist","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac"]
+
+  "C.MailroomMac-arm64-apple-macosx-debug.module":
+    tool: shell
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/App.swift","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/ContentView.swift","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/GmailService.swift","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/MailroomScene.swift","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Models.swift","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/DerivedSources/resource_bundle_accessor.swift","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt","<MailroomMac-arm64-apple-macosx-debug.module-resources>","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/sources"]
+    outputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/App.swift.o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/ContentView.swift.o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/GmailService.swift.o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/MailroomScene.swift.o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/Models.swift.o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/resource_bundle_accessor.swift.o","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/Modules/MailroomMac.swiftmodule"]
+    description: "Compiling Swift Module 'MailroomMac' (6 sources)"
+    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","-module-name","MailroomMac","-emit-dependencies","-emit-module","-emit-module-path","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/Modules/MailroomMac.swiftmodule","-output-file-map","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/output-file-map.json","-incremental","-c","@/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/sources","-I","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/Modules","-target","arm64-apple-macosx14.0","-incremental","-enable-batch-mode","-serialize-diagnostics","-index-store-path","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/index/store","-Onone","-enable-testing","-j10","-DSWIFT_PACKAGE","-DDEBUG","-DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE","-module-cache-path","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/ModuleCache","-parseable-output","-Xfrontend","-entry-point-function-name","-Xfrontend","MailroomMac_main","-color-diagnostics","-swift-version","5","-plugin-path","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing","-sdk","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-I","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-L","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-g","-Xcc","-isysroot","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-Xcc","-fPIC","-Xcc","-g","-package-name","mailroommac"]
+
+  "MailroomMac-arm64-apple-macosx-debug.module-resources":
+    tool: phony
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/cleo-normalized.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/courier-normalized.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/fin-normalized.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/june-normalized.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mara-normalized.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/toby-normalized.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/user_female-normalized.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/user_male-normalized.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/door.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/doormat.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/floorTile.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-01.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-02.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-03.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-04.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-05.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-06.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-07.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-08.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-09.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-10.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-11.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-12.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-13.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-14.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-15.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-16.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-17.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-18.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-19.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/furniture-kit-20.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-01.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-02.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-03.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-04.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-05.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-06.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-07.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-08.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-09.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-10.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-11.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-12.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-13.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-14.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-15.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/mail-states-16.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-01.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-02.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-03.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-04.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-05.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-06.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-07.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-08-right.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-08.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-09.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-10.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/room-kit-11.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/window.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/wood-floor-tile.png","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac_MailroomMac.bundle/wood-floor-top-tile.png"]
+    outputs: ["<MailroomMac-arm64-apple-macosx-debug.module-resources>"]
+
+  "PackageStructure":
+    tool: package-structure-tool
+    inputs: ["/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Package.swift","/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Package.resolved"]
+    outputs: ["<PackageStructure>"]
+    description: "Planning build"
+    allow-missing-inputs: true
+

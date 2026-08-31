@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "0.1.0",
+  "coordinateSystem": "normalized-room-0-to-1",
+  "status": "authored-contract",
+  "units": "room-width-and-height fractions",
+  "playerRadius": 0.018,
+  "polygons": [
+    { "id": "wall_left", "type": "solid", "points": [[0.08,0.18],[0.49,0.03],[0.51,0.09],[0.11,0.29]] },
+    { "id": "wall_right", "type": "solid", "points": [[0.49,0.03],[0.92,0.19],[0.89,0.29],[0.51,0.09]] },
+    { "id": "bookcase", "type": "solid", "points": [[0.67,0.15],[0.84,0.21],[0.84,0.36],[0.67,0.30]] },
+    { "id": "window_module", "type": "solid", "points": [[0.12,0.28],[0.34,0.20],[0.36,0.31],[0.14,0.39]] },
+    { "id": "door_frame", "type": "solid", "points": [[0.84,0.39],[0.93,0.43],[0.93,0.59],[0.84,0.55]] },
+    { "id": "desk_manager", "type": "solid", "points": [[0.42,0.48],[0.61,0.54],[0.61,0.63],[0.42,0.57]] },
+    { "id": "desk_finance", "type": "solid", "points": [[0.68,0.48],[0.84,0.54],[0.84,0.62],[0.68,0.57]] },
+    { "id": "desk_calendar", "type": "solid", "points": [[0.19,0.46],[0.36,0.52],[0.36,0.61],[0.19,0.55]] },
+    { "id": "desk_tasks", "type": "solid", "points": [[0.54,0.66],[0.70,0.72],[0.70,0.80],[0.54,0.74]] },
+    { "id": "desk_applications", "type": "solid", "points": [[0.40,0.73],[0.54,0.78],[0.54,0.86],[0.40,0.81]] },
+    { "id": "desk_user", "type": "solid", "points": [[0.52,0.84],[0.65,0.89],[0.65,0.96],[0.52,0.91]] },
+    { "id": "meeting_table", "type": "solid", "points": [[0.22,0.65],[0.42,0.72],[0.42,0.83],[0.22,0.76]] },
+    { "id": "mail_cart", "type": "solid", "points": [[0.78,0.68],[0.87,0.71],[0.87,0.81],[0.78,0.78]] },
+    { "id": "coat_rack", "type": "solid", "points": [[0.24,0.80],[0.29,0.82],[0.29,0.94],[0.24,0.92]] }
+  ],
+  "doorway": { "id": "doorway", "type": "walkable", "points": [[0.85,0.53],[0.92,0.56],[0.92,0.65],[0.85,0.62]] },
+  "validation": { "requiresCameraCalibration": true, "allowDesignerTuning": true }
+}

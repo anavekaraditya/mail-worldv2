@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "0.1.0",
+  "status": "generated-prototype-pack",
+  "format": "WAV PCM16 mono 44.1kHz",
+  "mixing": { "masterDb": -6, "duckAmbienceOnCueDb": -8, "reducedAudio": "mute ambience and nonessential loops" },
+  "assets": [
+    { "id": "room_ambience", "file": "/assets/audio/room-ambience.wav", "loop": true, "suggestedDb": -22 },
+    { "id": "door_open", "file": "/assets/audio/door-open.wav", "loop": false, "suggestedDb": -12 },
+    { "id": "door_close", "file": "/assets/audio/door-close.wav", "loop": false, "suggestedDb": -14 },
+    { "id": "footstep_soft", "file": "/assets/audio/footstep-soft.wav", "loop": false, "suggestedDb": -20 },
+    { "id": "paper_shuffle", "file": "/assets/audio/paper-shuffle.wav", "loop": false, "suggestedDb": -18 },
+    { "id": "tray_drop", "file": "/assets/audio/tray-drop.wav", "loop": false, "suggestedDb": -16 },
+    { "id": "mail_handoff", "file": "/assets/audio/mail-handoff.wav", "loop": false, "suggestedDb": -18 },
+    { "id": "notification_soft", "file": "/assets/audio/notification-soft.wav", "loop": false, "suggestedDb": -16 },
+    { "id": "urgent_alert", "file": "/assets/audio/urgent-alert.wav", "loop": false, "suggestedDb": -14 },
+    { "id": "success_chime", "file": "/assets/audio/success-chime.wav", "loop": false, "suggestedDb": -16 },
+    { "id": "panel_open", "file": "/assets/audio/panel-open.wav", "loop": false, "suggestedDb": -22 }
+  ],
+  "productionNote": "Procedural prototype sounds; professionally mix or replace before commercial release."
+}

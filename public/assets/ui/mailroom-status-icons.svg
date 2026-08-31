@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="128" viewBox="0 0 512 128" fill="none">
+  <title>Mailroom status icon sprite</title>
+  <g stroke="#31463c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="8" y="8" width="112" height="112" rx="28" fill="#e8f1dc"/>
+    <path d="M35 58h58v36H35zM35 58l29 22 29-22" fill="#fff9e8"/>
+    <circle cx="94" cy="32" r="14" fill="#86c9a4"/><path d="m88 32 5 5 9-11"/>
+    <rect x="136" y="8" width="112" height="112" rx="28" fill="#fff3c8"/>
+    <path d="M192 31a30 30 0 1 0 26 15"/><path d="M218 30v18h-18"/>
+    <rect x="264" y="8" width="112" height="112" rx="28" fill="#e5f0f3"/>
+    <path d="M320 30v37"/><circle cx="320" cy="88" r="3" fill="#31463c"/>
+    <path d="M320 20a44 44 0 1 0 31 13"/><path d="M351 17v19h-19"/>
+    <rect x="392" y="8" width="112" height="112" rx="28" fill="#f9ddd7"/>
+    <path d="M448 29 476 80h-56z" fill="#f2a39a"/><path d="M448 48v16"/><circle cx="448" cy="73" r="2" fill="#31463c"/>
+  </g>
+</svg>

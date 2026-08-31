@@ -1,0 +1,448 @@
+{
+  "schemaVersion": "0.1.0",
+  "group": "furniture-kit",
+  "source": "/assets/mailroom-furniture-kit-atlas.png",
+  "extraction": "connected-component-alpha",
+  "slices": [
+    {
+      "id": "furniture-kit_01",
+      "source": "/assets/mailroom-furniture-kit-atlas.png",
+      "slice": "/assets/slices/furniture-kit/furniture-kit-01.png",
+      "sourceRect": [
+        0,
+        0,
+        302,
+        336
+      ],
+      "trimmedSize": [
+        302,
+        336
+      ],
+      "sourceComponentArea": 51046,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "furniture-kit_02",
+      "source": "/assets/mailroom-furniture-kit-atlas.png",
+      "slice": "/assets/slices/furniture-kit/furniture-kit-02.png",
+      "sourceRect": [
+        566,
+        5,
+        274,
+        324
+      ],
+      "trimmedSize": [
+        274,
+        324
+      ],
+      "sourceComponentArea": 48316,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "furniture-kit_03",
+      "source": "/assets/mailroom-furniture-kit-atlas.png",
+      "slice": "/assets/slices/furniture-kit/furniture-kit-03.png",
+      "sourceRect": [
+        840,
+        22,
+        281,
+        310
+      ],
+      "trimmedSize": [
+        281,
+        310
+      ],
+      "sourceComponentArea": 47953,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "furniture-kit_04",
+      "source": "/assets/mailroom-furniture-kit-atlas.png",
+      "slice": "/assets/slices/furniture-kit/furniture-kit-04.png",
+      "sourceRect": [
+        296,
+        30,
+        273,
+        297
+      ],
+      "trimmedSize": [
+        273,
+        297
+      ],
+      "sourceComponentArea": 41205,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "furniture-kit_05",
+      "source": "/assets/mailroom-furniture-kit-atlas.png",
+      "slice": "/assets/slices/furniture-kit/furniture-kit-05.png",
+      "sourceRect": [
+        298,
+        315,
+        295,
+        323
+      ],
+      "trimmedSize": [
+        295,
+        323
+      ],
+      "sourceComponentArea": 53956,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "furniture-kit_06",
+      "source": "/assets/mailroom-furniture-kit-atlas.png",
+      "slice": "/assets/slices/furniture-kit/furniture-kit-06.png",
+      "sourceRect": [
+        4,
+        328,
+        297,
+        309
+      ],
+      "trimmedSize": [
+        297,
+        309
+      ],
+      "sourceComponentArea": 52190,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "furniture-kit_07",
+      "source": "/assets/mailroom-furniture-kit-atlas.png",
+      "slice": "/assets/slices/furniture-kit/furniture-kit-07.png",
+      "sourceRect": [
+        597,
+        331,
+        192,
+        290
+      ],
+      "trimmedSize": [
+        192,
+        290
+      ],
+      "sourceComponentArea": 26865,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "furniture-kit_08",
+      "source": "/assets/mailroom-furniture-kit-atlas.png",
+      "slice": "/assets/slices/furniture-kit/furniture-kit-08.png",
+      "sourceRect": [
+        830,
+        340,
+        289,
+        291
+      ],
+      "trimmedSize": [
+        289,
+        291
+      ],
+      "sourceComponentArea": 50257,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "furniture-kit_09",
+      "source": "/assets/mailroom-furniture-kit-atlas.png",
+      "slice": "/assets/slices/furniture-kit/furniture-kit-09.png",
+      "sourceRect": [
+        349,
+        617,
+        179,
+        313
+      ],
+      "trimmedSize": [
+        179,
+        313
+      ],
+      "sourceComponentArea": 36107,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "furniture-kit_10",
+      "source": "/assets/mailroom-furniture-kit-atlas.png",
+      "slice": "/assets/slices/furniture-kit/furniture-kit-10.png",
+      "sourceRect": [
+        18,
+        631,
+        251,
+        313
+      ],
+      "trimmedSize": [
+        251,
+        313
+      ],
+      "sourceComponentArea": 45487,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "furniture-kit_11",
+      "source": "/assets/mailroom-furniture-kit-atlas.png",
+      "slice": "/assets/slices/furniture-kit/furniture-kit-11.png",
+      "sourceRect": [
+        595,
+        642,
+        189,
+        278
+      ],
+      "trimmedSize": [
+        189,
+        278
+      ],
+      "sourceComponentArea": 34870,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "furniture-kit_12",
+      "source": "/assets/mailroom-furniture-kit-atlas.png",
+      "slice": "/assets/slices/furniture-kit/furniture-kit-12.png",
+      "sourceRect": [
+        874,
+        656,
+        206,
+        272
+      ],
+      "trimmedSize": [
+        206,
+        272
+      ],
+      "sourceComponentArea": 35641,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "furniture-kit_13",
+      "source": "/assets/mailroom-furniture-kit-atlas.png",
+      "slice": "/assets/slices/furniture-kit/furniture-kit-13.png",
+      "sourceRect": [
+        885,
+        914,
+        194,
+        251
+      ],
+      "trimmedSize": [
+        194,
+        251
+      ],
+      "sourceComponentArea": 16984,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "furniture-kit_14",
+      "source": "/assets/mailroom-furniture-kit-atlas.png",
+      "slice": "/assets/slices/furniture-kit/furniture-kit-14.png",
+      "sourceRect": [
+        17,
+        929,
+        239,
+        192
+      ],
+      "trimmedSize": [
+        239,
+        192
+      ],
+      "sourceComponentArea": 25096,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "furniture-kit_15",
+      "source": "/assets/mailroom-furniture-kit-atlas.png",
+      "slice": "/assets/slices/furniture-kit/furniture-kit-15.png",
+      "sourceRect": [
+        318,
+        932,
+        252,
+        221
+      ],
+      "trimmedSize": [
+        252,
+        221
+      ],
+      "sourceComponentArea": 30405,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "furniture-kit_16",
+      "source": "/assets/mailroom-furniture-kit-atlas.png",
+      "slice": "/assets/slices/furniture-kit/furniture-kit-16.png",
+      "sourceRect": [
+        643,
+        953,
+        183,
+        184
+      ],
+      "trimmedSize": [
+        183,
+        184
+      ],
+      "sourceComponentArea": 18577,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "furniture-kit_17",
+      "source": "/assets/mailroom-furniture-kit-atlas.png",
+      "slice": "/assets/slices/furniture-kit/furniture-kit-17.png",
+      "sourceRect": [
+        336,
+        1136,
+        211,
+        246
+      ],
+      "trimmedSize": [
+        211,
+        246
+      ],
+      "sourceComponentArea": 30454,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "furniture-kit_18",
+      "source": "/assets/mailroom-furniture-kit-atlas.png",
+      "slice": "/assets/slices/furniture-kit/furniture-kit-18.png",
+      "sourceRect": [
+        611,
+        1139,
+        161,
+        247
+      ],
+      "trimmedSize": [
+        161,
+        247
+      ],
+      "sourceComponentArea": 19481,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "furniture-kit_19",
+      "source": "/assets/mailroom-furniture-kit-atlas.png",
+      "slice": "/assets/slices/furniture-kit/furniture-kit-19.png",
+      "sourceRect": [
+        854,
+        1155,
+        241,
+        238
+      ],
+      "trimmedSize": [
+        241,
+        238
+      ],
+      "sourceComponentArea": 30168,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "furniture-kit_20",
+      "source": "/assets/mailroom-furniture-kit-atlas.png",
+      "slice": "/assets/slices/furniture-kit/furniture-kit-20.png",
+      "sourceRect": [
+        1,
+        1195,
+        289,
+        186
+      ],
+      "trimmedSize": [
+        289,
+        186
+      ],
+      "sourceComponentArea": 23474,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    }
+  ]
+}

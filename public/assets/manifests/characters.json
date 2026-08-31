@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "0.1.0",
+  "coordinateSystem": "top-left-pixels",
+  "anchor": "feet-center",
+  "sourcePolicy": "retina-master",
+  "normalizationRequired": true,
+  "runtimeOutput": "/assets/characters-normalized/manifest.json",
+  "normalizationContract": {
+    "columns": 8,
+    "rowsPerState": 1,
+    "logicalCell": { "width": 192, "height": 192 },
+    "masterCell": { "width": 384, "height": 384 },
+    "pivot": { "x": 0.5, "y": 0.92 },
+    "transparentPadding": 24,
+    "states": ["idle", "walk_front", "walk_back", "work", "receive", "handoff", "attention", "success"]
+  },
+  "characters": [
+    { "id": "mara", "role": "manager", "displayName": "Mara", "source": "/assets/characters/mara-production-sheet.png", "sourceSize": [1182, 1330], "status": "needs-normalization", "accessory": "coral cardigan + tablet", "workLoop": "sort_read_route" },
+    { "id": "fin", "role": "payments", "displayName": "Fin", "source": "/assets/characters/fin-production-sheet.png", "sourceSize": [1233, 1275], "status": "needs-normalization", "accessory": "mustard sweater + lanyard + coffee", "workLoop": "inspect_calculate_file" },
+    { "id": "cleo", "role": "scheduling", "displayName": "Cleo", "source": "/assets/characters/cleo-production-sheet.png", "sourceSize": [1448, 1086], "status": "needs-normalization", "accessory": "teal top + calendar folder", "workLoop": "check_calendar_pin_invite" },
+    { "id": "toby", "role": "todos", "displayName": "Toby", "source": "/assets/characters/toby-production-sheet.png", "sourceSize": [1448, 1086], "status": "needs-normalization", "accessory": "lavender sweater + glasses + checklist", "workLoop": "write_check_stack" },
+    { "id": "june", "role": "applications", "displayName": "June", "source": "/assets/characters/june-production-sheet.png", "sourceSize": [1448, 1086], "status": "needs-normalization", "accessory": "sage jacket + slim laptop", "workLoop": "read_application_mark_response" },
+    { "id": "courier", "role": "delivery", "displayName": "Courier", "source": "/assets/characters/courier-production-sheet.png", "sourceSize": [1536, 1024], "status": "needs-normalization", "accessory": "blue uniform + cap + satchel + envelope", "workLoop": "enter_present_exit" },
+    { "id": "user_male", "role": "user", "displayName": "User (male)", "source": "/assets/characters/user-male-production-sheet.png", "sourceSize": [1536, 1024], "status": "needs-normalization", "accessory": "navy sweater + laptop", "workLoop": "walk_greet_inspect" },
+    { "id": "user_female", "role": "user", "displayName": "User (female)", "source": "/assets/characters/user-female-production-sheet.png", "sourceSize": [1536, 1024], "status": "needs-normalization", "accessory": "coral top + laptop", "workLoop": "walk_greet_inspect" }
+  ]
+}

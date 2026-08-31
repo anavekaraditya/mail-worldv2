@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "0.1.0",
+  "product": "mailroom",
+  "platform": "macOS desktop",
+  "defaultRoster": ["mara", "fin", "cleo", "toby", "june", "courier"],
+  "onboardingAvatars": ["user_male", "user_female"],
+  "referencesOnly": [
+    "/assets/mailroom-office.png",
+    "/assets/mailroom-props-atlas.png",
+    "/assets/mailroom-characters-sprite-atlas.png"
+  ],
+  "productionManifests": [
+    "/assets/manifests/characters.json",
+    "/assets/characters-normalized/manifest.json",
+    "/assets/manifests/room.json",
+    "/assets/manifests/depth-map.json",
+    "/assets/manifests/collision-polygons.json",
+    "/assets/manifests/occlusion-masks.json",
+    "/assets/manifests/content-fixtures.json",
+    "/assets/manifests/semantic-slice-map.json",
+    "/assets/slices/room-kit/manifest.json",
+    "/assets/slices/furniture-kit/manifest.json",
+    "/assets/slices/mail-states/manifest.json"
+    ,"/assets/manifests/ui.json",
+    "/assets/manifests/content-fixtures.sample.json",
+    "/assets/manifests/audio.json",
+    "/assets/manifests/floor-tiles.json"
+  ],
+  "missingPackages": [],
+  "qa": {
+    "alphaRequired": true,
+    "retinaRequired": true,
+    "bakedTextForbidden": true,
+    "manualCroppingForbidden": true,
+    "status": "normalized-character-atlas-ready"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "0.1.0",
+  "coordinateSystem": "normalized-room-0-to-1",
+  "status": "design-contract",
+  "walkablePolygon": [[0.10,0.74],[0.22,0.56],[0.50,0.42],[0.83,0.55],[0.93,0.75],[0.72,0.92],[0.34,0.96]],
+  "obstacles": [
+    { "id": "manager_desk", "rect": [0.42,0.47,0.20,0.13], "clearance": 0.025 },
+    { "id": "left_desk", "rect": [0.18,0.47,0.18,0.13], "clearance": 0.02 },
+    { "id": "right_desk", "rect": [0.69,0.48,0.17,0.13], "clearance": 0.02 },
+    { "id": "meeting_table", "rect": [0.23,0.66,0.22,0.16], "clearance": 0.03 },
+    { "id": "mail_cart", "rect": [0.82,0.68,0.08,0.09], "clearance": 0.02 },
+    { "id": "bookcase", "rect": [0.67,0.16,0.20,0.18], "clearance": 0.02 }
+  ],
+  "hotspots": [
+    { "id": "door_drop_zone", "point": [0.86,0.57], "radius": 0.05, "action": "receive_delivery" },
+    { "id": "manager_desk", "point": [0.50,0.54], "radius": 0.07, "action": "inspect_manager_summary" },
+    { "id": "specialist_desks", "points": [[0.27,0.53],[0.75,0.55],[0.38,0.78],[0.59,0.75]], "radius": 0.06, "action": "inspect_category" },
+    { "id": "user_home_base", "point": [0.54,0.86], "radius": 0.06, "action": "open_focus" }
+  ],
+  "depthBands": [
+    { "id": "back", "yMax": 0.45 },
+    { "id": "middle", "yMax": 0.70 },
+    { "id": "front", "yMax": 1.0 }
+  ],
+  "occluders": ["front_platform_edge", "foreground_chairs", "foreground_plants", "front_wall_fascia"]
+}

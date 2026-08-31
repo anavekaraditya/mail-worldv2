@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "0.1.0",
+  "coordinateSystem": "normalized-room-0-to-1",
+  "status": "authored-contract",
+  "rules": {
+    "sortCharactersBy": "feetY",
+    "sortPropsBy": "pivotY",
+    "maskOrder": "after-world-before-ui",
+    "uiAlwaysOnTop": true
+  },
+  "masks": [
+    { "id": "back_wall_occluder", "layer": 10, "points": [[0.08,0.18],[0.92,0.19],[0.89,0.31],[0.11,0.30]] },
+    { "id": "front_platform_edge", "layer": 80, "points": [[0.09,0.76],[0.34,0.96],[0.72,0.92],[0.94,0.75],[0.93,0.84],[0.70,1.0],[0.33,1.0],[0.09,0.84]] },
+    { "id": "manager_desk_front", "layer": 60, "points": [[0.42,0.55],[0.61,0.61],[0.61,0.66],[0.42,0.60]] },
+    { "id": "left_desk_front", "layer": 55, "points": [[0.19,0.53],[0.36,0.59],[0.36,0.64],[0.19,0.58]] },
+    { "id": "right_desk_front", "layer": 55, "points": [[0.68,0.55],[0.84,0.61],[0.84,0.66],[0.68,0.60]] },
+    { "id": "meeting_table_front", "layer": 65, "points": [[0.22,0.73],[0.42,0.80],[0.42,0.85],[0.22,0.78]] },
+    { "id": "foreground_chairs", "layer": 70, "points": [[0.23,0.77],[0.31,0.80],[0.31,0.88],[0.23,0.85],[0.40,0.82],[0.48,0.85],[0.48,0.93],[0.40,0.90]] },
+    { "id": "foreground_plants", "layer": 72, "points": [[0.29,0.88],[0.36,0.90],[0.36,0.98],[0.29,0.96]] }
+  ],
+  "debug": { "showMasks": false, "showCollisionPolygons": false, "showHotspots": false }
+}

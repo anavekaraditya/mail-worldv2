@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "0.1.0",
+  "status": "to-create",
+  "categories": ["payments", "scheduling", "applications", "todos", "urgent", "general"],
+  "messageShape": {
+    "id": "stable string",
+    "threadId": "stable string",
+    "category": "enum",
+    "sender": { "name": "string", "email": "string", "avatar": "url-or-initials" },
+    "subject": "string",
+    "receivedAt": "ISO-8601",
+    "labels": ["string"],
+    "hasAttachments": "boolean",
+    "summary": { "what": "string", "whyItMatters": "string", "nextAction": "string", "dueDate": "ISO-8601-or-null", "confidence": "0-to-1" },
+    "privacy": { "bodyVisible": "boolean", "redacted": "boolean" }
+  },
+  "requiredStates": ["empty", "loading", "connected", "syncing", "offline", "permission_denied", "classification_failed", "urgent", "completed"]
+}

@@ -1,0 +1,6682 @@
+{
+  "schemaVersion": "0.1.0",
+  "cell": [
+    256,
+    256
+  ],
+  "columns": 8,
+  "states": [
+    "walk_front",
+    "walk_back",
+    "idle",
+    "work",
+    "interaction",
+    "attention"
+  ],
+  "characters": [
+    {
+      "id": "mara",
+      "source": "/assets/characters/mara-production-sheet.png",
+      "normalized": "/assets/characters-normalized/mara-normalized.png",
+      "sourceGrid": {
+        "columns": 7,
+        "validColumns": 7,
+        "rows": 6
+      },
+      "normalizedSize": [
+        2048,
+        1536
+      ],
+      "status": "normalized-padded",
+      "frames": [
+        {
+          "name": "walk_front_00",
+          "state": "walk_front",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "walk_front_01",
+          "state": "walk_front",
+          "frame": 1,
+          "rect": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "walk_front_02",
+          "state": "walk_front",
+          "frame": 2,
+          "rect": [
+            512,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "walk_front_03",
+          "state": "walk_front",
+          "frame": 3,
+          "rect": [
+            768,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "walk_front_04",
+          "state": "walk_front",
+          "frame": 4,
+          "rect": [
+            1024,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "walk_front_05",
+          "state": "walk_front",
+          "frame": 5,
+          "rect": [
+            1280,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "walk_front_06",
+          "state": "walk_front",
+          "frame": 6,
+          "rect": [
+            1536,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "walk_front_07",
+          "state": "walk_front",
+          "frame": 7,
+          "rect": [
+            1792,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "walk_back_00",
+          "state": "walk_back",
+          "frame": 0,
+          "rect": [
+            0,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "walk_back_01",
+          "state": "walk_back",
+          "frame": 1,
+          "rect": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "walk_back_02",
+          "state": "walk_back",
+          "frame": 2,
+          "rect": [
+            512,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "walk_back_03",
+          "state": "walk_back",
+          "frame": 3,
+          "rect": [
+            768,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "walk_back_04",
+          "state": "walk_back",
+          "frame": 4,
+          "rect": [
+            1024,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "walk_back_05",
+          "state": "walk_back",
+          "frame": 5,
+          "rect": [
+            1280,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "walk_back_06",
+          "state": "walk_back",
+          "frame": 6,
+          "rect": [
+            1536,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "walk_back_07",
+          "state": "walk_back",
+          "frame": 7,
+          "rect": [
+            1792,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "idle_00",
+          "state": "idle",
+          "frame": 0,
+          "rect": [
+            0,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "idle_01",
+          "state": "idle",
+          "frame": 1,
+          "rect": [
+            256,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "idle_02",
+          "state": "idle",
+          "frame": 2,
+          "rect": [
+            512,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "idle_03",
+          "state": "idle",
+          "frame": 3,
+          "rect": [
+            768,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "idle_04",
+          "state": "idle",
+          "frame": 4,
+          "rect": [
+            1024,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "idle_05",
+          "state": "idle",
+          "frame": 5,
+          "rect": [
+            1280,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "idle_06",
+          "state": "idle",
+          "frame": 6,
+          "rect": [
+            1536,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "idle_07",
+          "state": "idle",
+          "frame": 7,
+          "rect": [
+            1792,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "work_00",
+          "state": "work",
+          "frame": 0,
+          "rect": [
+            0,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "work_01",
+          "state": "work",
+          "frame": 1,
+          "rect": [
+            256,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "work_02",
+          "state": "work",
+          "frame": 2,
+          "rect": [
+            512,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "work_03",
+          "state": "work",
+          "frame": 3,
+          "rect": [
+            768,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "work_04",
+          "state": "work",
+          "frame": 4,
+          "rect": [
+            1024,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "work_05",
+          "state": "work",
+          "frame": 5,
+          "rect": [
+            1280,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "work_06",
+          "state": "work",
+          "frame": 6,
+          "rect": [
+            1536,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "work_07",
+          "state": "work",
+          "frame": 7,
+          "rect": [
+            1792,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "interaction_00",
+          "state": "interaction",
+          "frame": 0,
+          "rect": [
+            0,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "interaction_01",
+          "state": "interaction",
+          "frame": 1,
+          "rect": [
+            256,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "interaction_02",
+          "state": "interaction",
+          "frame": 2,
+          "rect": [
+            512,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "interaction_03",
+          "state": "interaction",
+          "frame": 3,
+          "rect": [
+            768,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "interaction_04",
+          "state": "interaction",
+          "frame": 4,
+          "rect": [
+            1024,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "interaction_05",
+          "state": "interaction",
+          "frame": 5,
+          "rect": [
+            1280,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "interaction_06",
+          "state": "interaction",
+          "frame": 6,
+          "rect": [
+            1536,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "interaction_07",
+          "state": "interaction",
+          "frame": 7,
+          "rect": [
+            1792,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "attention_00",
+          "state": "attention",
+          "frame": 0,
+          "rect": [
+            0,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "attention_01",
+          "state": "attention",
+          "frame": 1,
+          "rect": [
+            256,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "attention_02",
+          "state": "attention",
+          "frame": 2,
+          "rect": [
+            512,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "attention_03",
+          "state": "attention",
+          "frame": 3,
+          "rect": [
+            768,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "attention_04",
+          "state": "attention",
+          "frame": 4,
+          "rect": [
+            1024,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "attention_05",
+          "state": "attention",
+          "frame": 5,
+          "rect": [
+            1280,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "attention_06",
+          "state": "attention",
+          "frame": 6,
+          "rect": [
+            1536,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "attention_07",
+          "state": "attention",
+          "frame": 7,
+          "rect": [
+            1792,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        }
+      ]
+    },
+    {
+      "id": "fin",
+      "source": "/assets/characters/fin-production-sheet.png",
+      "normalized": "/assets/characters-normalized/fin-normalized.png",
+      "sourceGrid": {
+        "columns": 7,
+        "validColumns": 7,
+        "rows": 6
+      },
+      "normalizedSize": [
+        2048,
+        1536
+      ],
+      "status": "normalized-padded",
+      "frames": [
+        {
+          "name": "walk_front_00",
+          "state": "walk_front",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "walk_front_01",
+          "state": "walk_front",
+          "frame": 1,
+          "rect": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "walk_front_02",
+          "state": "walk_front",
+          "frame": 2,
+          "rect": [
+            512,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "walk_front_03",
+          "state": "walk_front",
+          "frame": 3,
+          "rect": [
+            768,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "walk_front_04",
+          "state": "walk_front",
+          "frame": 4,
+          "rect": [
+            1024,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "walk_front_05",
+          "state": "walk_front",
+          "frame": 5,
+          "rect": [
+            1280,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "walk_front_06",
+          "state": "walk_front",
+          "frame": 6,
+          "rect": [
+            1536,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "walk_front_07",
+          "state": "walk_front",
+          "frame": 7,
+          "rect": [
+            1792,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "walk_back_00",
+          "state": "walk_back",
+          "frame": 0,
+          "rect": [
+            0,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "walk_back_01",
+          "state": "walk_back",
+          "frame": 1,
+          "rect": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "walk_back_02",
+          "state": "walk_back",
+          "frame": 2,
+          "rect": [
+            512,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "walk_back_03",
+          "state": "walk_back",
+          "frame": 3,
+          "rect": [
+            768,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "walk_back_04",
+          "state": "walk_back",
+          "frame": 4,
+          "rect": [
+            1024,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "walk_back_05",
+          "state": "walk_back",
+          "frame": 5,
+          "rect": [
+            1280,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "walk_back_06",
+          "state": "walk_back",
+          "frame": 6,
+          "rect": [
+            1536,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "walk_back_07",
+          "state": "walk_back",
+          "frame": 7,
+          "rect": [
+            1792,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "idle_00",
+          "state": "idle",
+          "frame": 0,
+          "rect": [
+            0,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "idle_01",
+          "state": "idle",
+          "frame": 1,
+          "rect": [
+            256,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "idle_02",
+          "state": "idle",
+          "frame": 2,
+          "rect": [
+            512,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "idle_03",
+          "state": "idle",
+          "frame": 3,
+          "rect": [
+            768,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "idle_04",
+          "state": "idle",
+          "frame": 4,
+          "rect": [
+            1024,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "idle_05",
+          "state": "idle",
+          "frame": 5,
+          "rect": [
+            1280,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "idle_06",
+          "state": "idle",
+          "frame": 6,
+          "rect": [
+            1536,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "idle_07",
+          "state": "idle",
+          "frame": 7,
+          "rect": [
+            1792,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "work_00",
+          "state": "work",
+          "frame": 0,
+          "rect": [
+            0,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "work_01",
+          "state": "work",
+          "frame": 1,
+          "rect": [
+            256,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "work_02",
+          "state": "work",
+          "frame": 2,
+          "rect": [
+            512,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "work_03",
+          "state": "work",
+          "frame": 3,
+          "rect": [
+            768,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "work_04",
+          "state": "work",
+          "frame": 4,
+          "rect": [
+            1024,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "work_05",
+          "state": "work",
+          "frame": 5,
+          "rect": [
+            1280,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "work_06",
+          "state": "work",
+          "frame": 6,
+          "rect": [
+            1536,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "work_07",
+          "state": "work",
+          "frame": 7,
+          "rect": [
+            1792,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "interaction_00",
+          "state": "interaction",
+          "frame": 0,
+          "rect": [
+            0,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "interaction_01",
+          "state": "interaction",
+          "frame": 1,
+          "rect": [
+            256,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "interaction_02",
+          "state": "interaction",
+          "frame": 2,
+          "rect": [
+            512,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "interaction_03",
+          "state": "interaction",
+          "frame": 3,
+          "rect": [
+            768,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "interaction_04",
+          "state": "interaction",
+          "frame": 4,
+          "rect": [
+            1024,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "interaction_05",
+          "state": "interaction",
+          "frame": 5,
+          "rect": [
+            1280,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "interaction_06",
+          "state": "interaction",
+          "frame": 6,
+          "rect": [
+            1536,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "interaction_07",
+          "state": "interaction",
+          "frame": 7,
+          "rect": [
+            1792,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "attention_00",
+          "state": "attention",
+          "frame": 0,
+          "rect": [
+            0,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "attention_01",
+          "state": "attention",
+          "frame": 1,
+          "rect": [
+            256,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "attention_02",
+          "state": "attention",
+          "frame": 2,
+          "rect": [
+            512,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "attention_03",
+          "state": "attention",
+          "frame": 3,
+          "rect": [
+            768,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "attention_04",
+          "state": "attention",
+          "frame": 4,
+          "rect": [
+            1024,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "attention_05",
+          "state": "attention",
+          "frame": 5,
+          "rect": [
+            1280,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "attention_06",
+          "state": "attention",
+          "frame": 6,
+          "rect": [
+            1536,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "attention_07",
+          "state": "attention",
+          "frame": 7,
+          "rect": [
+            1792,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        }
+      ]
+    },
+    {
+      "id": "cleo",
+      "source": "/assets/characters/cleo-production-sheet.png",
+      "normalized": "/assets/characters-normalized/cleo-normalized.png",
+      "sourceGrid": {
+        "columns": 7,
+        "validColumns": 7,
+        "rows": 6
+      },
+      "normalizedSize": [
+        2048,
+        1536
+      ],
+      "status": "normalized-padded",
+      "frames": [
+        {
+          "name": "walk_front_00",
+          "state": "walk_front",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "walk_front_01",
+          "state": "walk_front",
+          "frame": 1,
+          "rect": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "walk_front_02",
+          "state": "walk_front",
+          "frame": 2,
+          "rect": [
+            512,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "walk_front_03",
+          "state": "walk_front",
+          "frame": 3,
+          "rect": [
+            768,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "walk_front_04",
+          "state": "walk_front",
+          "frame": 4,
+          "rect": [
+            1024,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "walk_front_05",
+          "state": "walk_front",
+          "frame": 5,
+          "rect": [
+            1280,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "walk_front_06",
+          "state": "walk_front",
+          "frame": 6,
+          "rect": [
+            1536,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "walk_front_07",
+          "state": "walk_front",
+          "frame": 7,
+          "rect": [
+            1792,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "walk_back_00",
+          "state": "walk_back",
+          "frame": 0,
+          "rect": [
+            0,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "walk_back_01",
+          "state": "walk_back",
+          "frame": 1,
+          "rect": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "walk_back_02",
+          "state": "walk_back",
+          "frame": 2,
+          "rect": [
+            512,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "walk_back_03",
+          "state": "walk_back",
+          "frame": 3,
+          "rect": [
+            768,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "walk_back_04",
+          "state": "walk_back",
+          "frame": 4,
+          "rect": [
+            1024,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "walk_back_05",
+          "state": "walk_back",
+          "frame": 5,
+          "rect": [
+            1280,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "walk_back_06",
+          "state": "walk_back",
+          "frame": 6,
+          "rect": [
+            1536,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "walk_back_07",
+          "state": "walk_back",
+          "frame": 7,
+          "rect": [
+            1792,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "idle_00",
+          "state": "idle",
+          "frame": 0,
+          "rect": [
+            0,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "idle_01",
+          "state": "idle",
+          "frame": 1,
+          "rect": [
+            256,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "idle_02",
+          "state": "idle",
+          "frame": 2,
+          "rect": [
+            512,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "idle_03",
+          "state": "idle",
+          "frame": 3,
+          "rect": [
+            768,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "idle_04",
+          "state": "idle",
+          "frame": 4,
+          "rect": [
+            1024,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "idle_05",
+          "state": "idle",
+          "frame": 5,
+          "rect": [
+            1280,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "idle_06",
+          "state": "idle",
+          "frame": 6,
+          "rect": [
+            1536,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "idle_07",
+          "state": "idle",
+          "frame": 7,
+          "rect": [
+            1792,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "work_00",
+          "state": "work",
+          "frame": 0,
+          "rect": [
+            0,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "work_01",
+          "state": "work",
+          "frame": 1,
+          "rect": [
+            256,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "work_02",
+          "state": "work",
+          "frame": 2,
+          "rect": [
+            512,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "work_03",
+          "state": "work",
+          "frame": 3,
+          "rect": [
+            768,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "work_04",
+          "state": "work",
+          "frame": 4,
+          "rect": [
+            1024,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "work_05",
+          "state": "work",
+          "frame": 5,
+          "rect": [
+            1280,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "work_06",
+          "state": "work",
+          "frame": 6,
+          "rect": [
+            1536,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "work_07",
+          "state": "work",
+          "frame": 7,
+          "rect": [
+            1792,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "interaction_00",
+          "state": "interaction",
+          "frame": 0,
+          "rect": [
+            0,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "interaction_01",
+          "state": "interaction",
+          "frame": 1,
+          "rect": [
+            256,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "interaction_02",
+          "state": "interaction",
+          "frame": 2,
+          "rect": [
+            512,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "interaction_03",
+          "state": "interaction",
+          "frame": 3,
+          "rect": [
+            768,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "interaction_04",
+          "state": "interaction",
+          "frame": 4,
+          "rect": [
+            1024,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "interaction_05",
+          "state": "interaction",
+          "frame": 5,
+          "rect": [
+            1280,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "interaction_06",
+          "state": "interaction",
+          "frame": 6,
+          "rect": [
+            1536,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "interaction_07",
+          "state": "interaction",
+          "frame": 7,
+          "rect": [
+            1792,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "attention_00",
+          "state": "attention",
+          "frame": 0,
+          "rect": [
+            0,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "attention_01",
+          "state": "attention",
+          "frame": 1,
+          "rect": [
+            256,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "attention_02",
+          "state": "attention",
+          "frame": 2,
+          "rect": [
+            512,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "attention_03",
+          "state": "attention",
+          "frame": 3,
+          "rect": [
+            768,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "attention_04",
+          "state": "attention",
+          "frame": 4,
+          "rect": [
+            1024,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "attention_05",
+          "state": "attention",
+          "frame": 5,
+          "rect": [
+            1280,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "attention_06",
+          "state": "attention",
+          "frame": 6,
+          "rect": [
+            1536,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "attention_07",
+          "state": "attention",
+          "frame": 7,
+          "rect": [
+            1792,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        }
+      ]
+    },
+    {
+      "id": "toby",
+      "source": "/assets/characters/toby-production-sheet.png",
+      "normalized": "/assets/characters-normalized/toby-normalized.png",
+      "sourceGrid": {
+        "columns": 7,
+        "validColumns": 7,
+        "rows": 6
+      },
+      "normalizedSize": [
+        2048,
+        1536
+      ],
+      "status": "normalized-padded",
+      "frames": [
+        {
+          "name": "walk_front_00",
+          "state": "walk_front",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "walk_front_01",
+          "state": "walk_front",
+          "frame": 1,
+          "rect": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "walk_front_02",
+          "state": "walk_front",
+          "frame": 2,
+          "rect": [
+            512,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "walk_front_03",
+          "state": "walk_front",
+          "frame": 3,
+          "rect": [
+            768,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "walk_front_04",
+          "state": "walk_front",
+          "frame": 4,
+          "rect": [
+            1024,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "walk_front_05",
+          "state": "walk_front",
+          "frame": 5,
+          "rect": [
+            1280,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "walk_front_06",
+          "state": "walk_front",
+          "frame": 6,
+          "rect": [
+            1536,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "walk_front_07",
+          "state": "walk_front",
+          "frame": 7,
+          "rect": [
+            1792,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "walk_back_00",
+          "state": "walk_back",
+          "frame": 0,
+          "rect": [
+            0,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "walk_back_01",
+          "state": "walk_back",
+          "frame": 1,
+          "rect": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "walk_back_02",
+          "state": "walk_back",
+          "frame": 2,
+          "rect": [
+            512,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "walk_back_03",
+          "state": "walk_back",
+          "frame": 3,
+          "rect": [
+            768,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "walk_back_04",
+          "state": "walk_back",
+          "frame": 4,
+          "rect": [
+            1024,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "walk_back_05",
+          "state": "walk_back",
+          "frame": 5,
+          "rect": [
+            1280,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "walk_back_06",
+          "state": "walk_back",
+          "frame": 6,
+          "rect": [
+            1536,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "walk_back_07",
+          "state": "walk_back",
+          "frame": 7,
+          "rect": [
+            1792,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "idle_00",
+          "state": "idle",
+          "frame": 0,
+          "rect": [
+            0,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "idle_01",
+          "state": "idle",
+          "frame": 1,
+          "rect": [
+            256,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "idle_02",
+          "state": "idle",
+          "frame": 2,
+          "rect": [
+            512,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "idle_03",
+          "state": "idle",
+          "frame": 3,
+          "rect": [
+            768,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "idle_04",
+          "state": "idle",
+          "frame": 4,
+          "rect": [
+            1024,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "idle_05",
+          "state": "idle",
+          "frame": 5,
+          "rect": [
+            1280,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "idle_06",
+          "state": "idle",
+          "frame": 6,
+          "rect": [
+            1536,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "idle_07",
+          "state": "idle",
+          "frame": 7,
+          "rect": [
+            1792,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "work_00",
+          "state": "work",
+          "frame": 0,
+          "rect": [
+            0,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "work_01",
+          "state": "work",
+          "frame": 1,
+          "rect": [
+            256,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "work_02",
+          "state": "work",
+          "frame": 2,
+          "rect": [
+            512,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "work_03",
+          "state": "work",
+          "frame": 3,
+          "rect": [
+            768,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "work_04",
+          "state": "work",
+          "frame": 4,
+          "rect": [
+            1024,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "work_05",
+          "state": "work",
+          "frame": 5,
+          "rect": [
+            1280,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "work_06",
+          "state": "work",
+          "frame": 6,
+          "rect": [
+            1536,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "work_07",
+          "state": "work",
+          "frame": 7,
+          "rect": [
+            1792,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "interaction_00",
+          "state": "interaction",
+          "frame": 0,
+          "rect": [
+            0,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "interaction_01",
+          "state": "interaction",
+          "frame": 1,
+          "rect": [
+            256,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "interaction_02",
+          "state": "interaction",
+          "frame": 2,
+          "rect": [
+            512,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "interaction_03",
+          "state": "interaction",
+          "frame": 3,
+          "rect": [
+            768,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "interaction_04",
+          "state": "interaction",
+          "frame": 4,
+          "rect": [
+            1024,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "interaction_05",
+          "state": "interaction",
+          "frame": 5,
+          "rect": [
+            1280,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "interaction_06",
+          "state": "interaction",
+          "frame": 6,
+          "rect": [
+            1536,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "interaction_07",
+          "state": "interaction",
+          "frame": 7,
+          "rect": [
+            1792,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "attention_00",
+          "state": "attention",
+          "frame": 0,
+          "rect": [
+            0,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "attention_01",
+          "state": "attention",
+          "frame": 1,
+          "rect": [
+            256,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "attention_02",
+          "state": "attention",
+          "frame": 2,
+          "rect": [
+            512,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "attention_03",
+          "state": "attention",
+          "frame": 3,
+          "rect": [
+            768,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "attention_04",
+          "state": "attention",
+          "frame": 4,
+          "rect": [
+            1024,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "attention_05",
+          "state": "attention",
+          "frame": 5,
+          "rect": [
+            1280,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "attention_06",
+          "state": "attention",
+          "frame": 6,
+          "rect": [
+            1536,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "attention_07",
+          "state": "attention",
+          "frame": 7,
+          "rect": [
+            1792,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        }
+      ]
+    },
+    {
+      "id": "june",
+      "source": "/assets/characters/june-production-sheet.png",
+      "normalized": "/assets/characters-normalized/june-normalized.png",
+      "sourceGrid": {
+        "columns": 7,
+        "validColumns": 7,
+        "rows": 6
+      },
+      "normalizedSize": [
+        2048,
+        1536
+      ],
+      "status": "normalized-padded",
+      "frames": [
+        {
+          "name": "walk_front_00",
+          "state": "walk_front",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "walk_front_01",
+          "state": "walk_front",
+          "frame": 1,
+          "rect": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "walk_front_02",
+          "state": "walk_front",
+          "frame": 2,
+          "rect": [
+            512,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "walk_front_03",
+          "state": "walk_front",
+          "frame": 3,
+          "rect": [
+            768,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "walk_front_04",
+          "state": "walk_front",
+          "frame": 4,
+          "rect": [
+            1024,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "walk_front_05",
+          "state": "walk_front",
+          "frame": 5,
+          "rect": [
+            1280,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "walk_front_06",
+          "state": "walk_front",
+          "frame": 6,
+          "rect": [
+            1536,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "walk_front_07",
+          "state": "walk_front",
+          "frame": 7,
+          "rect": [
+            1792,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "walk_back_00",
+          "state": "walk_back",
+          "frame": 0,
+          "rect": [
+            0,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "walk_back_01",
+          "state": "walk_back",
+          "frame": 1,
+          "rect": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "walk_back_02",
+          "state": "walk_back",
+          "frame": 2,
+          "rect": [
+            512,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "walk_back_03",
+          "state": "walk_back",
+          "frame": 3,
+          "rect": [
+            768,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "walk_back_04",
+          "state": "walk_back",
+          "frame": 4,
+          "rect": [
+            1024,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "walk_back_05",
+          "state": "walk_back",
+          "frame": 5,
+          "rect": [
+            1280,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "walk_back_06",
+          "state": "walk_back",
+          "frame": 6,
+          "rect": [
+            1536,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "walk_back_07",
+          "state": "walk_back",
+          "frame": 7,
+          "rect": [
+            1792,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "idle_00",
+          "state": "idle",
+          "frame": 0,
+          "rect": [
+            0,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "idle_01",
+          "state": "idle",
+          "frame": 1,
+          "rect": [
+            256,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "idle_02",
+          "state": "idle",
+          "frame": 2,
+          "rect": [
+            512,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "idle_03",
+          "state": "idle",
+          "frame": 3,
+          "rect": [
+            768,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "idle_04",
+          "state": "idle",
+          "frame": 4,
+          "rect": [
+            1024,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "idle_05",
+          "state": "idle",
+          "frame": 5,
+          "rect": [
+            1280,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "idle_06",
+          "state": "idle",
+          "frame": 6,
+          "rect": [
+            1536,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "idle_07",
+          "state": "idle",
+          "frame": 7,
+          "rect": [
+            1792,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "work_00",
+          "state": "work",
+          "frame": 0,
+          "rect": [
+            0,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "work_01",
+          "state": "work",
+          "frame": 1,
+          "rect": [
+            256,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "work_02",
+          "state": "work",
+          "frame": 2,
+          "rect": [
+            512,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "work_03",
+          "state": "work",
+          "frame": 3,
+          "rect": [
+            768,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "work_04",
+          "state": "work",
+          "frame": 4,
+          "rect": [
+            1024,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "work_05",
+          "state": "work",
+          "frame": 5,
+          "rect": [
+            1280,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "work_06",
+          "state": "work",
+          "frame": 6,
+          "rect": [
+            1536,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "work_07",
+          "state": "work",
+          "frame": 7,
+          "rect": [
+            1792,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "interaction_00",
+          "state": "interaction",
+          "frame": 0,
+          "rect": [
+            0,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "interaction_01",
+          "state": "interaction",
+          "frame": 1,
+          "rect": [
+            256,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "interaction_02",
+          "state": "interaction",
+          "frame": 2,
+          "rect": [
+            512,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "interaction_03",
+          "state": "interaction",
+          "frame": 3,
+          "rect": [
+            768,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "interaction_04",
+          "state": "interaction",
+          "frame": 4,
+          "rect": [
+            1024,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "interaction_05",
+          "state": "interaction",
+          "frame": 5,
+          "rect": [
+            1280,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "interaction_06",
+          "state": "interaction",
+          "frame": 6,
+          "rect": [
+            1536,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "interaction_07",
+          "state": "interaction",
+          "frame": 7,
+          "rect": [
+            1792,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        },
+        {
+          "name": "attention_00",
+          "state": "attention",
+          "frame": 0,
+          "rect": [
+            0,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "attention_01",
+          "state": "attention",
+          "frame": 1,
+          "rect": [
+            256,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "attention_02",
+          "state": "attention",
+          "frame": 2,
+          "rect": [
+            512,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "attention_03",
+          "state": "attention",
+          "frame": 3,
+          "rect": [
+            768,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "attention_04",
+          "state": "attention",
+          "frame": 4,
+          "rect": [
+            1024,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "attention_05",
+          "state": "attention",
+          "frame": 5,
+          "rect": [
+            1280,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "attention_06",
+          "state": "attention",
+          "frame": 6,
+          "rect": [
+            1536,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": false
+        },
+        {
+          "name": "attention_07",
+          "state": "attention",
+          "frame": 7,
+          "rect": [
+            1792,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 6,
+          "padded": true
+        }
+      ]
+    },
+    {
+      "id": "courier",
+      "source": "/assets/characters/courier-production-sheet.png",
+      "normalized": "/assets/characters-normalized/courier-normalized.png",
+      "sourceGrid": {
+        "columns": 7,
+        "validColumns": 6,
+        "rows": 6
+      },
+      "normalizedSize": [
+        2048,
+        1536
+      ],
+      "status": "normalized-padded",
+      "frames": [
+        {
+          "name": "walk_front_00",
+          "state": "walk_front",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "walk_front_01",
+          "state": "walk_front",
+          "frame": 1,
+          "rect": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "walk_front_02",
+          "state": "walk_front",
+          "frame": 2,
+          "rect": [
+            512,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "walk_front_03",
+          "state": "walk_front",
+          "frame": 3,
+          "rect": [
+            768,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "walk_front_04",
+          "state": "walk_front",
+          "frame": 4,
+          "rect": [
+            1024,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "walk_front_05",
+          "state": "walk_front",
+          "frame": 5,
+          "rect": [
+            1280,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "walk_front_06",
+          "state": "walk_front",
+          "frame": 6,
+          "rect": [
+            1536,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "walk_front_07",
+          "state": "walk_front",
+          "frame": 7,
+          "rect": [
+            1792,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "walk_back_00",
+          "state": "walk_back",
+          "frame": 0,
+          "rect": [
+            0,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "walk_back_01",
+          "state": "walk_back",
+          "frame": 1,
+          "rect": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "walk_back_02",
+          "state": "walk_back",
+          "frame": 2,
+          "rect": [
+            512,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "walk_back_03",
+          "state": "walk_back",
+          "frame": 3,
+          "rect": [
+            768,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "walk_back_04",
+          "state": "walk_back",
+          "frame": 4,
+          "rect": [
+            1024,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "walk_back_05",
+          "state": "walk_back",
+          "frame": 5,
+          "rect": [
+            1280,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "walk_back_06",
+          "state": "walk_back",
+          "frame": 6,
+          "rect": [
+            1536,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "walk_back_07",
+          "state": "walk_back",
+          "frame": 7,
+          "rect": [
+            1792,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "idle_00",
+          "state": "idle",
+          "frame": 0,
+          "rect": [
+            0,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "idle_01",
+          "state": "idle",
+          "frame": 1,
+          "rect": [
+            256,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "idle_02",
+          "state": "idle",
+          "frame": 2,
+          "rect": [
+            512,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "idle_03",
+          "state": "idle",
+          "frame": 3,
+          "rect": [
+            768,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "idle_04",
+          "state": "idle",
+          "frame": 4,
+          "rect": [
+            1024,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "idle_05",
+          "state": "idle",
+          "frame": 5,
+          "rect": [
+            1280,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "idle_06",
+          "state": "idle",
+          "frame": 6,
+          "rect": [
+            1536,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "idle_07",
+          "state": "idle",
+          "frame": 7,
+          "rect": [
+            1792,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "work_00",
+          "state": "work",
+          "frame": 0,
+          "rect": [
+            0,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "work_01",
+          "state": "work",
+          "frame": 1,
+          "rect": [
+            256,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "work_02",
+          "state": "work",
+          "frame": 2,
+          "rect": [
+            512,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "work_03",
+          "state": "work",
+          "frame": 3,
+          "rect": [
+            768,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "work_04",
+          "state": "work",
+          "frame": 4,
+          "rect": [
+            1024,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "work_05",
+          "state": "work",
+          "frame": 5,
+          "rect": [
+            1280,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "work_06",
+          "state": "work",
+          "frame": 6,
+          "rect": [
+            1536,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "work_07",
+          "state": "work",
+          "frame": 7,
+          "rect": [
+            1792,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "interaction_00",
+          "state": "interaction",
+          "frame": 0,
+          "rect": [
+            0,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "interaction_01",
+          "state": "interaction",
+          "frame": 1,
+          "rect": [
+            256,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "interaction_02",
+          "state": "interaction",
+          "frame": 2,
+          "rect": [
+            512,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "interaction_03",
+          "state": "interaction",
+          "frame": 3,
+          "rect": [
+            768,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "interaction_04",
+          "state": "interaction",
+          "frame": 4,
+          "rect": [
+            1024,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "interaction_05",
+          "state": "interaction",
+          "frame": 5,
+          "rect": [
+            1280,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "interaction_06",
+          "state": "interaction",
+          "frame": 6,
+          "rect": [
+            1536,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "interaction_07",
+          "state": "interaction",
+          "frame": 7,
+          "rect": [
+            1792,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "attention_00",
+          "state": "attention",
+          "frame": 0,
+          "rect": [
+            0,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "attention_01",
+          "state": "attention",
+          "frame": 1,
+          "rect": [
+            256,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "attention_02",
+          "state": "attention",
+          "frame": 2,
+          "rect": [
+            512,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "attention_03",
+          "state": "attention",
+          "frame": 3,
+          "rect": [
+            768,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "attention_04",
+          "state": "attention",
+          "frame": 4,
+          "rect": [
+            1024,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "attention_05",
+          "state": "attention",
+          "frame": 5,
+          "rect": [
+            1280,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "attention_06",
+          "state": "attention",
+          "frame": 6,
+          "rect": [
+            1536,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "attention_07",
+          "state": "attention",
+          "frame": 7,
+          "rect": [
+            1792,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        }
+      ]
+    },
+    {
+      "id": "user_male",
+      "source": "/assets/characters/user-male-production-sheet.png",
+      "normalized": "/assets/characters-normalized/user_male-normalized.png",
+      "sourceGrid": {
+        "columns": 7,
+        "validColumns": 6,
+        "rows": 6
+      },
+      "normalizedSize": [
+        2048,
+        1536
+      ],
+      "status": "normalized-padded",
+      "frames": [
+        {
+          "name": "walk_front_00",
+          "state": "walk_front",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "walk_front_01",
+          "state": "walk_front",
+          "frame": 1,
+          "rect": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "walk_front_02",
+          "state": "walk_front",
+          "frame": 2,
+          "rect": [
+            512,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "walk_front_03",
+          "state": "walk_front",
+          "frame": 3,
+          "rect": [
+            768,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "walk_front_04",
+          "state": "walk_front",
+          "frame": 4,
+          "rect": [
+            1024,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "walk_front_05",
+          "state": "walk_front",
+          "frame": 5,
+          "rect": [
+            1280,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "walk_front_06",
+          "state": "walk_front",
+          "frame": 6,
+          "rect": [
+            1536,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "walk_front_07",
+          "state": "walk_front",
+          "frame": 7,
+          "rect": [
+            1792,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "walk_back_00",
+          "state": "walk_back",
+          "frame": 0,
+          "rect": [
+            0,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "walk_back_01",
+          "state": "walk_back",
+          "frame": 1,
+          "rect": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "walk_back_02",
+          "state": "walk_back",
+          "frame": 2,
+          "rect": [
+            512,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "walk_back_03",
+          "state": "walk_back",
+          "frame": 3,
+          "rect": [
+            768,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "walk_back_04",
+          "state": "walk_back",
+          "frame": 4,
+          "rect": [
+            1024,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "walk_back_05",
+          "state": "walk_back",
+          "frame": 5,
+          "rect": [
+            1280,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "walk_back_06",
+          "state": "walk_back",
+          "frame": 6,
+          "rect": [
+            1536,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "walk_back_07",
+          "state": "walk_back",
+          "frame": 7,
+          "rect": [
+            1792,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "idle_00",
+          "state": "idle",
+          "frame": 0,
+          "rect": [
+            0,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "idle_01",
+          "state": "idle",
+          "frame": 1,
+          "rect": [
+            256,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "idle_02",
+          "state": "idle",
+          "frame": 2,
+          "rect": [
+            512,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "idle_03",
+          "state": "idle",
+          "frame": 3,
+          "rect": [
+            768,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "idle_04",
+          "state": "idle",
+          "frame": 4,
+          "rect": [
+            1024,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "idle_05",
+          "state": "idle",
+          "frame": 5,
+          "rect": [
+            1280,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "idle_06",
+          "state": "idle",
+          "frame": 6,
+          "rect": [
+            1536,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "idle_07",
+          "state": "idle",
+          "frame": 7,
+          "rect": [
+            1792,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "work_00",
+          "state": "work",
+          "frame": 0,
+          "rect": [
+            0,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "work_01",
+          "state": "work",
+          "frame": 1,
+          "rect": [
+            256,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "work_02",
+          "state": "work",
+          "frame": 2,
+          "rect": [
+            512,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "work_03",
+          "state": "work",
+          "frame": 3,
+          "rect": [
+            768,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "work_04",
+          "state": "work",
+          "frame": 4,
+          "rect": [
+            1024,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "work_05",
+          "state": "work",
+          "frame": 5,
+          "rect": [
+            1280,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "work_06",
+          "state": "work",
+          "frame": 6,
+          "rect": [
+            1536,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "work_07",
+          "state": "work",
+          "frame": 7,
+          "rect": [
+            1792,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "interaction_00",
+          "state": "interaction",
+          "frame": 0,
+          "rect": [
+            0,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "interaction_01",
+          "state": "interaction",
+          "frame": 1,
+          "rect": [
+            256,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "interaction_02",
+          "state": "interaction",
+          "frame": 2,
+          "rect": [
+            512,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "interaction_03",
+          "state": "interaction",
+          "frame": 3,
+          "rect": [
+            768,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "interaction_04",
+          "state": "interaction",
+          "frame": 4,
+          "rect": [
+            1024,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "interaction_05",
+          "state": "interaction",
+          "frame": 5,
+          "rect": [
+            1280,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "interaction_06",
+          "state": "interaction",
+          "frame": 6,
+          "rect": [
+            1536,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "interaction_07",
+          "state": "interaction",
+          "frame": 7,
+          "rect": [
+            1792,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "attention_00",
+          "state": "attention",
+          "frame": 0,
+          "rect": [
+            0,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "attention_01",
+          "state": "attention",
+          "frame": 1,
+          "rect": [
+            256,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "attention_02",
+          "state": "attention",
+          "frame": 2,
+          "rect": [
+            512,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "attention_03",
+          "state": "attention",
+          "frame": 3,
+          "rect": [
+            768,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "attention_04",
+          "state": "attention",
+          "frame": 4,
+          "rect": [
+            1024,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "attention_05",
+          "state": "attention",
+          "frame": 5,
+          "rect": [
+            1280,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "attention_06",
+          "state": "attention",
+          "frame": 6,
+          "rect": [
+            1536,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "attention_07",
+          "state": "attention",
+          "frame": 7,
+          "rect": [
+            1792,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        }
+      ]
+    },
+    {
+      "id": "user_female",
+      "source": "/assets/characters/user-female-production-sheet.png",
+      "normalized": "/assets/characters-normalized/user_female-normalized.png",
+      "sourceGrid": {
+        "columns": 7,
+        "validColumns": 6,
+        "rows": 6
+      },
+      "normalizedSize": [
+        2048,
+        1536
+      ],
+      "status": "normalized-padded",
+      "frames": [
+        {
+          "name": "walk_front_00",
+          "state": "walk_front",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "walk_front_01",
+          "state": "walk_front",
+          "frame": 1,
+          "rect": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "walk_front_02",
+          "state": "walk_front",
+          "frame": 2,
+          "rect": [
+            512,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "walk_front_03",
+          "state": "walk_front",
+          "frame": 3,
+          "rect": [
+            768,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "walk_front_04",
+          "state": "walk_front",
+          "frame": 4,
+          "rect": [
+            1024,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "walk_front_05",
+          "state": "walk_front",
+          "frame": 5,
+          "rect": [
+            1280,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "walk_front_06",
+          "state": "walk_front",
+          "frame": 6,
+          "rect": [
+            1536,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "walk_front_07",
+          "state": "walk_front",
+          "frame": 7,
+          "rect": [
+            1792,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "walk_back_00",
+          "state": "walk_back",
+          "frame": 0,
+          "rect": [
+            0,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "walk_back_01",
+          "state": "walk_back",
+          "frame": 1,
+          "rect": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "walk_back_02",
+          "state": "walk_back",
+          "frame": 2,
+          "rect": [
+            512,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "walk_back_03",
+          "state": "walk_back",
+          "frame": 3,
+          "rect": [
+            768,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "walk_back_04",
+          "state": "walk_back",
+          "frame": 4,
+          "rect": [
+            1024,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "walk_back_05",
+          "state": "walk_back",
+          "frame": 5,
+          "rect": [
+            1280,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "walk_back_06",
+          "state": "walk_back",
+          "frame": 6,
+          "rect": [
+            1536,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "walk_back_07",
+          "state": "walk_back",
+          "frame": 7,
+          "rect": [
+            1792,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "idle_00",
+          "state": "idle",
+          "frame": 0,
+          "rect": [
+            0,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "idle_01",
+          "state": "idle",
+          "frame": 1,
+          "rect": [
+            256,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "idle_02",
+          "state": "idle",
+          "frame": 2,
+          "rect": [
+            512,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "idle_03",
+          "state": "idle",
+          "frame": 3,
+          "rect": [
+            768,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "idle_04",
+          "state": "idle",
+          "frame": 4,
+          "rect": [
+            1024,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "idle_05",
+          "state": "idle",
+          "frame": 5,
+          "rect": [
+            1280,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "idle_06",
+          "state": "idle",
+          "frame": 6,
+          "rect": [
+            1536,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "idle_07",
+          "state": "idle",
+          "frame": 7,
+          "rect": [
+            1792,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "work_00",
+          "state": "work",
+          "frame": 0,
+          "rect": [
+            0,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "work_01",
+          "state": "work",
+          "frame": 1,
+          "rect": [
+            256,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "work_02",
+          "state": "work",
+          "frame": 2,
+          "rect": [
+            512,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "work_03",
+          "state": "work",
+          "frame": 3,
+          "rect": [
+            768,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "work_04",
+          "state": "work",
+          "frame": 4,
+          "rect": [
+            1024,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "work_05",
+          "state": "work",
+          "frame": 5,
+          "rect": [
+            1280,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "work_06",
+          "state": "work",
+          "frame": 6,
+          "rect": [
+            1536,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "work_07",
+          "state": "work",
+          "frame": 7,
+          "rect": [
+            1792,
+            768,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "interaction_00",
+          "state": "interaction",
+          "frame": 0,
+          "rect": [
+            0,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "interaction_01",
+          "state": "interaction",
+          "frame": 1,
+          "rect": [
+            256,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "interaction_02",
+          "state": "interaction",
+          "frame": 2,
+          "rect": [
+            512,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "interaction_03",
+          "state": "interaction",
+          "frame": 3,
+          "rect": [
+            768,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "interaction_04",
+          "state": "interaction",
+          "frame": 4,
+          "rect": [
+            1024,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "interaction_05",
+          "state": "interaction",
+          "frame": 5,
+          "rect": [
+            1280,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "interaction_06",
+          "state": "interaction",
+          "frame": 6,
+          "rect": [
+            1536,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "interaction_07",
+          "state": "interaction",
+          "frame": 7,
+          "rect": [
+            1792,
+            1024,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "attention_00",
+          "state": "attention",
+          "frame": 0,
+          "rect": [
+            0,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 0,
+          "padded": false
+        },
+        {
+          "name": "attention_01",
+          "state": "attention",
+          "frame": 1,
+          "rect": [
+            256,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 1,
+          "padded": false
+        },
+        {
+          "name": "attention_02",
+          "state": "attention",
+          "frame": 2,
+          "rect": [
+            512,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 2,
+          "padded": false
+        },
+        {
+          "name": "attention_03",
+          "state": "attention",
+          "frame": 3,
+          "rect": [
+            768,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 3,
+          "padded": false
+        },
+        {
+          "name": "attention_04",
+          "state": "attention",
+          "frame": 4,
+          "rect": [
+            1024,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 4,
+          "padded": false
+        },
+        {
+          "name": "attention_05",
+          "state": "attention",
+          "frame": 5,
+          "rect": [
+            1280,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": false
+        },
+        {
+          "name": "attention_06",
+          "state": "attention",
+          "frame": 6,
+          "rect": [
+            1536,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        },
+        {
+          "name": "attention_07",
+          "state": "attention",
+          "frame": 7,
+          "rect": [
+            1792,
+            1280,
+            256,
+            256
+          ],
+          "pivot": [
+            0.5,
+            0.921875
+          ],
+          "sourceColumn": 5,
+          "padded": true
+        }
+      ]
+    }
+  ]
+}

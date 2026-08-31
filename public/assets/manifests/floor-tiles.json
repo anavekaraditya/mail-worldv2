@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "0.1.0",
+  "status": "runtime-ready",
+  "grid": { "columns": 20, "rows": 20, "coordinateSystem": "isometric" },
+  "tile": {
+    "id": "wood_floor_tile",
+    "source": "/assets/tiles/wood-floor-top-tile.png",
+    "thicknessAsset": "/assets/tiles/wood-floor-tile.png",
+    "logicalSize": [53, 23],
+    "pivot": [0.5, 0.5],
+    "topMaterial": "honey wood planks",
+    "fasciaMaterial": "sage painted wood",
+    "thickness": "continuous outer fascia, not repeated per tile"
+  },
+  "pathing": { "walkableByDefault": true, "blockedTiles": [], "neighbors": "4-way plus diagonal" }
+}

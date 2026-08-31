@@ -1,0 +1,1127 @@
+{
+  "builtTestProducts" : [
+
+  ],
+  "copyCommands" : {
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/cleo-normalized.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/cleo-normalized.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/cleo-normalized.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/courier-normalized.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/courier-normalized.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/courier-normalized.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/fin-normalized.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/fin-normalized.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/fin-normalized.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-01.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-01.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-01.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-02.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-02.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-02.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-03.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-03.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-03.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-04.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-04.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-04.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-05.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-05.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-05.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-06.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-06.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-06.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-07.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-07.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-07.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-08.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-08.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-08.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-09.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-09.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-09.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-10.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-10.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-10.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-11.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-11.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-11.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-12.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-12.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-12.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-13.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-13.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-13.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-14.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-14.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-14.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-15.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-15.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-15.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-16.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-16.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-16.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-17.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-17.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-17.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-18.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-18.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-18.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-19.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-19.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-19.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-20.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/furniture-kit/furniture-kit-20.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/furniture-kit-20.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/june-normalized.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/june-normalized.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/june-normalized.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-01.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-01.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-01.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-02.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-02.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-02.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-03.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-03.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-03.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-04.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-04.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-04.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-05.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-05.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-05.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-06.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-06.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-06.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-07.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-07.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-07.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-08.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-08.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-08.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-09.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-09.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-09.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-10.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-10.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-10.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-11.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-11.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-11.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-12.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-12.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-12.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-13.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-13.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-13.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-14.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-14.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-14.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-15.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-15.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-15.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-16.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/mail-states/mail-states-16.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mail-states-16.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mara-normalized.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/mara-normalized.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/mara-normalized.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/room-kit-01.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-01.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/room-kit-01.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/room-kit-02.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-02.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/room-kit-02.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/room-kit-03.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-03.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/room-kit-03.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/room-kit-04.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-04.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/room-kit-04.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/room-kit-05.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-05.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/room-kit-05.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/room-kit-06.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-06.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/room-kit-06.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/room-kit-07.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-07.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/room-kit-07.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/room-kit-08.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-08.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/room-kit-08.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/room-kit-09.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-09.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/room-kit-09.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/room-kit-10.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-10.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/room-kit-10.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/room-kit-11.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/slices/room-kit/room-kit-11.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/room-kit-11.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/toby-normalized.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/toby-normalized.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/toby-normalized.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/user_female-normalized.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/user_female-normalized.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/user_female-normalized.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/user_male-normalized.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/characters-normalized/user_male-normalized.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/user_male-normalized.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/wood-floor-tile.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/wood-floor-tile.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/wood-floor-tile.png"
+        }
+      ]
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/wood-floor-top-tile.png" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Resources/wood-floor-top-tile.png"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac_MailroomMac.bundle/wood-floor-top-tile.png"
+        }
+      ]
+    }
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.MailroomMac-arm64-apple-macosx-release.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/sources",
+      "importPath" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/App.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/ContentView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/GmailService.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/MailroomScene.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Models.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/DerivedSources/resource_bundle_accessor.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "virtual",
+          "name" : "<MailroomMac-arm64-apple-macosx-release.module-resources>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/sources"
+        }
+      ],
+      "isLibrary" : false,
+      "moduleName" : "MailroomMac",
+      "moduleOutputPath" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/Modules/MailroomMac.swiftmodule",
+      "objects" : [
+        "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/App.swift.o",
+        "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/ContentView.swift.o",
+        "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/GmailService.swift.o",
+        "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/MailroomScene.swift.o",
+        "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/Models.swift.o",
+        "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/resource_bundle_accessor.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-whole-module-optimization",
+        "-num-threads",
+        "10",
+        "-serialize-diagnostics",
+        "-O",
+        "-j10",
+        "-DSWIFT_PACKAGE",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE",
+        "-module-cache-path",
+        "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/ModuleCache",
+        "-parseable-output",
+        "-Xfrontend",
+        "-entry-point-function-name",
+        "-Xfrontend",
+        "MailroomMac_main",
+        "-swift-version",
+        "5",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "mailroommac"
+      ],
+      "outputFileMapPath" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/App.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/ContentView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/GmailService.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/MailroomScene.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/Models.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/resource_bundle_accessor.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/Modules/MailroomMac.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/App.swift",
+        "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/ContentView.swift",
+        "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/GmailService.swift",
+        "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/MailroomScene.swift",
+        "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Models.swift",
+        "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/DerivedSources/resource_bundle_accessor.swift"
+      ],
+      "tempsPath" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build",
+      "wholeModuleOptimization" : true
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "MailroomMac" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "MailroomMac",
+      "-package-name",
+      "mailroommac",
+      "-c",
+      "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/App.swift",
+      "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/ContentView.swift",
+      "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/GmailService.swift",
+      "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/MailroomScene.swift",
+      "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Models.swift",
+      "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/DerivedSources/resource_bundle_accessor.swift",
+      "-I",
+      "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-whole-module-optimization",
+      "-num-threads",
+      "10",
+      "-serialize-diagnostics",
+      "-O",
+      "-j10",
+      "-DSWIFT_PACKAGE",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE",
+      "-module-cache-path",
+      "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/ModuleCache",
+      "-parseable-output",
+      "-Xfrontend",
+      "-entry-point-function-name",
+      "-Xfrontend",
+      "MailroomMac_main",
+      "-swift-version",
+      "5",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "mailroommac",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "MailroomMac" : [
+
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+
+  },
+  "traitConfiguration" : {
+    "default" : {
+
+    }
+  },
+  "writeCommands" : {
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/App.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/ContentView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/GmailService.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/MailroomScene.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Models.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/DerivedSources/resource_bundle_accessor.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/sources"
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/App.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/ContentView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/GmailService.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/MailroomScene.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/Models.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.build/resource_bundle_accessor.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/MailroomMac.product/Objects.LinkFileList"
+    },
+    "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt"
+    }
+  }
+}

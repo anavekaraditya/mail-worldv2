@@ -1,0 +1,360 @@
+{
+  "schemaVersion": "0.1.0",
+  "group": "mail-states",
+  "source": "/assets/mailroom-mail-states-atlas.png",
+  "extraction": "connected-component-alpha",
+  "slices": [
+    {
+      "id": "mail-states_01",
+      "source": "/assets/mailroom-mail-states-atlas.png",
+      "slice": "/assets/slices/mail-states/mail-states-01.png",
+      "sourceRect": [
+        1065,
+        19,
+        282,
+        268
+      ],
+      "trimmedSize": [
+        282,
+        268
+      ],
+      "sourceComponentArea": 39133,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "mail-states_02",
+      "source": "/assets/mailroom-mail-states-atlas.png",
+      "slice": "/assets/slices/mail-states/mail-states-02.png",
+      "sourceRect": [
+        399,
+        24,
+        274,
+        265
+      ],
+      "trimmedSize": [
+        274,
+        265
+      ],
+      "sourceComponentArea": 37231,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "mail-states_03",
+      "source": "/assets/mailroom-mail-states-atlas.png",
+      "slice": "/assets/slices/mail-states/mail-states-03.png",
+      "sourceRect": [
+        59,
+        28,
+        276,
+        266
+      ],
+      "trimmedSize": [
+        276,
+        266
+      ],
+      "sourceComponentArea": 37535,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "mail-states_04",
+      "source": "/assets/mailroom-mail-states-atlas.png",
+      "slice": "/assets/slices/mail-states/mail-states-04.png",
+      "sourceRect": [
+        732,
+        29,
+        278,
+        263
+      ],
+      "trimmedSize": [
+        278,
+        263
+      ],
+      "sourceComponentArea": 37646,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "mail-states_05",
+      "source": "/assets/mailroom-mail-states-atlas.png",
+      "slice": "/assets/slices/mail-states/mail-states-05.png",
+      "sourceRect": [
+        399,
+        283,
+        276,
+        283
+      ],
+      "trimmedSize": [
+        276,
+        283
+      ],
+      "sourceComponentArea": 39194,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "mail-states_06",
+      "source": "/assets/mailroom-mail-states-atlas.png",
+      "slice": "/assets/slices/mail-states/mail-states-06.png",
+      "sourceRect": [
+        741,
+        291,
+        280,
+        283
+      ],
+      "trimmedSize": [
+        280,
+        283
+      ],
+      "sourceComponentArea": 45003,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "mail-states_07",
+      "source": "/assets/mailroom-mail-states-atlas.png",
+      "slice": "/assets/slices/mail-states/mail-states-07.png",
+      "sourceRect": [
+        1074,
+        296,
+        258,
+        278
+      ],
+      "trimmedSize": [
+        258,
+        278
+      ],
+      "sourceComponentArea": 40196,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "mail-states_08",
+      "source": "/assets/mailroom-mail-states-atlas.png",
+      "slice": "/assets/slices/mail-states/mail-states-08.png",
+      "sourceRect": [
+        52,
+        309,
+        282,
+        264
+      ],
+      "trimmedSize": [
+        282,
+        264
+      ],
+      "sourceComponentArea": 38753,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "mail-states_09",
+      "source": "/assets/mailroom-mail-states-atlas.png",
+      "slice": "/assets/slices/mail-states/mail-states-09.png",
+      "sourceRect": [
+        1067,
+        561,
+        271,
+        293
+      ],
+      "trimmedSize": [
+        271,
+        293
+      ],
+      "sourceComponentArea": 45024,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "mail-states_10",
+      "source": "/assets/mailroom-mail-states-atlas.png",
+      "slice": "/assets/slices/mail-states/mail-states-10.png",
+      "sourceRect": [
+        414,
+        563,
+        253,
+        268
+      ],
+      "trimmedSize": [
+        253,
+        268
+      ],
+      "sourceComponentArea": 44441,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "mail-states_11",
+      "source": "/assets/mailroom-mail-states-atlas.png",
+      "slice": "/assets/slices/mail-states/mail-states-11.png",
+      "sourceRect": [
+        739,
+        566,
+        270,
+        280
+      ],
+      "trimmedSize": [
+        270,
+        280
+      ],
+      "sourceComponentArea": 48621,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "mail-states_12",
+      "source": "/assets/mailroom-mail-states-atlas.png",
+      "slice": "/assets/slices/mail-states/mail-states-12.png",
+      "sourceRect": [
+        56,
+        580,
+        280,
+        249
+      ],
+      "trimmedSize": [
+        280,
+        249
+      ],
+      "sourceComponentArea": 38738,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "mail-states_13",
+      "source": "/assets/mailroom-mail-states-atlas.png",
+      "slice": "/assets/slices/mail-states/mail-states-13.png",
+      "sourceRect": [
+        733,
+        829,
+        262,
+        274
+      ],
+      "trimmedSize": [
+        262,
+        274
+      ],
+      "sourceComponentArea": 44783,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "mail-states_14",
+      "source": "/assets/mailroom-mail-states-atlas.png",
+      "slice": "/assets/slices/mail-states/mail-states-14.png",
+      "sourceRect": [
+        411,
+        830,
+        259,
+        270
+      ],
+      "trimmedSize": [
+        259,
+        270
+      ],
+      "sourceComponentArea": 43533,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "mail-states_15",
+      "source": "/assets/mailroom-mail-states-atlas.png",
+      "slice": "/assets/slices/mail-states/mail-states-15.png",
+      "sourceRect": [
+        65,
+        831,
+        266,
+        273
+      ],
+      "trimmedSize": [
+        266,
+        273
+      ],
+      "sourceComponentArea": 44936,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    },
+    {
+      "id": "mail-states_16",
+      "source": "/assets/mailroom-mail-states-atlas.png",
+      "slice": "/assets/slices/mail-states/mail-states-16.png",
+      "sourceRect": [
+        1042,
+        840,
+        319,
+        258
+      ],
+      "trimmedSize": [
+        319,
+        258
+      ],
+      "sourceComponentArea": 47640,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "collision": "needs-authoring",
+      "occludes": "needs-authoring"
+    }
+  ]
+}

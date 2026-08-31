@@ -1,0 +1,47 @@
+{
+  "": {
+    "swift-dependencies": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/primary.swiftdeps"
+  },
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/App.swift": {
+    "dependencies": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/App.d",
+    "object": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/App.swift.o",
+    "swiftmodule": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/App~partial.swiftmodule",
+    "swift-dependencies": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/App.swiftdeps",
+    "diagnostics": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/App.dia"
+  },
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/ContentView.swift": {
+    "dependencies": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/ContentView.d",
+    "object": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/ContentView.swift.o",
+    "swiftmodule": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/ContentView~partial.swiftmodule",
+    "swift-dependencies": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/ContentView.swiftdeps",
+    "diagnostics": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/ContentView.dia"
+  },
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/GmailService.swift": {
+    "dependencies": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/GmailService.d",
+    "object": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/GmailService.swift.o",
+    "swiftmodule": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/GmailService~partial.swiftmodule",
+    "swift-dependencies": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/GmailService.swiftdeps",
+    "diagnostics": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/GmailService.dia"
+  },
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/MailroomScene.swift": {
+    "dependencies": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/MailroomScene.d",
+    "object": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/MailroomScene.swift.o",
+    "swiftmodule": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/MailroomScene~partial.swiftmodule",
+    "swift-dependencies": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/MailroomScene.swiftdeps",
+    "diagnostics": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/MailroomScene.dia"
+  },
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/Sources/MailroomMac/Models.swift": {
+    "dependencies": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/Models.d",
+    "object": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/Models.swift.o",
+    "swiftmodule": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/Models~partial.swiftmodule",
+    "swift-dependencies": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/Models.swiftdeps",
+    "diagnostics": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/Models.dia"
+  },
+  "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/DerivedSources/resource_bundle_accessor.swift": {
+    "dependencies": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/resource_bundle_accessor.d",
+    "object": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/resource_bundle_accessor.swift.o",
+    "swiftmodule": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/resource_bundle_accessor~partial.swiftmodule",
+    "swift-dependencies": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/resource_bundle_accessor.swiftdeps",
+    "diagnostics": "/Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/.build/arm64-apple-macosx/debug/MailroomMac.build/resource_bundle_accessor.dia"
+  }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="192" viewBox="0 0 768 192" fill="none">
+  <title>Mailroom connection and empty state illustrations</title>
+  <g stroke="#31463c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(0)"><rect x="12" y="12" width="168" height="168" rx="38" fill="#e8f1dc"/><path d="M55 82h82v52H55zM55 82l41 29 41-29" fill="#fff9e8"/><path d="M76 65h40"/><circle cx="137" cy="55" r="15" fill="#86c9a4"/><path d="m131 55 5 6 11-14"/></g>
+    <g transform="translate(192)"><rect x="12" y="12" width="168" height="168" rx="38" fill="#fff3c8"/><path d="M96 50a44 44 0 1 0 38 21"/><path d="M134 45v27h-27"/><path d="M68 102h56v38H68zM68 102l28 20 28-20" fill="#fff9e8"/></g>
+    <g transform="translate(384)"><rect x="12" y="12" width="168" height="168" rx="38" fill="#e5f0f3"/><path d="M55 78h82v58H55z" fill="#fff9e8"/><path d="M55 78l41 30 41-30"/><path d="M72 60c12-15 36-15 48 0"/><path d="M61 51c19-25 51-25 70 0"/></g>
+    <g transform="translate(576)"><rect x="12" y="12" width="168" height="168" rx="38" fill="#f9ddd7"/><path d="M96 45 140 126H52z" fill="#f2a39a"/><path d="M96 72v25"/><circle cx="96" cy="111" r="3" fill="#31463c"/></g>
+  </g>
+</svg>
