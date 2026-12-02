@@ -6,7 +6,8 @@ struct MailDrawer: View {
     let person: Person
     var edit: (Person) -> Void
     var scrolls = true
-    @State private var opened: String?
+    /// The email shown in the reader popup. Owned by the office so the popup can sit in the middle of the room.
+    @Binding var opened: String?
     @State private var showDone = false
     @State private var filter = Filter.all
     @State private var query = ""
@@ -28,9 +29,9 @@ struct MailDrawer: View {
         return q.isEmpty || [l.message.from, l.message.subject, l.message.snippet].contains { $0.localizedCaseInsensitiveContains(q) }
     }
 
-    init(model: OfficeModel, person: Person, opened: String? = nil, scrolls: Bool = true, picked: Set<String>? = nil, filter: Filter = .all, edit: @escaping (Person) -> Void) {
+    init(model: OfficeModel, person: Person, opened: Binding<String?> = .constant(nil), scrolls: Bool = true, picked: Set<String>? = nil, filter: Filter = .all, edit: @escaping (Person) -> Void) {
         self.model = model; self.person = person; self.edit = edit; self.scrolls = scrolls
-        _opened = State(initialValue: opened); _filter = State(initialValue: filter)
+        _opened = opened; _filter = State(initialValue: filter)
         if let picked { _picking = State(initialValue: true); _picked = State(initialValue: picked) }
     }
 
@@ -197,8 +198,8 @@ struct MailDrawer: View {
         return VStack(alignment: .leading, spacing: 0) {
             Button {
                 if picking { if picked.contains(l.id) { picked.remove(l.id) } else { picked.insert(l.id) }; return }
-                opened = isOpen ? nil : l.id
-                if !isOpen && fresh { model.markSeen([l.id]) }
+                opened = l.id
+                if fresh { model.markSeen([l.id]) }
             } label: {
                 HStack(alignment: .top, spacing: 10) {
                     if picking { Image(systemName: picked.contains(l.id) ? "checkmark.square.fill" : "square").font(.system(size: 15, weight: .bold)).foregroundStyle(picked.contains(l.id) ? Color.newMail : .soft).frame(width: 10).padding(.top, 1) } else {
@@ -209,25 +210,26 @@ struct MailDrawer: View {
                             Spacer()
                             Text(l.message.date, format: .relative(presentation: .named)).font(.system(size: 12)).foregroundStyle(Color.soft).fixedSize()
                         }
-                        Text(l.message.subject.isEmpty ? "(no subject)" : l.message.subject).font(.system(size: 14, weight: fresh ? .bold : .medium)).lineLimit(isOpen ? nil : 1)
-                        if !isOpen {
-                            if let line = model.lines[l.id] {
-                                HStack(alignment: .firstTextBaseline, spacing: 5) {
-                                    Image(systemName: "text.line.first.and.arrowtriangle.forward").font(.system(size: 10, weight: .bold)).foregroundStyle(Color.newMail).accessibilityHidden(true)
-                                    Text(line).font(.system(size: 13)).foregroundStyle(Color.paper.opacity(0.92)).lineLimit(3)
-                                }.accessibilityLabel("Summary: \(line)")
-                            } else { Text(l.message.snippet).font(.system(size: 13)).foregroundStyle(Color.soft).lineLimit(2) }
-                        }
+                        Text(l.message.subject.isEmpty ? "(no subject)" : l.message.subject).font(.system(size: 14, weight: fresh ? .bold : .medium)).lineLimit(1)
+                        if let line = model.lines[l.id] {
+                            HStack(alignment: .firstTextBaseline, spacing: 5) {
+                                Image(systemName: "text.line.first.and.arrowtriangle.forward").font(.system(size: 10, weight: .bold)).foregroundStyle(Color.newMail).accessibilityHidden(true)
+                                Text(line).font(.system(size: 13)).foregroundStyle(Color.paper.opacity(0.92)).lineLimit(3)
+                            }.accessibilityLabel("Summary: \(line)")
+                        } else { Text(l.message.snippet).font(.system(size: 13)).foregroundStyle(Color.soft).lineLimit(2) }
                         flags(l)
                     }.frame(maxWidth: .infinity, alignment: .leading)
                 }.padding(.horizontal, 16).padding(.vertical, 12).contentShape(Rectangle())
-            }.buttonStyle(.plain).accessibilityHint(picking ? "Select" : isOpen ? "Collapse" : "Open").accessibilityAddTraits(picking && picked.contains(l.id) ? .isSelected : []).accessibilityValue(fresh ? "Unread" : "Read")
-            if isOpen && !picking { detail(l) } else if !picking, let s = model.suggestion(l) { suggest(l, s).padding(.leading, 34).padding(.bottom, 12) }
+            }.buttonStyle(.plain).accessibilityHint(picking ? "Select" : "Open").accessibilityAddTraits(picking && picked.contains(l.id) ? .isSelected : []).accessibilityValue(fresh ? "Unread" : "Read")
+            if !picking, let s = model.suggestion(l) { suggest(l, s).padding(.leading, 34).padding(.bottom, 12) }
             Rectangle().fill(Color.ink.opacity(0.6)).frame(height: 1.5).padding(.leading, 34)
-        }.background(isOpen ? Color.well : .clear).id(l.id)
+        }.background(isOpen && !picking ? Color.well : .clear)
+        .overlay(alignment: .leading) { if isOpen && !picking { Rectangle().fill(Color.newMail).frame(width: 4) } }
+        .id(l.id)
     }
 
-    private func sender(_ l: Letter) -> String {
+    private func sender(_ l: Letter) -> String { Self.sender(l) }
+    static func sender(_ l: Letter) -> String {
         let name = l.message.from.split(separator: "<").first.map { $0.trimmingCharacters(in: .whitespaces) } ?? ""
         return name.isEmpty ? l.message.from : name
     }
@@ -242,38 +244,6 @@ struct MailDrawer: View {
     }
     private func suggest(_ l: Letter, _ p: Person) -> some View {
         Button { model.move(l, to: p) } label: { Label("Give to \(p.name)", systemImage: "arrow.right") }.buttonStyle(PaperButton())
-    }
-
-    private func why(_ l: Letter) -> String {
-        switch l.assignment.source {
-        case .user: return "You placed this here."
-        case .jev: return "\(l.assignment.judgment?.model == "demo" ? "Demo keyword match" : "Jev"), \(Int((l.assignment.judgment?.confidence ?? 0) * 100))% sure."
-        case .unsorted: return model.suggestion(l).map { "Not sure. Closest match is \($0.name)." } ?? "No desk matched this."
-        }
-    }
-
-    private func link(_ l: Letter) -> URL? {
-        guard let a = (try? model.store.state("gmailAccount")) ?? nil, l.message.threadId.allSatisfy(\.isHexDigit) else { return nil }
-        var c = URLComponents(string: "https://mail.google.com/mail/")!
-        c.queryItems = [URLQueryItem(name: "authuser", value: a)]; c.fragment = "all/\(l.message.threadId)"
-        return c.url
-    }
-
-    private func detail(_ l: Letter) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(l.message.from).font(.system(size: 12)).foregroundStyle(Color.soft).textSelection(.enabled)
-            Text(l.message.excerpt.isEmpty ? l.message.snippet : l.message.excerpt).font(.system(size: 14)).lineSpacing(3).textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
-            Text(why(l)).font(.system(size: 12)).foregroundStyle(Color.soft)
-            if !model.isDemo, let u = link(l) { Link("Open in Gmail", destination: u).font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.paper) }
-            HStack(spacing: 8) {
-                Button(l.message.done ? "Not done" : "Mark done") { opened = nil; model.setDone(l, !l.message.done) }.buttonStyle(PaperButton(prominent: true))
-                if let s = model.suggestion(l) { suggest(l, s) }
-                Menu {
-                    ForEach(model.people.filter { $0.id != person.id }) { p in Button("\(p.name), \(p.category)") { opened = nil; model.move(l, to: p) } }
-                    if l.assignment.source == .unsorted { Divider(); Button("Keep with \(person.name)") { model.move(l, to: person) } }
-                } label: { Label("Move to", systemImage: "chevron.down") }.menuStyle(.button).buttonStyle(PaperButton()).fixedSize()
-            }
-        }.padding(.leading, 34).padding(.trailing, 16).padding(.bottom, 16)
     }
 }
 

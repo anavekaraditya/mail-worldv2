@@ -89,19 +89,34 @@ struct OfficeView: View {
     @State private var draft: Draft?
     @State private var showPeople = false
     @State private var showSettings = false
+    @State private var opened: String?
     @AppStorage("welcomed") private var welcomed = false
 
     var body: some View {
+        let person = model.person(model.selected)
+        let reading = person.flatMap { p in opened.flatMap { id in model.mail(for: p.id).first { $0.id == id } } }
         ZStack(alignment: .topTrailing) {
             OfficeCanvas(scene: scene).ignoresSafeArea()
                 .accessibilityLabel("Office").accessibilityHint("Use the People button to reach each desk")
+            if reading != nil {
+                // Dims the room behind the email. Clicking it closes the email; the desk's list stays bright and usable.
+                Color.black.opacity(0.35).ignoresSafeArea().contentShape(Rectangle()).onTapGesture { opened = nil }
+                    .accessibilityHidden(true).transition(.opacity)
+            }
             VStack(alignment: .trailing, spacing: 12) {
                 TopBar(model: model, add: { draft = Draft(person: nil) }, showPeople: $showPeople, settings: { showSettings = true }, app: app)
-                if let p = model.person(model.selected) {
-                    MailDrawer(model: model, person: p, edit: { draft = Draft(person: $0) }).id(p.id)
+                if let p = person {
+                    MailDrawer(model: model, person: p, opened: $opened, edit: { draft = Draft(person: $0) }).id(p.id)
                         .transition(reduceMotion ? .opacity : .move(edge: .trailing).combined(with: .opacity))
                 } else { Spacer(minLength: 0) }
             }.padding(14)
+            if let p = person, let l = reading {
+                // Centred in the room, clear of the desk's list on the right.
+                MailReader(model: model, person: p, letter: l) { opened = nil }
+                    .padding(.leading, 28).padding(.trailing, 442).padding(.top, 80).padding(.bottom, 28)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .transition(reduceMotion ? .opacity : .scale(scale: 0.96).combined(with: .opacity))
+            }
             VStack(alignment: .leading, spacing: 10) {
                 if !welcomed && model.isDemo && model.selected == nil {
                     WelcomeCard(model: model, add: { draft = Draft(person: nil) }) { welcomed = true }.transition(.opacity)
@@ -119,6 +134,7 @@ struct OfficeView: View {
             }.padding(22).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
         }
         .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: model.selected)
+        .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: reading == nil)
         .sheet(item: $draft) { PersonEditor(model: model, person: $0.person) }
         .sheet(isPresented: $showSettings) { SettingsView(model: model, app: app) }
         .alert("Something went wrong", isPresented: Binding(get: { model.problem != nil }, set: { if !$0 { model.problem = nil } })) { Button("OK") {} } message: { Text(model.problem ?? "") }
@@ -133,7 +149,7 @@ struct OfficeView: View {
         .onReceive(model.objectWillChange.receive(on: DispatchQueue.main)) { scene.apply(model.desks) }
         .onReceive(model.landed) { scene.deliver(to: $0) }
         .onChange(of: model.deliveries) { scene.openDoor() }
-        .onChange(of: model.selected) { if let s = model.selected { scene.show(s, inset: 414); scene.focus(s) } else { scene.recenter() } }
+        .onChange(of: model.selected) { opened = nil; if let s = model.selected { scene.show(s, inset: 414); scene.focus(s) } else { scene.recenter() } }
         .onChange(of: reduceMotion) { scene.calm = reduceMotion || reduceTransparency }
     }
 }

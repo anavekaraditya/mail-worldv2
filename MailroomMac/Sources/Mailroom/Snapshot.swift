@@ -15,6 +15,23 @@ enum Snapshot {
             if let i = view.texture(from: scene)?.cgImage() { save(i, n) }
             else { print("no image for \(n)") }
         }
+        /// The room with time running, so idle animations (clock, sleepers, steam, dust) can be watched as a GIF.
+        func life(_ n: String, _ size: CGSize, _ desks: [DeskState], frames: Int = 48, every: Double = 0.125) async {
+            let win = NSWindow(contentRect: CGRect(origin: CGPoint(x: -6000, y: -6000), size: size), styleMask: [.borderless], backing: .buffered, defer: false)
+            let view = SKView(frame: CGRect(origin: .zero, size: size)), scene = OfficeScene(size: size)
+            win.contentView = view; win.orderFrontRegardless()
+            scene.apply(desks); view.presentScene(scene); scene.zoom(0.75)
+            try? await Task.sleep(for: .seconds(1.5))
+            guard let gif = CGImageDestinationCreateWithURL(dir.appendingPathComponent(n) as CFURL, "com.compuserve.gif" as CFString, frames, nil) else { return }
+            CGImageDestinationSetProperties(gif, [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFLoopCount: 0]] as CFDictionary)
+            for _ in 0..<frames {
+                if let i = view.texture(from: scene)?.cgImage() {
+                    CGImageDestinationAddImage(gif, i, [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFDelayTime: every]] as CFDictionary)
+                }
+                try? await Task.sleep(for: .seconds(every))
+            }
+            CGImageDestinationFinalize(gif); win.orderOut(nil)
+        }
         func panel<V: View>(_ n: String, _ size: CGSize, _ v: V) async {
             let host = NSHostingView(rootView: v.frame(width: size.width, height: size.height).background(Color(0x7A0A1B)))
             let win = NSWindow(contentRect: CGRect(origin: .zero, size: size), styleMask: [.borderless], backing: .buffered, defer: false)
@@ -28,6 +45,7 @@ enum Snapshot {
             await m.seedDemo()
             room("room.png", CGSize(width: 1280, height: 800), m.desks)
             room("wide.png", CGSize(width: 1280, height: 800), m.desks, zoom: 1.6)
+            await life("room-life.gif", CGSize(width: 960, height: 600), m.desks)
             // People standing in the doorway light with nothing new must not look lit.
             let quiet = m.desks.map { d in d.person.name == "Mara" || d.person.name == "June" ? DeskState(person: d.person, open: d.open) : d }
             room("spotlight.png", CGSize(width: 1280, height: 800), quiet)
@@ -36,7 +54,8 @@ enum Snapshot {
             await panel("welcome.png", CGSize(width: 460, height: 240), WelcomeCard(model: m, add: {}, close: {}).padding(20))
             await panel("people-list.png", CGSize(width: 320, height: 380), PeopleList(model: m, add: {}, close: {}))
             let d = CGSize(width: 440, height: 720)
-            await panel("drawer-fin.png", d, MailDrawer(model: m, person: fin, opened: m.mail(for: fin.id).first?.id, scrolls: false) { _ in }.padding(14))
+            await panel("drawer-fin.png", d, MailDrawer(model: m, person: fin, opened: .constant(m.mail(for: fin.id).first?.id), scrolls: false) { _ in }.padding(14))
+            if let l = m.mail(for: fin.id).first { await panel("reader.png", CGSize(width: 680, height: 600), MailReader(model: m, person: fin, letter: l) {}.padding(24)) }
             await panel("drawer-mara.png", d, MailDrawer(model: m, person: m.manager, scrolls: false) { _ in }.padding(14))
             m.setSummaries("test", FakeSummarizer()); await m.summarize(m.manager)
             await panel("drawer-brief.png", CGSize(width: 440, height: 1100), MailDrawer(model: m, person: m.manager, scrolls: false) { _ in }.padding(14))
@@ -86,7 +105,7 @@ enum Snapshot {
             _ = await real.connectJev("simulated")
             await panel("backlog-jev.png", CGSize(width: 560, height: 140), BacklogBar(model: real, gmail: app.gmail) {}.padding(14))
             await real.sortHeld()
-            if let p = real.people.first(where: { !real.mail(for: $0.id).isEmpty }) { await panel("drawer-real.png", d, MailDrawer(model: real, person: p, opened: real.mail(for: p.id).first?.id, scrolls: false) { _ in }.padding(14)) }
+            if let p = real.people.first(where: { !real.mail(for: $0.id).isEmpty }) { await panel("drawer-real.png", d, MailDrawer(model: real, person: p, opened: .constant(real.mail(for: p.id).first?.id), scrolls: false) { _ in }.padding(14)) }
             FakeGoogle.expired = true; await app.gmail.sync()
             await panel("gmail-expired.png", CGSize(width: 560, height: 320), GmailSettings(app: app).padding(24).background(Color.panel).foregroundStyle(Color.paper))
             await panel("gmail-bar.png", CGSize(width: 700, height: 90), GmailBar(gmail: app.gmail) {}.padding(14))
