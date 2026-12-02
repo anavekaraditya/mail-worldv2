@@ -305,9 +305,27 @@ final class GmailTests: XCTestCase {
         XCTAssertEqual(m.workers.map(\.name), d.workers.map(\.name)); XCTAssertTrue(m.letters.isEmpty)
         m.remove(m.workers[0]); let n = m.workers.count; try m.adopt(d); XCTAssertEqual(m.workers.count, n)
     }
+    func testSameTimeMailKeepsOneOrder() async throws {
+        // Four sorts run at once, so mail with equal dates lands in any order. The list must still match a fresh read.
+        let when = Date(timeIntervalSince1970: 1_000)
+        let m = try office(); try m.admit((0..<30).map { var x = DemoMail.message($0, date: when); x.id = "t\($0)"; return x }, holdBefore: Date())
+        await m.sortHeld()
+        XCTAssertEqual(m.letters.map(\.id), try OfficeModel(store: m.store, isDemo: false).letters.map(\.id))
+        XCTAssertEqual(m.letters.map(\.id), m.letters.map(\.id).sorted(by: >))
+    }
+    func testWaitingCountsDownWhileSorting() async throws {
+        let m = try office(); try m.admit((0..<40).map { var x = DemoMail.message($0, date: Date(timeIntervalSince1970: Double($0))); x.id = "w\($0)"; return x }, holdBefore: Date())
+        var seen: [Int] = []; let watch = m.$waiting.sink { seen.append($0) }
+        await m.sortHeld(); watch.cancel()
+        let during = seen.drop { $0 != 40 }
+        XCTAssertEqual(during.first, 40, "starts from the released older mail, not the stale count")
+        XCTAssertEqual(Array(during), during.sorted(by: >), "only goes down"); XCTAssertEqual(seen.last, 0)
+        XCTAssertGreaterThan(Set(during).count, 10, "shows progress, not just start and end")
+    }
     func testLargeInboxSortsQuickly() async throws {
         let m = try office(); try m.admit((0..<3000).map { var x = DemoMail.message($0, date: Date(timeIntervalSince1970: Double($0))); x.id = "\($0)"; return x }, holdBefore: Date())
         let t = Date(); await m.sortHeld(); XCTAssertEqual(m.letters.count, 3000); XCTAssertEqual(m.letters, m.letters.sorted { $0.message.date > $1.message.date })
+        XCTAssertEqual(m.waiting, 0); XCTAssertEqual(m.letters, try OfficeModel(store: m.store, isDemo: false).letters)
         print("sorted 3000 in", Date().timeIntervalSince(t)); XCTAssertLessThan(Date().timeIntervalSince(t), 20)
     }
 

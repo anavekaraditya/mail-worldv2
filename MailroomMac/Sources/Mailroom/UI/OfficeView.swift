@@ -27,7 +27,8 @@ struct TopBar: View {
         .inked(14)
     }
     private var status: String {
-        if model.sorting { return "Sorting…" }
+        // Large first imports take minutes with Jev, so say how many are left.
+        if model.sorting { return model.waiting > 1 ? "Sorting, \(model.waiting.formatted()) left" : "Sorting…" }
         if model.waiting > 0 { return "\(model.waiting) waiting to be sorted" }
         let n = model.desks.reduce(0) { $0 + $1.unseen }
         let how = model.usesJev ? "sorted by Jev" : nil

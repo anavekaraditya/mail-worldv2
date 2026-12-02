@@ -22,6 +22,7 @@ enum Snapshot {
             host.layoutSubtreeIfNeeded(); try? await Task.sleep(for: .milliseconds(250))
             if let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) { host.cacheDisplay(in: host.bounds, to: rep); if let i = rep.cgImage { save(i, n) } }
         }
+        PersonEditor.fixedSeed = 7  // New people get a random look. Renders must repeat exactly.
         do {
             let m = try OfficeModel(store: Store())
             await m.seedDemo()

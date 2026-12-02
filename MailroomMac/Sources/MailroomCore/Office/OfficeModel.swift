@@ -235,6 +235,7 @@ public final class OfficeModel: ObservableObject {
         guard !sorting, !erasing else { return }
         retry?.cancel(); retry = nil
         sorting = true; sortIssue = nil
+        if let n = try? store.waitingCount() { waiting = n }
         // Mail that arrives while we work is picked up by the next pass.
         var failed: Set<String> = []
         while !erasing, sortIssue?.stops != true, let batch = try? store.waiting().filter({ !failed.contains($0.id) }), !batch.isEmpty {
@@ -258,6 +259,7 @@ public final class OfficeModel: ObservableObject {
 
     private func finishSorting() {
         sorting = false
+        if let n = try? store.waitingCount() { waiting = n }
         // Nothing the app can do about a bad key, so only outages are retried.
         guard let issue = sortIssue, issue.retries, waiting > 0 else { retryCount = 0; return }
         let wait = retryDelay(retryCount); retryCount += 1
@@ -290,13 +292,24 @@ public final class OfficeModel: ObservableObject {
     }
 
     /// Updates one email in memory. Re-reading everything would stall the room on a large inbox.
-    private func refresh(_ id: String, _ now: [Person]) throws {
+    /// `fresh` means it had no desk before, so it is not in `letters` yet and was counted as waiting.
+    private func refresh(_ id: String, _ now: [Person], fresh: Bool) throws {
         if people != now { try reload(); return }
         guard let a = try store.assignment(id), let m = try store.message(id) else { return }
         let l = Letter(message: m, assignment: a)
-        if let i = letters.firstIndex(where: { $0.id == id }) { letters[i] = l }
-        else { letters.insert(l, at: letters.firstIndex { $0.message.date < m.date } ?? letters.count) }
-        waiting = try store.waitingCount()
+        if !fresh, let i = letters.firstIndex(where: { $0.id == id }) { letters[i] = l }
+        else { letters.insert(l, at: Self.slot(for: m, in: letters)) }
+        // finishSorting recounts from the database, so a running estimate is enough here.
+        if fresh && waiting > 0 { waiting -= 1 }
+    }
+
+    /// Where a message goes in a newest-first list. Equal dates fall back to id, the same order the store reads them in,
+    /// so the list does not depend on which sort finished first.
+    static func slot(for m: Message, in ls: [Letter]) -> Int {
+        func after(_ o: Message) -> Bool { o.date < m.date || (o.date == m.date && o.id < m.id) }
+        var lo = 0, hi = ls.count
+        while lo < hi { let mid = (lo + hi) / 2; if after(ls[mid].message) { hi = mid } else { lo = mid + 1 } }
+        return lo
     }
 
     private func place(_ m: Message, _ judgment: Judgment?) -> Bool {
@@ -307,7 +320,7 @@ public final class OfficeModel: ObservableObject {
             let a = SortingRules.decide(messageId: m.id, judgment: judgment, existing: existing, people: now, managerId: manager.id, thresholds: thresholds)
             try store.assign(a)
             if existing == nil { landed.send(a.personId) }
-            try refresh(m.id, now)
+            try refresh(m.id, now, fresh: existing == nil)
             return true
         } catch { sortIssue = SortIssue(text: "Sorted mail could not be saved. \(error)", stops: true, retries: false, badKey: false); return false }
     }

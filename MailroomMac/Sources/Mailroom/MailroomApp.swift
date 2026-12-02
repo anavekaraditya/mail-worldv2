@@ -10,6 +10,11 @@ enum Launcher {
             // SwiftUI layout needs a running app, so render from inside one and leave.
             Task { @MainActor in await Snapshot.run(dir); exit(0) }
             NSApplication.shared.run()
+        } else if let i = CommandLine.arguments.firstIndex(of: "--snapshot-check"), CommandLine.arguments.count > i + 1 {
+            _ = NSApplication.shared
+            let dir = CommandLine.arguments[i + 1]
+            Task { @MainActor in exit(await SnapshotCheck.run(dir) ? 0 : 1) }
+            NSApplication.shared.run()
         } else if let i = CommandLine.arguments.firstIndex(of: "--iconset"), CommandLine.arguments.count > i + 1 {
             let args = CommandLine.arguments, art = args.firstIndex(of: "--from").flatMap { args.count > $0 + 1 ? URL(fileURLWithPath: args[$0 + 1]) : nil }
             do { try Logo.iconset(URL(fileURLWithPath: args[i + 1]), from: art); exit(0) } catch { print(error); exit(1) }

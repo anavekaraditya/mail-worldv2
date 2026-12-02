@@ -7,6 +7,7 @@ final class FakeGoogle: URLProtocol {
     nonisolated(unsafe) static var extra: [String] = []
     nonisolated(unsafe) static var signed = 0
     static var old = (0..<14).map { "a\($0)" }
+    static let start = Date()
     static var session: URLSession { JevClient.privateSession([FakeGoogle.self]) }
     static let client = GoogleClient(id: "simulated.apps.googleusercontent.com", secret: nil)
     /// Plays the browser: approves and returns to the app.
@@ -31,7 +32,9 @@ final class FakeGoogle: URLProtocol {
         case "messages": out = ["messages": Self.old.map { ["id": $0] }]
         default:
             let m = DemoMail.message(Int(id.dropFirst()) ?? 0), fresh = Self.extra.contains(id)
-            let ms = (Date().timeIntervalSince1970 + (fresh ? 60 : -86400)) * 1000
+            // Fixed spacing from one start time, so the order never depends on which fetch finished first.
+            let n = Double(Int(id.dropFirst()) ?? 0)
+            let ms = (Self.start.timeIntervalSince1970 + (fresh ? 60 : -86400 - n * 600)) * 1000
             out = ["id": id, "threadId": "abc", "labelIds": ["INBOX", "UNREAD"], "snippet": m.snippet, "internalDate": String(Int(ms)),
                    "payload": ["mimeType": "text/html", "headers": [["name": "From", "value": m.from], ["name": "Subject", "value": m.subject]], "body": ["data": Data("<p>\(m.excerpt)</p>".utf8).base64EncodedString()]] as [String: Any]]
         }

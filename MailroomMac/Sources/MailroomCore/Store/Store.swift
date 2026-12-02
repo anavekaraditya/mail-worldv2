@@ -145,11 +145,11 @@ public final class Store: @unchecked Sendable {
         }
     }
 
-    public func messages() throws -> [Message] { try db.run("SELECT * FROM message ORDER BY date DESC").map(message) }
+    public func messages() throws -> [Message] { try db.run("SELECT * FROM message ORDER BY date DESC, id DESC").map(message) }
 
     /// Mail that has not been given a desk yet.
     public func waiting() throws -> [Message] {
-        try db.run("SELECT * FROM message WHERE id NOT IN (SELECT message FROM assignment) AND id NOT IN (SELECT message FROM held) ORDER BY date DESC").map(message)
+        try db.run("SELECT * FROM message WHERE id NOT IN (SELECT message FROM assignment) AND id NOT IN (SELECT message FROM held) ORDER BY date DESC, id DESC").map(message)
     }
 
     public func message(_ id: String) throws -> Message? { try db.run("SELECT * FROM message WHERE id=?", [.text(id)]).first.map(message) }

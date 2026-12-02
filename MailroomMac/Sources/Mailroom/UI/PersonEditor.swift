@@ -18,9 +18,13 @@ struct PersonEditor: View {
     static let hairs: [UInt32] = [0x22141A, 0x4A2A20, 0x7A2E1E, 0xC98A3A, 0xE6CFA0, 0x9A8E92, 0x7C4A8E, 0x2F7F86]
     static let accents: [UInt32] = [0xEFE9E4, 0xE2A23B, 0xD9795D, 0xC95C80, 0x7C6BB0, 0x4F79A8, 0x4FA39A, 0x6FA05A]
 
+    /// Set by screenshot renders so a new person always gets the same look.
+    nonisolated(unsafe) static var fixedSeed: UInt64?
+
     static func randomLook() -> Look {
-        Look(skin: skins.randomElement()!, hair: Look.Hair.allCases.randomElement()!, hairColor: hairs.randomElement()!,
-             outfit: Look.Outfit.allCases.randomElement()!, accent: accents.randomElement()!, accessory: Look.Accessory.allCases.randomElement()!)
+        var g = AnyRandom(fixedSeed)
+        return Look(skin: skins.randomElement(using: &g)!, hair: Look.Hair.allCases.randomElement(using: &g)!, hairColor: hairs.randomElement(using: &g)!,
+                    outfit: Look.Outfit.allCases.randomElement(using: &g)!, accent: accents.randomElement(using: &g)!, accessory: Look.Accessory.allCases.randomElement(using: &g)!)
     }
 
     init(model: OfficeModel, person: Person?, tab: Int = 0, trial: Result<[OfficeModel.Trial], JevError>? = nil, height: CGFloat = 620) {
@@ -233,5 +237,18 @@ struct PersonEditor: View {
             }.buttonStyle(PaperButton(prominent: true)).keyboardShortcut(.defaultAction)
         }
         .padding(16).background(Color(0x2A0710)).overlay(alignment: .top) { Rectangle().fill(Color.ink).frame(height: 2) }
+    }
+}
+
+/// The system generator, or a repeatable one when a seed is given.
+struct AnyRandom: RandomNumberGenerator {
+    private var state: UInt64?
+    init(_ seed: UInt64?) { state = seed }
+    mutating func next() -> UInt64 {
+        guard var x = state else { var sys = SystemRandomNumberGenerator(); return sys.next() }
+        // SplitMix64
+        x &+= 0x9E3779B97F4A7C15; state = x
+        var z = x; z = (z ^ (z >> 30)) &* 0xBF58476D1CE4E5B9; z = (z ^ (z >> 27)) &* 0x94D049BB133111EB
+        return z ^ (z >> 31)
     }
 }
