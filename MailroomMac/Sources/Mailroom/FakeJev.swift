@@ -31,7 +31,10 @@ struct FakeSummarizer: Summarizer {
     func brief(_ items: [BriefItem], person: Person) async throws -> [(text: String, refs: [Int])] {
         let reply = items.enumerated().filter { $0.element.needsReply }.map { $0.offset + 1 }
         var out: [(String, [Int])] = []
-        if !reply.isEmpty { out.append(("\(reply.count == 1 ? "One person is" : "\(reply.count) people are") waiting on a reply, including \(items[reply[0] - 1].from).", reply)) }
+        if !reply.isEmpty {
+            let first = items[reply[0] - 1].from
+            out.append((reply.count == 1 ? "\(first) is waiting on a reply." : "\(reply.count) people are waiting on a reply, including \(first).", reply))
+        }
         out.append(("Security: a sign-in from a new device needs checking.", items.enumerated().filter { $0.element.subject.contains("sign-in") }.map { $0.offset + 1 }))
         out.append(("The rest is a newsletter and an order update, nothing due.", items.enumerated().filter { $0.element.subject.contains("roundup") || $0.element.subject.contains("Order") }.map { $0.offset + 1 }))
         return out

@@ -95,8 +95,9 @@ struct MailDrawer: View {
                 HStack(spacing: 6) {
                     ForEach(Filter.allCases, id: \.self) { f in
                         let n = f == .all ? open.count : open.filter { keep($0, f) }.count
-                        Button { filter = f } label: { Text(f == .all ? "All \(n)" : "\(f.rawValue) \(n)") }
-                            .buttonStyle(Chip(on: filter == f)).accessibilityAddTraits(filter == f ? .isSelected : [])
+                        // An empty filter is noise. The chosen one stays so the user can see and leave it.
+                        if f == .all || n > 0 || filter == f { Button { filter = f } label: { Text(f == .all ? "All \(n)" : "\(f.rawValue) \(n)") }
+                            .buttonStyle(Chip(on: filter == f)).accessibilityAddTraits(filter == f ? .isSelected : []) }
                     }
                 }.padding(.vertical, 2)
             }
