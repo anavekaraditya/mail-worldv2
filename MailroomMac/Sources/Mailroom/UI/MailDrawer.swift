@@ -14,6 +14,11 @@ struct MailDrawer: View {
     @State private var picking = false
     @State private var picked: Set<String> = []
     @FocusState private var searching: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// The brief folds away once the list scrolls, to give the mail room. Opening it again resets where that counts from.
+    @State private var briefOpen = true
+    @State private var openedAt: CGFloat = 0
+    @State private var scrollTop: CGFloat = 0
 
     enum Filter: String, CaseIterable { case all = "All", new = "New", reply = "Needs reply", urgent = "Urgent" }
     private func keep(_ l: Letter) -> Bool { keep(l, filter) }
@@ -29,9 +34,9 @@ struct MailDrawer: View {
         return q.isEmpty || [l.message.from, l.message.subject, l.message.snippet].contains { $0.localizedCaseInsensitiveContains(q) }
     }
 
-    init(model: OfficeModel, person: Person, opened: Binding<String?> = .constant(nil), scrolls: Bool = true, picked: Set<String>? = nil, filter: Filter = .all, edit: @escaping (Person) -> Void) {
+    init(model: OfficeModel, person: Person, opened: Binding<String?> = .constant(nil), scrolls: Bool = true, picked: Set<String>? = nil, filter: Filter = .all, briefOpen: Bool = true, edit: @escaping (Person) -> Void) {
         self.model = model; self.person = person; self.edit = edit; self.scrolls = scrolls
-        _opened = opened; _filter = State(initialValue: filter)
+        _opened = opened; _filter = State(initialValue: filter); _briefOpen = State(initialValue: briefOpen)
         if let picked { _picking = State(initialValue: true); _picked = State(initialValue: picked) }
     }
 
@@ -43,15 +48,21 @@ struct MailDrawer: View {
             if !mail.isEmpty { tools(allOpen) }
             Rectangle().fill(Color.ink).frame(height: 2)
             if !allOpen.isEmpty && filter == .all && query.isEmpty && !picking, model.summarizer != nil {
-                BriefCard(model: model, person: person) { id in opened = id; filter = .all }
+                BriefCard(model: model, person: person, expanded: Binding(get: { briefOpen }, set: { setBrief($0) })) { id in opened = id; filter = .all }
                     .padding(.horizontal, 12).padding(.top, 12)
             }
             if mail.isEmpty { empty("Nothing here yet", person.isManager ? "Mail with no clear desk lands here." : "New \(person.category.lowercased()) mail will arrive at this desk.") }
             else if open.isEmpty && done.isEmpty { empty("Nothing matches", "Try another filter or search.") }
             else if scrolls {
                 ScrollViewReader { reader in
-                    ScrollView { list(open, done) }
-                        .onChange(of: opened) { if let id = opened { withAnimation(.easeOut(duration: 0.15)) { reader.scrollTo(id) } } }
+                    ScrollView {
+                        list(open, done).background(ScrollWatcher { y in
+                            scrollTop = y
+                            // Only a real scroll down folds it, not the small bounce at the top.
+                            if briefOpen && y > openedAt + 30 { setBrief(false) }
+                        })
+                    }
+                    .onChange(of: opened) { if let id = opened { withAnimation(.easeOut(duration: 0.15)) { reader.scrollTo(id) } } }
                 }
             } else { list(open, done); Spacer(minLength: 0) }
             if picking { bulk(open) }
@@ -60,6 +71,12 @@ struct MailDrawer: View {
         .clipShape(RoundedRectangle(cornerRadius: 14)).inked(14).foregroundStyle(Color.paper)
         .accessibilityElement(children: .contain).accessibilityLabel("\(person.name)'s mail")
         .onReceive(MacBridge.shared.commands) { run($0, open) }
+    }
+
+    private func setBrief(_ open: Bool) {
+        guard open != briefOpen else { return }
+        if open { openedAt = max(0, scrollTop) }
+        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) { briefOpen = open }
     }
 
     /// Keyboard commands from the Go menu, acting on the emails as they are listed.
@@ -251,15 +268,29 @@ struct MailDrawer: View {
 struct BriefCard: View {
     @ObservedObject var model: OfficeModel
     let person: Person
+    @Binding var expanded: Bool
     var open: (String) -> Void
+
+    init(model: OfficeModel, person: Person, expanded: Binding<Bool> = .constant(true), open: @escaping (String) -> Void) {
+        self.model = model; self.person = person; _expanded = expanded; self.open = open
+    }
 
     var body: some View {
         let basis = OfficeModel.basis(model.briefMail(person.id)), brief = model.briefs[person.id], current = brief?.basis == basis
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: expanded ? 10 : 6) {
             HStack(spacing: 6) {
-                Image(systemName: "sparkles").foregroundStyle(Color.newMail).accessibilityHidden(true)
-                Text("WHAT MATTERS").font(.system(size: 11, weight: .heavy, design: .rounded)).kerning(0.8)
-                Spacer()
+                Button { expanded.toggle() } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: "sparkles").foregroundStyle(Color.newMail).accessibilityHidden(true)
+                        Text("WHAT MATTERS").font(.system(size: 11, weight: .heavy, design: .rounded)).kerning(0.8)
+                        Image(systemName: "chevron.down").font(.system(size: 10, weight: .bold)).foregroundStyle(Color.soft)
+                            .rotationEffect(.degrees(expanded ? 0 : -90)).accessibilityHidden(true)
+                        Spacer(minLength: 0)
+                    }.contentShape(Rectangle())
+                }
+                .buttonStyle(.plain).help(expanded ? "Hide the brief" : "Show the brief")
+                .accessibilityLabel("What matters").accessibilityValue(expanded ? "Shown" : "Hidden")
+                .accessibilityHint(expanded ? "Hides the brief" : "Shows the brief")
                 if let r = model.reading[person.id] {
                     ProgressView().controlSize(.small).accessibilityHidden(true)
                     Text(r.of == 0 ? "Writing…" : "Reading \(r.done) of \(r.of)…").font(.system(size: 12)).foregroundStyle(Color.soft)
@@ -268,7 +299,13 @@ struct BriefCard: View {
                         .buttonStyle(.plain).foregroundStyle(Color.soft).help("Write again").accessibilityLabel("Write the brief again")
                 }
             }
-            if let e = model.summaryIssue[person.id] {
+            if !expanded {
+                // Folded: just enough to know whether it is worth opening.
+                if let first = brief?.points.first, model.summaryIssue[person.id] == nil {
+                    let more = (brief?.points.count ?? 1) - 1
+                    Text(first.text + (more > 0 ? "  +\(more) more" : "")).font(.system(size: 12)).foregroundStyle(Color.soft).lineLimit(1)
+                }
+            } else if let e = model.summaryIssue[person.id] {
                 Label(e.message, systemImage: "exclamationmark.circle.fill").font(.system(size: 13)).foregroundStyle(Color.danger).fixedSize(horizontal: false, vertical: true)
                 Button("Try again") { Task { await model.summarize(person, force: true) } }.buttonStyle(PaperButton())
             } else if let brief {
@@ -304,5 +341,30 @@ struct BriefCard: View {
     private func source(_ l: Letter) -> String {
         let n = l.message.from.split(separator: "<").first.map { $0.trimmingCharacters(in: .whitespaces) } ?? ""
         return String((n.isEmpty ? l.message.from : n).prefix(18))
+    }
+}
+
+/// Reports how far the enclosing scroll view has moved down from its top. Watches AppKit directly,
+/// because a GeometryReader inside a SwiftUI ScrollView does not hear about every scroll on macOS 14.
+private struct ScrollWatcher: NSViewRepresentable {
+    var changed: (CGFloat) -> Void
+    func makeNSView(context: Context) -> Probe { Probe() }
+    func updateNSView(_ v: Probe, context: Context) { v.changed = changed }
+
+    final class Probe: NSView {
+        var changed: ((CGFloat) -> Void)?
+        private var watching: NSObjectProtocol?
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            if let w = watching { NotificationCenter.default.removeObserver(w); watching = nil }
+            guard window != nil, let clip = enclosingScrollView?.contentView else { return }
+            clip.postsBoundsChangedNotifications = true
+            watching = NotificationCenter.default.addObserver(forName: NSView.boundsDidChangeNotification, object: clip, queue: .main) { [weak self, weak clip] _ in
+                guard let clip else { return }
+                let y = clip.isFlipped ? clip.bounds.minY : (clip.documentView.map { $0.frame.height - clip.bounds.maxY } ?? 0)
+                self?.changed?(y)
+            }
+        }
+        deinit { if let w = watching { NotificationCenter.default.removeObserver(w) } }
     }
 }

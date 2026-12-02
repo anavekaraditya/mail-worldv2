@@ -6,7 +6,7 @@ public enum SecurityMail {
     /// Shown in place of a summary, and sent instead of the subject when a brief is written.
     public static let note = "Security email, such as a sign-in code or password reset. Kept on this Mac: open it to read."
 
-    nonisolated(unsafe) private static let pattern = try! NSRegularExpression(pattern: [
+    private static let pattern = try! NSRegularExpression(pattern: [
         #"\b(verification|security|confirmation|authentication|access|login|log[- ]?in|sign[- ]?in|one[- ]time|2fa|mfa)[- ](code|pass[- ]?code|password|pin|link)s?\b"#,
         #"\byour (\w+ )?code is\b"#,
         #"\b(otp|passcode|magic link|two[- ]factor|2-step|password reset|reset (your |my )?password|forgot (your )?password)\b"#

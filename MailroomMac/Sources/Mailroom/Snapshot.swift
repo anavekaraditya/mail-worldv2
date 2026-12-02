@@ -32,6 +32,20 @@ enum Snapshot {
             }
             CGImageDestinationFinalize(gif); win.orderOut(nil)
         }
+        /// A live drawer whose list is scrolled down, to show what scrolling does to it.
+        func scrolled<V: View>(_ n: String, _ size: CGSize, _ v: V) async {
+            let host = NSHostingView(rootView: v.frame(width: size.width, height: size.height).background(Color(0x7A0A1B)))
+            let win = NSWindow(contentRect: CGRect(origin: CGPoint(x: -6000, y: -6000), size: size), styleMask: [.borderless], backing: .buffered, defer: false)
+            win.contentView = host; host.frame = CGRect(origin: .zero, size: size); win.orderFrontRegardless()
+            try? await Task.sleep(for: .milliseconds(400))
+            func scrollers(_ v: NSView) -> [NSScrollView] { (v as? NSScrollView).map { [$0] } ?? v.subviews.flatMap(scrollers) }
+            for s in scrollers(host) where s.hasVerticalScroller || s.documentView.map({ $0.frame.height > s.contentSize.height }) == true {
+                s.contentView.scroll(to: CGPoint(x: 0, y: 160)); s.reflectScrolledClipView(s.contentView)
+            }
+            try? await Task.sleep(for: .milliseconds(600))
+            if let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) { host.cacheDisplay(in: host.bounds, to: rep); if let i = rep.cgImage { save(i, n) } }
+            win.orderOut(nil)
+        }
         func panel<V: View>(_ n: String, _ size: CGSize, _ v: V) async {
             let host = NSHostingView(rootView: v.frame(width: size.width, height: size.height).background(Color(0x7A0A1B)))
             let win = NSWindow(contentRect: CGRect(origin: .zero, size: size), styleMask: [.borderless], backing: .buffered, defer: false)
@@ -59,6 +73,8 @@ enum Snapshot {
             await panel("drawer-mara.png", d, MailDrawer(model: m, person: m.manager, scrolls: false) { _ in }.padding(14))
             m.setSummaries("test", FakeSummarizer()); await m.summarize(m.manager)
             await panel("drawer-brief.png", CGSize(width: 440, height: 1100), MailDrawer(model: m, person: m.manager, scrolls: false) { _ in }.padding(14))
+            await panel("drawer-brief-folded.png", d, MailDrawer(model: m, person: m.manager, scrolls: false, briefOpen: false) { _ in }.padding(14))
+            await scrolled("drawer-brief-scrolled.png", d, MailDrawer(model: m, person: m.manager) { _ in }.padding(14))
             await panel("summary-settings.png", CGSize(width: 560, height: 320), SummarySettings(model: m, app: nil).padding(24).background(Color.panel).foregroundStyle(Color.paper))
             m.setSummaries("claude", nil)
             await panel("summary-claude.png", CGSize(width: 560, height: 420), SummarySettings(model: m, app: nil).padding(24).background(Color.panel).foregroundStyle(Color.paper))
