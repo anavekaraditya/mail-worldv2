@@ -9,6 +9,8 @@ struct ContentView: View {
         ZStack {
             SpriteView(scene: scene, options: [.allowsTransparency])
                 .ignoresSafeArea()
+                .accessibilityLabel("Interactive mailroom")
+                .accessibilityHint("Use arrow keys or click a floor tile to move through the room")
             VStack {
                 HStack {
                     Label("MAILROOM", systemImage: "envelope.fill")
@@ -51,7 +53,8 @@ struct ContentView: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 .padding(18)
-                .frame(width: 280, height: 300)
+                .frame(minWidth: 220, idealWidth: 280, maxWidth: 280,
+                       minHeight: 240, idealHeight: 300, maxHeight: 300)
                 .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
                 .padding(.trailing, 22)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)

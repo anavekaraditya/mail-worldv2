@@ -4,8 +4,15 @@ import PackageDescription
 let package = Package(
     name: "MailroomMac",
     platforms: [.macOS(.v14)],
-    products: [.executable(name: "MailroomMac", targets: ["MailroomMac"])],
+    products: [
+        .executable(name: "Mailroom", targets: ["Mailroom"]),
+        .executable(name: "MailroomMac", targets: ["MailroomMac"])
+    ],
     targets: [
+        .target(name: "MailroomCore", linkerSettings: [.linkedLibrary("sqlite3")]),
+        .executableTarget(name: "Mailroom", dependencies: ["MailroomCore"]),
+        .testTarget(name: "MailroomCoreTests", dependencies: ["MailroomCore"]),
+        // Legacy demo. Kept runnable until the revamp replaces it.
         .executableTarget(
             name: "MailroomMac",
             path: "Sources/MailroomMac",

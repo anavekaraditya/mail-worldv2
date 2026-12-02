@@ -1,0 +1,312 @@
+import SwiftUI
+import MailroomCore
+
+struct MailDrawer: View {
+    @ObservedObject var model: OfficeModel
+    let person: Person
+    var edit: (Person) -> Void
+    var scrolls = true
+    @State private var opened: String?
+    @State private var showDone = false
+    @State private var filter = Filter.all
+    @State private var query = ""
+    @State private var picking = false
+    @State private var picked: Set<String> = []
+
+    enum Filter: String, CaseIterable { case all = "All", new = "New", reply = "Needs reply", urgent = "Urgent" }
+    private func keep(_ l: Letter) -> Bool { keep(l, filter) }
+    private func keep(_ l: Letter, _ f: Filter) -> Bool {
+        let j = l.assignment.judgment
+        switch f {
+        case .all: break
+        case .new: if l.message.seen { return false }
+        case .reply: if (j?.needsReply ?? 0) < 0.6 { return false }
+        case .urgent: if (j?.urgency ?? 0) < 2.5 { return false }
+        }
+        let q = query.trimmingCharacters(in: .whitespaces)
+        return q.isEmpty || [l.message.from, l.message.subject, l.message.snippet].contains { $0.localizedCaseInsensitiveContains(q) }
+    }
+
+    init(model: OfficeModel, person: Person, opened: String? = nil, scrolls: Bool = true, picked: Set<String>? = nil, filter: Filter = .all, edit: @escaping (Person) -> Void) {
+        self.model = model; self.person = person; self.edit = edit; self.scrolls = scrolls
+        _opened = State(initialValue: opened); _filter = State(initialValue: filter)
+        if let picked { _picking = State(initialValue: true); _picked = State(initialValue: picked) }
+    }
+
+    var body: some View {
+        let mail = model.mail(for: person.id), allOpen = mail.filter { !$0.message.done }
+        let open = allOpen.filter(keep), done = mail.filter { $0.message.done && keep($0) }
+        VStack(spacing: 0) {
+            header(allOpen)
+            if !mail.isEmpty { tools(allOpen) }
+            Rectangle().fill(Color.ink).frame(height: 2)
+            if !allOpen.isEmpty && filter == .all && query.isEmpty && !picking, model.summarizer != nil {
+                BriefCard(model: model, person: person) { id in opened = id; filter = .all }
+                    .padding(.horizontal, 12).padding(.top, 12)
+            }
+            if mail.isEmpty { empty("Nothing here yet", person.isManager ? "Mail with no clear desk lands here." : "New \(person.category.lowercased()) mail will arrive at this desk.") }
+            else if open.isEmpty && done.isEmpty { empty("Nothing matches", "Try another filter or search.") }
+            else if scrolls { ScrollView { list(open, done) } } else { list(open, done); Spacer(minLength: 0) }
+            if picking { bulk(open) }
+        }
+        .frame(width: 400).frame(maxHeight: .infinity)
+        .clipShape(RoundedRectangle(cornerRadius: 14)).inked(14).foregroundStyle(Color.paper)
+        .accessibilityElement(children: .contain).accessibilityLabel("\(person.name)'s mail")
+    }
+
+    private func header(_ open: [Letter]) -> some View {
+        let fresh = open.filter { !$0.message.seen }
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 12) {
+                Portrait(look: person.look, size: 52)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(person.name).font(.title(18)).lineLimit(1)
+                    Text(person.isManager ? "Manager" : person.category).font(.system(size: 13)).foregroundStyle(Color.soft).lineLimit(1)
+                }
+                Spacer()
+                Button { edit(person) } label: { Image(systemName: "pencil") }.buttonStyle(IconButton()).help("Edit \(person.name)").accessibilityLabel("Edit \(person.name)")
+                Button { model.selected = nil } label: { Image(systemName: "xmark") }.buttonStyle(IconButton()).help("Close").accessibilityLabel("Close")
+            }
+            HStack {
+                Text(open.isEmpty ? "All clear" : fresh.isEmpty ? "\(open.count) open" : "\(open.count) open, \(fresh.count) new").font(.system(size: 13)).foregroundStyle(Color.soft)
+                Spacer()
+                if !fresh.isEmpty { Button("Mark all read") { model.markSeen(fresh.map(\.id)) }.buttonStyle(PaperButton()) }
+                if person.isManager && !model.workers.isEmpty && !model.unsorted.isEmpty {
+                    Button("Check again") { Task { await model.resortUnsorted() } }.buttonStyle(PaperButton()).disabled(model.sorting)
+                }
+            }.frame(minHeight: 32)
+        }.padding(16).padding(.top, 10)
+        // Their accent color, the same as the mug on their desk.
+        .overlay(alignment: .top) { Rectangle().fill(Color(person.look.accent)).frame(height: 12).overlay(alignment: .bottom) { Rectangle().fill(Color.ink).frame(height: 2) } }
+    }
+
+    /// Filters and search. Counts come from all open mail at this desk.
+    private func tools(_ open: [Letter]) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 8) {
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass").foregroundStyle(Color.soft).accessibilityHidden(true)
+                TextField("Search", text: $query, prompt: Text("Search \(person.name)'s mail").foregroundStyle(Color.soft.opacity(0.8))).textFieldStyle(.plain).font(.system(size: 13))
+                if !query.isEmpty { Button { query = "" } label: { Image(systemName: "xmark.circle.fill") }.buttonStyle(.plain).foregroundStyle(Color.soft).accessibilityLabel("Clear search") }
+            }.padding(.horizontal, 10).frame(height: 32).well(8)
+                Button(picking ? "Cancel" : "Select") { picking.toggle(); picked = []; opened = nil }.buttonStyle(PaperButton(prominent: picking))
+            }
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 6) {
+                    ForEach(Filter.allCases, id: \.self) { f in
+                        let n = f == .all ? open.count : open.filter { keep($0, f) }.count
+                        Button { filter = f } label: { Text(f == .all ? "All \(n)" : "\(f.rawValue) \(n)") }
+                            .buttonStyle(Chip(on: filter == f)).accessibilityAddTraits(filter == f ? .isSelected : [])
+                    }
+                }.padding(.vertical, 2)
+            }
+        }.padding(.horizontal, 16).padding(.bottom, 12)
+    }
+
+    /// Acts on the emails ticked while selecting.
+    private func bulk(_ shown: [Letter]) -> some View {
+        let chosen = model.mail(for: person.id).filter { picked.contains($0.id) }
+        return VStack(spacing: 10) {
+            HStack {
+                Text(chosen.isEmpty ? "Tick emails to act on them" : "\(chosen.count) selected").font(.system(size: 13, weight: .semibold))
+                Spacer()
+                Button(picked.count == shown.count && !shown.isEmpty ? "Select none" : "Select all \(shown.count)") {
+                    picked = picked.count == shown.count ? [] : Set(shown.map(\.id))
+                }.buttonStyle(PaperButton())
+            }
+            HStack(spacing: 8) {
+                Button("Mark done") { model.setDone(chosen, true); picked = []; picking = false }.buttonStyle(PaperButton(prominent: true))
+                Button("Mark read") { model.markSeen(chosen.map(\.id)); picked = [] }.buttonStyle(PaperButton())
+                Menu {
+                    ForEach(model.people.filter { $0.id != person.id }) { p in Button("\(p.name), \(p.isManager ? "Manager" : p.category)") { model.move(chosen, to: p); picked = []; picking = false } }
+                } label: { Label("Move to", systemImage: "chevron.down") }.menuStyle(.button).buttonStyle(PaperButton()).fixedSize()
+                Spacer()
+            }.disabled(chosen.isEmpty)
+        }
+        .padding(16).background(Color(0x2A0710)).overlay(alignment: .top) { Rectangle().fill(Color.ink).frame(height: 2) }
+    }
+
+    private func empty(_ a: String, _ b: String) -> some View {
+        VStack(spacing: 6) {
+            Image(nsImage: PersonRenderer.image(person.look, .dozing)).resizable().scaledToFit().frame(height: 150).accessibilityHidden(true)
+            Text(a).font(.system(size: 15, weight: .semibold)); Text(b).font(.system(size: 13)).foregroundStyle(Color.soft).multilineTextAlignment(.center)
+        }.padding(32).frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private func list(_ open: [Letter], _ done: [Letter]) -> some View {
+        LazyVStack(spacing: 0) {
+            if open.isEmpty { Text("Everything here is done.").font(.system(size: 13)).foregroundStyle(Color.soft).padding(24) }
+            ForEach(Self.days(open), id: \.0) { day, ls in
+                Text(day.uppercased()).font(.system(size: 11, weight: .heavy, design: .rounded)).kerning(0.8).foregroundStyle(Color.soft)
+                    .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 16).padding(.top, 14).padding(.bottom, 4)
+                    .accessibilityAddTraits(.isHeader)
+                ForEach(ls) { row($0) }
+            }
+            if !done.isEmpty {
+                Button { showDone.toggle() } label: {
+                    HStack { Text("Done (\(done.count))").font(.system(size: 13, weight: .semibold)); Spacer(); Image(systemName: showDone ? "chevron.up" : "chevron.down") }
+                        .padding(16).contentShape(Rectangle())
+                }.buttonStyle(.plain).foregroundStyle(Color.soft)
+                if showDone { ForEach(done) { row($0) } }
+            }
+        }
+    }
+
+    /// Today, Yesterday, then weekday names for this week, then month and year.
+    static func days(_ ls: [Letter], now: Date = Date()) -> [(String, [Letter])] {
+        let cal = Calendar.current
+        func name(_ d: Date) -> String {
+            if cal.isDateInToday(d) { return "Today" }
+            if cal.isDateInYesterday(d) { return "Yesterday" }
+            if let days = cal.dateComponents([.day], from: cal.startOfDay(for: d), to: cal.startOfDay(for: now)).day, days < 7 { return d.formatted(.dateTime.weekday(.wide)) }
+            return d.formatted(.dateTime.month(.wide).year())
+        }
+        var out: [(String, [Letter])] = []
+        for l in ls { let n = name(l.message.date); if out.last?.0 == n { out[out.count - 1].1.append(l) } else { out.append((n, [l])) } }
+        return out
+    }
+
+    private func row(_ l: Letter) -> some View {
+        let isOpen = opened == l.id, fresh = !l.message.seen
+        return VStack(alignment: .leading, spacing: 0) {
+            Button {
+                if picking { if picked.contains(l.id) { picked.remove(l.id) } else { picked.insert(l.id) }; return }
+                opened = isOpen ? nil : l.id
+                if !isOpen && fresh { model.markSeen([l.id]) }
+            } label: {
+                HStack(alignment: .top, spacing: 10) {
+                    if picking { Image(systemName: picked.contains(l.id) ? "checkmark.square.fill" : "square").font(.system(size: 15, weight: .bold)).foregroundStyle(picked.contains(l.id) ? Color.newMail : .soft).frame(width: 10).padding(.top, 1) } else {
+                    Circle().fill(fresh ? Color.newMail : .clear).overlay(Circle().strokeBorder(fresh ? Color.ink : .clear, lineWidth: 1.5)).frame(width: 10, height: 10).padding(.top, 4) }
+                    VStack(alignment: .leading, spacing: 3) {
+                        HStack(alignment: .firstTextBaseline) {
+                            Text(sender(l)).font(.system(size: 13, weight: fresh ? .bold : .regular)).lineLimit(1)
+                            Spacer()
+                            Text(l.message.date, format: .relative(presentation: .named)).font(.system(size: 12)).foregroundStyle(Color.soft).fixedSize()
+                        }
+                        Text(l.message.subject.isEmpty ? "(no subject)" : l.message.subject).font(.system(size: 14, weight: fresh ? .bold : .medium)).lineLimit(isOpen ? nil : 1)
+                        if !isOpen {
+                            if let line = model.lines[l.id] {
+                                HStack(alignment: .firstTextBaseline, spacing: 5) {
+                                    Image(systemName: "text.line.first.and.arrowtriangle.forward").font(.system(size: 10, weight: .bold)).foregroundStyle(Color.newMail).accessibilityHidden(true)
+                                    Text(line).font(.system(size: 13)).foregroundStyle(Color.paper.opacity(0.92)).lineLimit(3)
+                                }.accessibilityLabel("Summary: \(line)")
+                            } else { Text(l.message.snippet).font(.system(size: 13)).foregroundStyle(Color.soft).lineLimit(2) }
+                        }
+                        flags(l)
+                    }.frame(maxWidth: .infinity, alignment: .leading)
+                }.padding(.horizontal, 16).padding(.vertical, 12).contentShape(Rectangle())
+            }.buttonStyle(.plain).accessibilityHint(picking ? "Select" : isOpen ? "Collapse" : "Open").accessibilityAddTraits(picking && picked.contains(l.id) ? .isSelected : []).accessibilityValue(fresh ? "Unread" : "Read")
+            if isOpen && !picking { detail(l) } else if !picking, let s = model.suggestion(l) { suggest(l, s).padding(.leading, 34).padding(.bottom, 12) }
+            Rectangle().fill(Color.ink.opacity(0.6)).frame(height: 1.5).padding(.leading, 34)
+        }.background(isOpen ? Color.well : .clear)
+    }
+
+    private func sender(_ l: Letter) -> String {
+        let name = l.message.from.split(separator: "<").first.map { $0.trimmingCharacters(in: .whitespaces) } ?? ""
+        return name.isEmpty ? l.message.from : name
+    }
+    @ViewBuilder private func flags(_ l: Letter) -> some View {
+        let j = l.assignment.judgment, urgent = (j?.urgency ?? 0) >= 2.5, reply = (j?.needsReply ?? 0) >= 0.6
+        if urgent || reply {
+            HStack(spacing: 12) {
+                if urgent { Label("Urgent", systemImage: "light.beacon.max.fill").foregroundStyle(Color.danger) }
+                if reply { Label("Needs a reply", systemImage: "arrowshape.turn.up.left.fill").foregroundStyle(Color.paper) }
+            }.font(.system(size: 12, weight: .semibold)).padding(.top, 2)
+        }
+    }
+    private func suggest(_ l: Letter, _ p: Person) -> some View {
+        Button { model.move(l, to: p) } label: { Label("Give to \(p.name)", systemImage: "arrow.right") }.buttonStyle(PaperButton())
+    }
+
+    private func why(_ l: Letter) -> String {
+        switch l.assignment.source {
+        case .user: return "You placed this here."
+        case .jev: return "\(l.assignment.judgment?.model == "demo" ? "Demo keyword match" : "Jev"), \(Int((l.assignment.judgment?.confidence ?? 0) * 100))% sure."
+        case .unsorted: return model.suggestion(l).map { "Not sure. Closest match is \($0.name)." } ?? "No desk matched this."
+        }
+    }
+
+    private func link(_ l: Letter) -> URL? {
+        guard let a = (try? model.store.state("gmailAccount")) ?? nil, l.message.threadId.allSatisfy(\.isHexDigit) else { return nil }
+        var c = URLComponents(string: "https://mail.google.com/mail/")!
+        c.queryItems = [URLQueryItem(name: "authuser", value: a)]; c.fragment = "all/\(l.message.threadId)"
+        return c.url
+    }
+
+    private func detail(_ l: Letter) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(l.message.from).font(.system(size: 12)).foregroundStyle(Color.soft).textSelection(.enabled)
+            Text(l.message.excerpt.isEmpty ? l.message.snippet : l.message.excerpt).font(.system(size: 14)).lineSpacing(3).textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
+            Text(why(l)).font(.system(size: 12)).foregroundStyle(Color.soft)
+            if !model.isDemo, let u = link(l) { Link("Open in Gmail", destination: u).font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.paper) }
+            HStack(spacing: 8) {
+                Button(l.message.done ? "Not done" : "Mark done") { opened = nil; model.setDone(l, !l.message.done) }.buttonStyle(PaperButton(prominent: true))
+                if let s = model.suggestion(l) { suggest(l, s) }
+                Menu {
+                    ForEach(model.people.filter { $0.id != person.id }) { p in Button("\(p.name), \(p.category)") { opened = nil; model.move(l, to: p) } }
+                    if l.assignment.source == .unsorted { Divider(); Button("Keep with \(person.name)") { model.move(l, to: person) } }
+                } label: { Label("Move to", systemImage: "chevron.down") }.menuStyle(.button).buttonStyle(PaperButton()).fixedSize()
+            }
+        }.padding(.leading, 34).padding(.trailing, 16).padding(.bottom, 16)
+    }
+}
+
+/// What matters at this desk, written by the summariser. Every point links to the emails it came from.
+struct BriefCard: View {
+    @ObservedObject var model: OfficeModel
+    let person: Person
+    var open: (String) -> Void
+
+    var body: some View {
+        let basis = OfficeModel.basis(model.briefMail(person.id)), brief = model.briefs[person.id], current = brief?.basis == basis
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 6) {
+                Image(systemName: "sparkles").foregroundStyle(Color.newMail).accessibilityHidden(true)
+                Text("WHAT MATTERS").font(.system(size: 11, weight: .heavy, design: .rounded)).kerning(0.8)
+                Spacer()
+                if let r = model.reading[person.id] {
+                    ProgressView().controlSize(.small).accessibilityHidden(true)
+                    Text(r.of == 0 ? "Writing…" : "Reading \(r.done) of \(r.of)…").font(.system(size: 12)).foregroundStyle(Color.soft)
+                } else if brief != nil {
+                    Button { Task { await model.summarize(person, force: true) } } label: { Image(systemName: "arrow.clockwise") }
+                        .buttonStyle(.plain).foregroundStyle(Color.soft).help("Write again").accessibilityLabel("Write the brief again")
+                }
+            }
+            if let e = model.summaryIssue[person.id] {
+                Label(e.message, systemImage: "exclamationmark.circle.fill").font(.system(size: 13)).foregroundStyle(Color.danger).fixedSize(horizontal: false, vertical: true)
+                Button("Try again") { Task { await model.summarize(person, force: true) } }.buttonStyle(PaperButton())
+            } else if let brief {
+                ForEach(Array(brief.points.enumerated()), id: \.offset) { _, p in point(p) }
+                Text("\(current ? "" : "Older brief. ")\(model.summarizer is ClaudeSummarizer ? "Written by Claude" : "Written on this Mac"). Summaries can miss things, so open an email for the details.")
+                    .font(.system(size: 11)).foregroundStyle(Color.soft).fixedSize(horizontal: false, vertical: true)
+            } else if model.reading[person.id] == nil {
+                Text("Nothing summarised yet.").font(.system(size: 13)).foregroundStyle(Color.soft)
+            }
+        }
+        .padding(14).frame(maxWidth: .infinity, alignment: .leading).well(10)
+        .accessibilityElement(children: .contain).accessibilityLabel("What matters at \(person.name)'s desk")
+        .task(id: basis) { await model.summarize(person) }
+    }
+
+    private func point(_ p: Brief.Point) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Circle().fill(Color.newMail).frame(width: 6, height: 6).offset(y: -2).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(p.text).font(.system(size: 13, weight: .medium)).fixedSize(horizontal: false, vertical: true)
+                HStack(spacing: 6) {
+                    ForEach(p.sources.prefix(3), id: \.self) { id in
+                        if let l = model.letters.first(where: { $0.id == id }) {
+                            Button { open(id) } label: { Text(source(l)).lineLimit(1) }.buttonStyle(Chip(on: false)).help(l.message.subject)
+                                .accessibilityLabel("Open \(l.message.subject)")
+                        }
+                    }
+                    if p.sources.count > 3 { Text("+\(p.sources.count - 3)").font(.system(size: 12, weight: .bold)).foregroundStyle(Color.soft) }
+                }
+            }
+        }
+    }
+    private func source(_ l: Letter) -> String {
+        let n = l.message.from.split(separator: "<").first.map { $0.trimmingCharacters(in: .whitespaces) } ?? ""
+        return String((n.isEmpty ? l.message.from : n).prefix(18))
+    }
+}

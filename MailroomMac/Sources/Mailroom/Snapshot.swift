@@ -1,0 +1,113 @@
+import AppKit
+import ImageIO
+import SwiftUI
+import SpriteKit
+import MailroomCore
+
+/// Renders offscreen: `Mailroom --snapshot <folder>`. Needs no screen-recording permission.
+enum Snapshot {
+    @MainActor static func run(_ folder: String) async {
+        let dir = URL(fileURLWithPath: folder)
+        func save(_ i: CGImage, _ n: String) { try? NSBitmapImageRep(cgImage: i).representation(using: .png, properties: [:])?.write(to: dir.appendingPathComponent(n)) }
+        func room(_ n: String, _ size: CGSize, _ desks: [DeskState], calm: Bool = false, zoom: CGFloat = 1) {
+            let view = SKView(frame: CGRect(origin: .zero, size: size)), scene = OfficeScene(size: size)
+            scene.calm = calm; scene.apply(desks); scene.start(); scene.zoom(zoom); view.presentScene(scene)
+            if let i = view.texture(from: scene)?.cgImage() { save(i, n) }
+            else { print("no image for \(n)") }
+        }
+        func panel<V: View>(_ n: String, _ size: CGSize, _ v: V) async {
+            let host = NSHostingView(rootView: v.frame(width: size.width, height: size.height).background(Color(0x7A0A1B)))
+            let win = NSWindow(contentRect: CGRect(origin: .zero, size: size), styleMask: [.borderless], backing: .buffered, defer: false)
+            win.contentView = host; host.frame = CGRect(origin: .zero, size: size)
+            host.layoutSubtreeIfNeeded(); try? await Task.sleep(for: .milliseconds(250))
+            if let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) { host.cacheDisplay(in: host.bounds, to: rep); if let i = rep.cgImage { save(i, n) } }
+        }
+        do {
+            let m = try OfficeModel(store: Store())
+            await m.seedDemo()
+            room("room.png", CGSize(width: 1280, height: 800), m.desks)
+            room("wide.png", CGSize(width: 1280, height: 800), m.desks, zoom: 1.6)
+            // People standing in the doorway light with nothing new must not look lit.
+            let quiet = m.desks.map { d in d.person.name == "Mara" || d.person.name == "June" ? DeskState(person: d.person, open: d.open) : d }
+            room("spotlight.png", CGSize(width: 1280, height: 800), quiet)
+            let fin = m.workers.first { $0.name == "Fin" }!
+            await panel("bar.png", CGSize(width: 960, height: 90), TopBar(model: m, add: {}, showPeople: .constant(false)).padding(14))
+            await panel("people-list.png", CGSize(width: 320, height: 380), PeopleList(model: m, add: {}, close: {}))
+            let d = CGSize(width: 440, height: 720)
+            await panel("drawer-fin.png", d, MailDrawer(model: m, person: fin, opened: m.mail(for: fin.id).first?.id, scrolls: false) { _ in }.padding(14))
+            await panel("drawer-mara.png", d, MailDrawer(model: m, person: m.manager, scrolls: false) { _ in }.padding(14))
+            m.setSummaries("test", FakeSummarizer()); await m.summarize(m.manager)
+            await panel("drawer-brief.png", CGSize(width: 440, height: 1100), MailDrawer(model: m, person: m.manager, scrolls: false) { _ in }.padding(14))
+            await panel("summary-settings.png", CGSize(width: 560, height: 320), SummarySettings(model: m, app: nil).padding(24).background(Color.panel).foregroundStyle(Color.paper))
+            m.setSummaries("claude", nil)
+            await panel("summary-claude.png", CGSize(width: 560, height: 420), SummarySettings(model: m, app: nil).padding(24).background(Color.panel).foregroundStyle(Color.paper))
+            m.setSummaries("off", nil)
+            let some = Set(m.mail(for: m.manager.id).prefix(3).map(\.id))
+            await panel("drawer-select.png", CGSize(width: 440, height: 1180), MailDrawer(model: m, person: m.manager, scrolls: false, picked: some) { _ in }.padding(14))
+            await panel("drawer-reply.png", d, MailDrawer(model: m, person: m.manager, scrolls: false, filter: .new) { _ in }.padding(14))
+            let e = CGSize(width: 820, height: 620)
+            await panel("editor-new.png", e, PersonEditor(model: m, person: nil))
+            await panel("editor-custom.png", e, PersonEditor(model: m, person: Person(name: "Nina", category: "School", details: "Anything from my kid's school or teachers", look: fin.look)))
+            await panel("editor-look.png", e, PersonEditor(model: m, person: fin, tab: 1))
+            let otto = Person(name: "Otto", category: "Travel", details: "Flights", look: PersonEditor.randomLook()); m.save(otto)
+            await panel("drawer-empty.png", d, MailDrawer(model: m, person: m.person(otto.id)!, scrolls: false) { _ in }.padding(14))
+            await panel("notice.png", CGSize(width: 620, height: 80), NoticeBar(model: m, notice: m.notice!))
+            let j = try OfficeModel(store: Store(), makeClient: FakeJev.client)
+            await j.seedDemo()
+            let sz = CGSize(width: 560, height: 620)
+            await panel("settings-off.png", sz, SettingsView(model: j))
+            await panel("settings-bad.png", sz, SettingsView(model: j, startWithError: JevError.badKey.message))
+            let tryOtto = Person(name: "Otto", category: "Travel", details: Preset.all[6].details, look: fin.look)
+            let result = await j.trial(tryOtto, limit: 8)
+            await panel("editor-try.png", CGSize(width: 820, height: 1120), PersonEditor(model: j, person: tryOtto, trial: result, height: 1120))
+            _ = await j.connectJev("simulated"); await j.resortUnsorted(all: true)
+            await panel("settings-on.png", sz, SettingsView(model: j))
+            await panel("bar-jev.png", CGSize(width: 960, height: 90), TopBar(model: j, add: {}, showPeople: .constant(false)).padding(14))
+            FakeJev.status = 529; await j.deliverDemo()
+            await panel("issue-busy.png", CGSize(width: 700, height: 90), IssueBar(model: j, issue: j.sortIssue!) {}.padding(14))
+            FakeJev.status = 401; await j.sortWaiting()
+            await panel("issue-key.png", CGSize(width: 700, height: 90), IssueBar(model: j, issue: j.sortIssue!) {}.padding(14))
+            FakeJev.status = 200
+            let keys = MemorySecrets(); FakeGoogle.expired = false
+            let real = try OfficeModel(store: Store(), isDemo: false, secrets: keys, makeClient: FakeJev.client)
+            let app = AppSession(demo: j, gmail: GmailSync(model: real, secrets: keys, session: FakeGoogle.session)); app.openURL = FakeGoogle.approve; app.builtIn = FakeGoogle.client
+            await panel("bar-connect.png", CGSize(width: 960, height: 90), TopBar(model: j, add: {}, showPeople: .constant(false), app: app).padding(14))
+            await panel("gmail-oneclick.png", CGSize(width: 560, height: 300), GmailSettings(app: app).padding(24).background(Color.panel).foregroundStyle(Color.paper))
+            app.builtIn = nil
+            await panel("gmail-off.png", CGSize(width: 560, height: 760), GmailSettings(app: app, startWith: .badFile, steps: true).padding(24).background(Color.panel).foregroundStyle(Color.paper))
+            await panel("settings-gmail-off.png", sz, SettingsView(model: j, app: app))
+            app.builtIn = FakeGoogle.client
+            if let e = await app.connect(FakeGoogle.client) { print("connect", e) }
+            await app.gmail.sync()
+            await panel("settings-gmail-on.png", sz, SettingsView(model: real, app: app))
+            await panel("backlog.png", CGSize(width: 560, height: 140), BacklogBar(model: real, gmail: app.gmail) {}.padding(14))
+            _ = await real.connectJev("simulated")
+            await panel("backlog-jev.png", CGSize(width: 560, height: 140), BacklogBar(model: real, gmail: app.gmail) {}.padding(14))
+            await real.sortHeld()
+            if let p = real.people.first(where: { !real.mail(for: $0.id).isEmpty }) { await panel("drawer-real.png", d, MailDrawer(model: real, person: p, opened: real.mail(for: p.id).first?.id, scrolls: false) { _ in }.padding(14)) }
+            FakeGoogle.expired = true; await app.gmail.sync()
+            await panel("gmail-expired.png", CGSize(width: 560, height: 320), GmailSettings(app: app).padding(24).background(Color.panel).foregroundStyle(Color.paper))
+            await panel("gmail-bar.png", CGSize(width: 700, height: 90), GmailBar(gmail: app.gmail) {}.padding(14))
+        } catch { print("snapshot failed: \(error)") }
+        for t in [0.0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.85, 1.0] { save(Logo.image(512, t: t), "logo-\(Int(t * 100)).png") }
+        // The opening as a GIF, to watch without launching the app.
+        if let gif = CGImageDestinationCreateWithURL(dir.appendingPathComponent("opening.gif") as CFURL, "com.compuserve.gif" as CFString, 70, nil) {
+            CGImageDestinationSetProperties(gif, [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFLoopCount: 0]] as CFDictionary)
+            for i in 0..<70 {
+                let hold = i >= 57
+                CGImageDestinationAddImage(gif, Logo.image(320, t: min(1, Double(i) / 56)), [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFDelayTime: hold && i == 69 ? 1.2 : 1.9 / 56]] as CFDictionary)
+            }
+            CGImageDestinationFinalize(gif)
+        }
+        save(Logo.image(1024), "icon.png"); save(Logo.image(64), "icon-64.png"); save(Logo.image(32), "icon-32.png")
+        let looks = Look.Hair.allCases.enumerated().map { i, h in Look(skin: [0xF3CFB0, 0xD79A72, 0x8A5536][i % 3], hair: h, hairColor: [0x2A1A1E, 0x7A2E1E, 0xC98A3A][i % 3], outfit: Look.Outfit.allCases[i % 4], accent: [0x4FA39A, 0xE2A23B, 0x7C6BB0, 0xD9795D][i % 4], accessory: Look.Accessory.allCases[i % 4]) }
+        let cell = PersonRenderer.size
+        save(ArtKit.image(CGSize(width: cell.width * 7, height: cell.height * CGFloat(looks.count)), anchor: .zero, scale: 1.2) { pen in
+            pen.g.setFillColor(cg(0x7A0A1B)); pen.g.fill(CGRect(x: 0, y: 0, width: 4000, height: 4000))
+            for (y, l) in looks.enumerated() { for (x, p) in Pose.allCases.enumerated() {
+                pen.g.saveGState(); pen.g.translateBy(x: CGFloat(x) * cell.width + PersonRenderer.anchor.x, y: CGFloat(y) * cell.height + PersonRenderer.anchor.y)
+                PersonRenderer.draw(pen, l, p); pen.g.restoreGState()
+            } }
+        }, "people.png")
+    }
+}
