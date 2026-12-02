@@ -31,7 +31,7 @@ Google allows this unverified for apps used by fewer than 100 people who all kno
 **You** submit in Google Auth Platform → **Verification Center**. Google asks for the following.
 
 - **A homepage and a privacy policy on a domain you own**, verified in [Search Console](https://search.google.com/search-console). The policy is ready in [docs/privacy.md](../docs/privacy.md). Fill in the date and contact email, then publish it, for example with GitHub Pages on your domain.
-- **App name and logo** matching the app. The logo is `AppIcon-v3.png`.
+- **App name and logo** matching the app. The logo is `AppIcon-v5.png`.
 - **Scope justification.** You can paste this:
 
   > Mailroom is a Mac app that sorts a person's Gmail inbox to people they create, each responsible for one kind of mail, and shows which of those people have new mail. It needs gmail.readonly to read each email's sender, subject, date and text so it can sort and summarize it. It never changes Gmail, so no write scope is requested. Email data is stored only on the user's Mac. It is sent to a third-party sorting or summarizing service only if the user turns that feature on with their own key, and only to provide that feature.

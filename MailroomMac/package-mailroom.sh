@@ -6,11 +6,17 @@ swift build -c release --product Mailroom
 APP="dist/Mailroom.app"
 rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$(swift build -c release --show-bin-path)/Mailroom" "$APP/Contents/MacOS/Mailroom"
-# The icon artwork. Change this line to use another image; delete the file to fall back to the drawn mark.
-ART="AppIcon-v3.png"
-ICONS="$(mktemp -d)/Mailroom.iconset"
-if [[ -f "$ART" ]]; then FROM=(--from "$ART"); echo "Icon from $ART"; else FROM=(); echo "Icon drawn in code"; fi
-"$APP/Contents/MacOS/Mailroom" --iconset "$ICONS" "${FROM[@]}" && iconutil -c icns "$ICONS" -o "$APP/Contents/Resources/Mailroom.icns"
+# Use the approved Dock icon. Fall back to the drawn mark when the asset is absent.
+ICON="AppIcon-v5.icns"
+if [[ -f "$ICON" ]]; then
+  cp "$ICON" "$APP/Contents/Resources/Mailroom.icns"
+  echo "Icon from $ICON"
+else
+  ICONS="$(mktemp -d)/Mailroom.iconset"
+  "$APP/Contents/MacOS/Mailroom" --iconset "$ICONS"
+  iconutil -c icns "$ICONS" -o "$APP/Contents/Resources/Mailroom.icns"
+  echo "Icon drawn in code"
+fi
 cat > "$APP/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
