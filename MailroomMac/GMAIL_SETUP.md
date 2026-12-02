@@ -21,10 +21,10 @@ It takes about 10 minutes. Google renames its menus often, so if a label differs
 
 ## Part 2: Build it into Mailroom
 
-7. Move the downloaded file into the project and give it this exact name. Replace the first path if your file landed elsewhere:
+7. From the repository folder, move the downloaded file into the project with this exact name. Replace the first path if your file landed elsewhere:
 
    ```bash
-   mv ~/Downloads/client_secret_*.json /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/google-client.json
+   mv ~/Downloads/client_secret_*.json MailroomMac/google-client.json
    ```
 
    Git ignores this file, so it won't be committed. Don't paste its contents into chat or share it.
@@ -32,7 +32,7 @@ It takes about 10 minutes. Google renames its menus often, so if a label differs
 8. Quit Mailroom (**⌘Q**), then rebuild:
 
    ```bash
-   /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/package-mailroom.sh
+   MailroomMac/package-mailroom.sh
    ```
 
    The output should include **Built in Google client**. If it says **No google-client.json** instead, the file is in the wrong place or has the wrong name.
@@ -40,7 +40,7 @@ It takes about 10 minutes. Google renames its menus often, so if a label differs
 9. Open Mailroom:
 
    ```bash
-   open /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac/dist/Mailroom.app
+   open MailroomMac/dist/Mailroom.app
    ```
 
 ## Part 3: Sign in

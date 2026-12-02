@@ -169,10 +169,11 @@ struct WelcomeCard: View {
     var close: () -> Void
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Welcome to your mailroom").font(.title(16))
+            // The pixel face is for short labels. A sentence reads better in the system font.
+            Text("Welcome to your mailroom").font(.system(size: 18, weight: .bold, design: .rounded))
             VStack(alignment: .leading, spacing: 6) {
                 tip("lightbulb.fill", "Each person looks after one kind of mail. A lit desk has new mail. Click it to read.")
-                tip("person.badge.plus", "Make people for the mail you get with New person (⌘N).")
+                tip("person.badge.plus", "Make people for the mail you get with New person (⌘N), or click an empty desk.")
                 tip("envelope.fill", "Connect Gmail to sort your real inbox. Mailroom only reads it and never changes it.")
             }
             HStack(spacing: 8) {

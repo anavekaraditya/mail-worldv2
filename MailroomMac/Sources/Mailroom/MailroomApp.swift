@@ -4,6 +4,7 @@ import MailroomCore
 @main
 enum Launcher {
     @MainActor static func main() {
+        DisplayFont.register()
         if let i = CommandLine.arguments.firstIndex(of: "--snapshot"), CommandLine.arguments.count > i + 1 {
             _ = NSApplication.shared
             let dir = CommandLine.arguments[i + 1]
@@ -55,12 +56,19 @@ struct MailroomApp: App {
 
 struct RootView: View {
     @ObservedObject var app: AppSession
-    @State var splash = true
+    @State private var splash: Bool
+    @State private var entrance: OfficeView.Entrance
     @Environment(\.openWindow) private var openWindow
+    init(app: AppSession, splash: Bool = true) {
+        self.app = app
+        _splash = State(initialValue: splash); _entrance = State(initialValue: splash ? .covered : .open)
+    }
     var body: some View {
         ZStack {
-            OfficeView(model: app.office, app: app).id(ObjectIdentifier(app.office))
-            if splash { Splash { splash = false }.transition(.identity) }
+            OfficeView(model: app.office, app: app, entrance: entrance).id(ObjectIdentifier(app.office))
+            if splash {
+                Splash(leaving: { entrance = .entering }, done: { splash = false; entrance = .open }).transition(.identity)
+            }
         }
         .onAppear { MacBridge.shared.attach(app); MacBridge.shared.openMain = { openWindow(id: "main") } }
     }

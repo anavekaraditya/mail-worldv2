@@ -67,39 +67,50 @@ struct GmailSettings: View {
     @State private var steps = false
     init(app: AppSession, startWith: GmailError? = nil, steps: Bool = false) { self.app = app; gmail = app.gmail; self.startWith = startWith; _steps = State(initialValue: steps) }
 
-    private func small(_ s: String) -> some View { Text(s).font(.system(size: 13)).foregroundStyle(Color.soft).fixedSize(horizontal: false, vertical: true) }
+    private func small(_ s: String) -> some View { Text(s).font(.system(size: 12)).foregroundStyle(Color.soft).fixedSize(horizontal: false, vertical: true) }
+    private func note(_ s: String) -> some View { small(s) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Your Gmail").font(.title(15))
-            if gmail.phase == .signingIn {
-                small("Finish signing in to Google in your browser.")
-                Button("Cancel") { gmail.cancelSignIn() }.buttonStyle(PaperButton())
-            } else if gmail.connected, gmail.phase != .failed(.signedOut), gmail.phase != .failed(.missingScope) {
-                Label(gmail.account ?? "Connected", systemImage: "checkmark.circle.fill").font(.system(size: 13))
-                small(status)
-                HStack {
-                    Button("Check now") { Task { await gmail.sync() } }.buttonStyle(PaperButton()).disabled(gmail.busy)
-                    Button("Disconnect…") { leaving = true }.buttonStyle(PaperButton(danger: true))
+        VStack(alignment: .leading, spacing: 22) {
+            SettingsGroup(title: "Account") {
+                if gmail.phase == .signingIn {
+                    SettingsRow(title: "Finish signing in to Google in your browser", icon: "safari") {
+                        Button("Cancel") { gmail.cancelSignIn() }.buttonStyle(PaperButton(compact: true))
+                    }
+                } else if gmail.connected, gmail.phase != .failed(.signedOut), gmail.phase != .failed(.missingScope) {
+                    SettingsRow(title: gmail.account ?? "Connected", detail: status, icon: "checkmark.circle.fill", tint: .newMail) {
+                        Button("Check now") { Task { await gmail.sync() } }.buttonStyle(PaperButton(compact: true)).disabled(gmail.busy)
+                    }
+                } else {
+                    SettingsBlock {
+                        if let a = gmail.account { note(gmail.connected ? "The sign-in for \(a) expired. Projects in Google's testing mode expire every 7 days." : "Disconnected. Mail from \(a) is still on this Mac.") }
+                        else {
+                            note("Mailroom can only read. It cannot send, change or delete anything in Gmail.")
+                            note(app.demo.usesJev ? "Once connected, new mail is sent to TypeSafe to be sorted as it arrives. Mail already in your inbox waits for your OK." : "Nothing is sent to TypeSafe until you connect Jev.")
+                        }
+                        if app.ready != nil { Button(gmail.account == nil ? "Sign in with Google" : "Sign in again") { app.signIn() }.buttonStyle(PaperButton(prominent: true)) }
+                        else { Button("Choose Google client file…") { choose() }.buttonStyle(PaperButton(prominent: true)) }
+                        // Only for copies of the app built without a Google client.
+                        if app.builtIn == nil {
+                            Button { steps.toggle() } label: { Label("How to get the file", systemImage: steps ? "chevron.up" : "chevron.down").font(.system(size: 12, weight: .semibold)) }.buttonStyle(.plain)
+                            if steps { guide }
+                        }
+                    }
                 }
-            } else {
-                if let a = gmail.account { small(gmail.connected ? "The sign-in for \(a) expired. Projects in Google's testing mode expire every 7 days." : "Disconnected. Mail from \(a) is still on this Mac.") }
-                else { small("Mailroom can only read. It cannot send, change or delete anything in Gmail.") ; small(app.demo.usesJev ? "Once connected, new mail is sent to TypeSafe to be sorted as it arrives. Mail already in your inbox waits for your OK." : "Nothing is sent to TypeSafe until you connect Jev.") }
-                HStack(spacing: 12) {
-                    if app.ready != nil { Button(gmail.account == nil ? "Sign in with Google" : "Sign in again") { app.signIn() }.buttonStyle(PaperButton(prominent: true)) }
-                    else { Button("Choose Google client file…") { choose() }.buttonStyle(PaperButton(prominent: true)) }
-                    if gmail.account != nil { Button(gmail.connected ? "Disconnect…" : "Erase mail…") { leaving = true }.buttonStyle(PaperButton(danger: true)) }
-                }
-                // Only for copies of the app built without a Google client.
-                if app.builtIn == nil {
-                    Button { steps.toggle() } label: { Label("How to get the file", systemImage: steps ? "chevron.up" : "chevron.down").font(.system(size: 13, weight: .semibold)) }.buttonStyle(.plain)
-                    if steps { guide }
-                }
+                if let e = error ?? app.signInError { RowDivider(); SettingsBlock { ErrorLine(text: e) } }
             }
-            if let e = error ?? app.signInError { Label(e, systemImage: "exclamationmark.circle.fill").font(.system(size: 13)).foregroundStyle(Color.danger).fixedSize(horizontal: false, vertical: true) }
             if gmail.account != nil {
-                if app.office.isDemo { Button("Go to my mail") { app.show(gmail.model) }.buttonStyle(PaperButton()) }
-                else { Button("Visit the demo office") { app.show(app.demo) }.buttonStyle(PaperButton()) }
+                SettingsGroup(title: "Office") {
+                    if app.office.isDemo {
+                        SettingsRow(title: "Showing the demo office", detail: "Your own mail is waiting in its own office.") { Button("Go to my mail") { app.show(gmail.model) }.buttonStyle(PaperButton(compact: true)) }
+                    } else {
+                        SettingsRow(title: "Showing your mail", detail: "The demo keeps its sample mail apart from yours.") { Button("Visit the demo") { app.show(app.demo) }.buttonStyle(PaperButton(compact: true)) }
+                    }
+                    RowDivider()
+                    SettingsRow(title: gmail.connected ? "Disconnect Gmail" : "Erase mail from this Mac", detail: "Your people stay. Nothing changes in Gmail.") {
+                        Button(gmail.connected ? "Disconnect…" : "Erase…") { leaving = true }.buttonStyle(PaperButton(danger: true, compact: true))
+                    }
+                }
             }
         }
         .onAppear { error = startWith?.message }
@@ -123,8 +134,8 @@ struct GmailSettings: View {
             small("2. Under Google Auth Platform, set the audience to External and add your Gmail address as a test user.")
             small("3. Under Clients, create one of type Desktop app and download its JSON file.")
             small("4. Choose that file here. Google will warn that the app is unverified, because it is your own project.")
-            Link("Open Google Cloud", destination: URL(string: "https://console.cloud.google.com/auth/clients")!).font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.paper)
-        }.padding(14).frame(maxWidth: .infinity, alignment: .leading).well()
+            Link("Open Google Cloud", destination: URL(string: "https://console.cloud.google.com/auth/clients")!).font(.system(size: 12, weight: .semibold)).foregroundStyle(Color.paper)
+        }.frame(maxWidth: .infinity, alignment: .leading)
     }
     private func choose() {
         let p = NSOpenPanel(); p.allowedContentTypes = [.json]; p.message = "Choose the Desktop app client file you downloaded from Google."

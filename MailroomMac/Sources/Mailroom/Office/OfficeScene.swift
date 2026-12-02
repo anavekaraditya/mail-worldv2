@@ -5,6 +5,8 @@ import MailroomCore
 final class OfficeScene: SKScene {
     var onSelect: ((String) -> Void)?
     var onBackground: (() -> Void)?
+    /// A click on a desk nobody sits at. The office offers to put someone there.
+    var onEmptyDesk: (() -> Void)?
     private(set) var layout = OfficeLayout(highestSlot: 0)
     private var states: [DeskState] = []
     private var ready = false
@@ -38,8 +40,30 @@ final class OfficeScene: SKScene {
         addChild(world); addChild(cam); addChild(overlay)
         player.name = "player"; player.position = Iso.p(Tile(16, 8))
         rebuild()
-        cam.position = home; cam.setScale(Self.homeScale)
+        cam.position = home; cam.setScale(Self.homeScale * (parked && !calm ? Self.farther : 1))
         aim(); finish()
+    }
+
+    // MARK: Arrival
+    /// The opening hands over to the room by stepping into it: the room starts this much farther away and comes in to its usual framing.
+    static let farther: CGFloat = 1.32
+    /// Held at the far framing while the opening covers the room.
+    private(set) var parked = false
+    func park() {
+        parked = true
+        guard ready, !calm else { return }
+        cam.removeAction(forKey: "arrive"); cam.position = home; cam.setScale(Self.homeScale * Self.farther); aim()
+    }
+    /// The camera framing `p` of the way through the arrival, 0 to 1. Shared with the snapshot so it shows what the app does.
+    func arrival(_ p: CGFloat) {
+        let k = 1 - pow(1 - min(max(p, 0), 1), 3)
+        cam.position = home; cam.setScale(Self.homeScale * (1 + (Self.farther - 1) * (1 - k))); aim()
+    }
+    func arrive(over seconds: Double) {
+        guard parked else { return }
+        parked = false
+        guard ready, !calm else { if ready { arrival(1) }; return }
+        cam.run(.customAction(withDuration: seconds) { [weak self] _, e in self?.arrival(e / CGFloat(seconds)) }, withKey: "arrive")
     }
 
     private func aim() {
@@ -305,7 +329,8 @@ final class OfficeScene: SKScene {
         let t = layout.slots[slot], o = Iso.p(CGFloat(t.c), CGFloat(t.r))
         let group = SKNode(); group.position = o; group.zPosition = 0; world.addChild(group)
         let active = (state?.unseen ?? 0) > 0
-        let k: CGFloat = active ? 0 : (inBeam(t) ? 0.12 : 0.58)
+        // Empty desks sink into the dark so the people stand out.
+        let k: CGFloat = active ? 0 : state == nil ? (inBeam(t) ? 0.3 : 0.72) : (inBeam(t) ? 0.12 : 0.58)
         func put(_ s: SKSpriteNode, _ p: CGPoint, _ z: CGFloat, _ amount: CGFloat? = nil) { s.position = p; s.zPosition = z; dim(s, at: o, amount ?? k); group.addChild(s) }
 
         let shadow = ArtKit.shadow(); shadow.position = .zero; shadow.zPosition = 10; group.addChild(shadow)
@@ -515,6 +540,7 @@ final class OfficeScene: SKScene {
     func show(_ id: String, inset: CGFloat) {
         guard let s = states.first(where: { $0.person.id == id }) else { return }
         let q = Iso.p(layout.seat(s.person.slot))
+        cam.removeAction(forKey: "arrive")
         cam.run(.move(to: CGPoint(x: q.x + inset / 2 * cam.xScale, y: q.y - 20), duration: calm ? 0 : 0.35))
     }
 
@@ -554,7 +580,11 @@ final class OfficeScene: SKScene {
         if let hit = states.first(where: { s in desks[s.person.id]?.children.contains { $0.name == s.person.id && $0.calculateAccumulatedFrame().contains(e.location(in: desks[s.person.id]!)) } ?? false }) {
             focus(hit.person.id); onSelect?(hit.person.id); return
         }
-        onBackground?(); walk(to: Iso.tile(q))
+        let tile = Iso.tile(q), taken = Set(states.map(\.person.slot))
+        if layout.slots.indices.contains(where: { !taken.contains($0) && (layout.slots[$0] == tile || Tile(layout.slots[$0].c + 1, layout.slots[$0].r) == tile) }) {
+            onEmptyDesk?(); return
+        }
+        onBackground?(); walk(to: tile)
     }
     override func scrollWheel(with e: NSEvent) {
         if e.modifierFlags.contains(.command) { zoom(1 - e.scrollingDeltaY * 0.01) } else { pan(e.scrollingDeltaX * cam.xScale, e.scrollingDeltaY * cam.yScale) }
@@ -565,8 +595,8 @@ final class OfficeScene: SKScene {
         cam.position.x = min(max(cam.position.x - dx, Iso.p(0, r).x), Iso.p(c, 0).x)
         cam.position.y = min(max(cam.position.y + dy, Iso.p(c, r).y), 120)
     }
-    func zoom(_ k: CGFloat) { cam.setScale(min(max(cam.xScale * k, 0.55), 2.2)); aim() }
-    func recenter() { cam.run(.group([.move(to: home, duration: calm ? 0 : 0.35), .scale(to: Self.homeScale, duration: calm ? 0 : 0.35)])) }
+    func zoom(_ k: CGFloat) { cam.removeAction(forKey: "arrive"); cam.setScale(min(max(cam.xScale * k, 0.55), 2.2)); aim() }
+    func recenter() { cam.removeAction(forKey: "arrive"); cam.run(.group([.move(to: home, duration: calm ? 0 : 0.35), .scale(to: Self.homeScale, duration: calm ? 0 : 0.35)])) }
 
     override func keyDown(with e: NSEvent) {
         let t = Iso.tile(player.position)

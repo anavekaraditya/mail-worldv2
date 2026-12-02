@@ -8,3 +8,7 @@ client_secret*.json
 .env*
 google-client.json
 dist/
+
+# Generated launch videos and local tool settings
+brag-output/
+.claude/settings.local.json

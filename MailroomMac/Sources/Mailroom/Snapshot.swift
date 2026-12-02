@@ -39,10 +39,13 @@ enum Snapshot {
             win.contentView = host; host.frame = CGRect(origin: .zero, size: size); win.orderFrontRegardless()
             try? await Task.sleep(for: .milliseconds(400))
             func scrollers(_ v: NSView) -> [NSScrollView] { (v as? NSScrollView).map { [$0] } ?? v.subviews.flatMap(scrollers) }
-            for s in scrollers(host) where s.hasVerticalScroller || s.documentView.map({ $0.frame.height > s.contentSize.height }) == true {
-                s.contentView.scroll(to: CGPoint(x: 0, y: 160)); s.reflectScrolledClipView(s.contentView)
-            }
-            try? await Task.sleep(for: .milliseconds(600))
+            let lists = scrollers(host).filter { s in s.hasVerticalScroller || s.documentView.map({ $0.frame.height > s.contentSize.height }) == true }
+            func scroll() { for s in lists { s.contentView.scroll(to: CGPoint(x: 0, y: 160)); s.reflectScrolledClipView(s.contentView) } }
+            scroll()
+            // The fold makes the list taller, which nudges its offset by a varying fraction of a pixel. Settle, then pin it again so every run matches.
+            try? await Task.sleep(for: .milliseconds(800))
+            scroll()
+            try? await Task.sleep(for: .milliseconds(300))
             if let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) { host.cacheDisplay(in: host.bounds, to: rep); if let i = rep.cgImage { save(i, n) } }
             win.orderOut(nil)
         }
@@ -53,6 +56,21 @@ enum Snapshot {
             host.layoutSubtreeIfNeeded(); try? await Task.sleep(for: .milliseconds(250))
             if let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) { host.cacheDisplay(in: host.bounds, to: rep); if let i = rep.cgImage { save(i, n) } }
         }
+        /// The opening over the room, with the room framed as the app frames it at that point of the step in.
+        func opening(_ size: CGSize, _ desks: [DeskState], t: Double, x: Double) async -> CGImage? {
+            let view = SKView(frame: CGRect(origin: .zero, size: size)), scene = OfficeScene(size: size)
+            scene.apply(desks); scene.start(); scene.arrival(CGFloat(x)); view.presentScene(scene)
+            guard let room = view.texture(from: scene)?.cgImage() else { return nil }
+            let host = NSHostingView(rootView: ZStack {
+                Image(decorative: room, scale: CGFloat(room.width) / size.width).resizable()
+                Splash.Frame(t: t, x: x)
+            }.frame(width: size.width, height: size.height))
+            let win = NSWindow(contentRect: CGRect(origin: .zero, size: size), styleMask: [.borderless], backing: .buffered, defer: false)
+            win.contentView = host; host.frame = CGRect(origin: .zero, size: size)
+            host.layoutSubtreeIfNeeded(); try? await Task.sleep(for: .milliseconds(120))
+            guard let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) else { return nil }
+            host.cacheDisplay(in: host.bounds, to: rep); return rep.cgImage
+        }
         PersonEditor.fixedSeed = 7  // New people get a random look. Renders must repeat exactly.
         do {
             let m = try OfficeModel(store: Store())
@@ -60,6 +78,22 @@ enum Snapshot {
             room("room.png", CGSize(width: 1280, height: 800), m.desks)
             room("wide.png", CGSize(width: 1280, height: 800), m.desks, zoom: 1.6)
             await life("room-life.gif", CGSize(width: 960, height: 600), m.desks)
+            let o = CGSize(width: 1280, height: 800)
+            for (n, t, x) in [("opening-door", 0.5, 0.0), ("opening-name", 1.0, 0.0), ("opening-step-30", 1.0, 0.3), ("opening-step-60", 1.0, 0.6), ("opening-step-85", 1.0, 0.85)] {
+                if let i = await opening(o, m.desks, t: t, x: x) { save(i, n + ".png") }
+            }
+            // The whole opening at 30 frames a second, to watch the handoff.
+            if let gif = CGImageDestinationCreateWithURL(dir.appendingPathComponent("opening.gif") as CFURL, "com.compuserve.gif" as CFString, 0, nil) {
+                CGImageDestinationSetProperties(gif, [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFLoopCount: 0]] as CFDictionary)
+                let c = Splash.Clock(), fps = 30.0, half = CGSize(width: 640, height: 400)
+                for f in 0..<Int((c.leaves + c.leave + 0.4) * fps) {
+                    let e = Double(f) / fps
+                    if let i = await opening(half, m.desks, t: c.t(e), x: c.x(e, leftAt: c.leaves)) {
+                        CGImageDestinationAddImage(gif, i, [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFDelayTime: 1 / fps]] as CFDictionary)
+                    }
+                }
+                CGImageDestinationFinalize(gif)
+            }
             // People standing in the doorway light with nothing new must not look lit.
             let quiet = m.desks.map { d in d.person.name == "Mara" || d.person.name == "June" ? DeskState(person: d.person, open: d.open) : d }
             room("spotlight.png", CGSize(width: 1280, height: 800), quiet)
@@ -92,13 +126,14 @@ enum Snapshot {
             let j = try OfficeModel(store: Store(), makeClient: FakeJev.client)
             await j.seedDemo()
             let sz = CGSize(width: 560, height: 620)
-            await panel("settings-off.png", sz, SettingsView(model: j))
+            await panel("settings-off.png", sz, SettingsView(model: j, tab: .sorting))
+            await panel("settings-general.png", sz, SettingsView(model: j))
             await panel("settings-bad.png", sz, SettingsView(model: j, startWithError: JevError.badKey.message))
             let tryOtto = Person(name: "Otto", category: "Travel", details: Preset.all[6].details, look: fin.look)
             let result = await j.trial(tryOtto, limit: 8)
             await panel("editor-try.png", CGSize(width: 820, height: 1120), PersonEditor(model: j, person: tryOtto, trial: result, height: 1120))
             _ = await j.connectJev("simulated"); await j.resortUnsorted(all: true)
-            await panel("settings-on.png", sz, SettingsView(model: j))
+            await panel("settings-on.png", sz, SettingsView(model: j, tab: .sorting))
             await panel("bar-jev.png", CGSize(width: 960, height: 90), TopBar(model: j, add: {}, showPeople: .constant(false)).padding(14))
             FakeJev.status = 529; await j.deliverDemo()
             await panel("issue-busy.png", CGSize(width: 700, height: 90), IssueBar(model: j, issue: j.sortIssue!) {}.padding(14))
@@ -112,11 +147,12 @@ enum Snapshot {
             await panel("gmail-oneclick.png", CGSize(width: 560, height: 300), GmailSettings(app: app).padding(24).background(Color.panel).foregroundStyle(Color.paper))
             app.builtIn = nil
             await panel("gmail-off.png", CGSize(width: 560, height: 760), GmailSettings(app: app, startWith: .badFile, steps: true).padding(24).background(Color.panel).foregroundStyle(Color.paper))
-            await panel("settings-gmail-off.png", sz, SettingsView(model: j, app: app))
+            await panel("settings-gmail-off.png", sz, SettingsView(model: j, app: app, tab: .gmail))
             app.builtIn = FakeGoogle.client
             if let e = await app.connect(FakeGoogle.client) { print("connect", e) }
             await app.gmail.sync()
-            await panel("settings-gmail-on.png", sz, SettingsView(model: real, app: app))
+            await panel("settings-gmail-on.png", sz, SettingsView(model: real, app: app, tab: .gmail))
+            await panel("settings-summaries.png", sz, SettingsView(model: real, app: app, tab: .summaries))
             await panel("backlog.png", CGSize(width: 560, height: 140), BacklogBar(model: real, gmail: app.gmail) {}.padding(14))
             _ = await real.connectJev("simulated")
             await panel("backlog-jev.png", CGSize(width: 560, height: 140), BacklogBar(model: real, gmail: app.gmail) {}.padding(14))

@@ -181,7 +181,7 @@ struct MailDrawer: View {
         LazyVStack(spacing: 0) {
             if open.isEmpty { Text("Everything here is done.").font(.system(size: 13)).foregroundStyle(Color.soft).padding(24) }
             ForEach(Self.days(open), id: \.0) { day, ls in
-                Text(day.uppercased()).font(.system(size: 11, weight: .heavy, design: .rounded)).kerning(0.8).foregroundStyle(Color.soft)
+                Text(day.uppercased()).font(.label()).kerning(1).foregroundStyle(Color.soft)
                     .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 16).padding(.top, 14).padding(.bottom, 4)
                     .accessibilityAddTraits(.isHeader)
                 ForEach(ls) { row($0) }
@@ -282,7 +282,7 @@ struct BriefCard: View {
                 Button { expanded.toggle() } label: {
                     HStack(spacing: 6) {
                         Image(systemName: "sparkles").foregroundStyle(Color.newMail).accessibilityHidden(true)
-                        Text("WHAT MATTERS").font(.system(size: 11, weight: .heavy, design: .rounded)).kerning(0.8)
+                        Text("WHAT MATTERS").font(.label()).kerning(1)
                         Image(systemName: "chevron.down").font(.system(size: 10, weight: .bold)).foregroundStyle(Color.soft)
                             .rotationEffect(.degrees(expanded ? 0 : -90)).accessibilityHidden(true)
                         Spacer(minLength: 0)

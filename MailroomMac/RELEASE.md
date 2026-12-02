@@ -58,7 +58,7 @@ Google's review usually takes several weeks.
 ## 3. Build a release
 
 ```bash
-cd /Users/adityaanavekar/Projects/mail-worldv2/MailroomMac && VERSION=0.3.0 BUILD=3 ./release.sh
+cd MailroomMac && VERSION=0.3.0 BUILD=3 ./release.sh
 ```
 
 `BUILD` must go up with every release. The script:

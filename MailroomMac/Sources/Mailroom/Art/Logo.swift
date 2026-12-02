@@ -152,42 +152,149 @@ enum Logo {
     }
 }
 
-/// Plays once at launch: the door lights, the envelope flies in, the name appears. Click to skip.
+/// Plays at launch. The door lights, the envelope flies in and the name types out. Then the view steps into the logo's
+/// little room and hands over to the office, which comes in from a little farther away, so one room becomes the other.
+/// Later launches the same day play a shorter version. Click to skip.
 struct Splash: View {
+    /// When each part runs, in seconds since the opening started.
+    struct Clock {
+        var quick = false, calm = false
+        static let full = 1.9, leave = 0.9
+        /// Where the logo's own animation starts. The quick version joins it as the envelope comes through the door, and runs faster.
+        var from: Double { calm ? 1 : quick ? 0.3 : 0 }
+        var intro: Double { calm ? 0 : quick ? Self.full * 0.7 / 1.6 : Self.full }
+        var leaves: Double { intro + (calm ? 0.5 : 0.3) }
+        var leave: Double { calm ? 0.35 : Self.leave }
+        func t(_ e: Double) -> Double { intro == 0 ? 1 : from + (1 - from) * min(1, e / intro) }
+        func x(_ e: Double, leftAt: Double) -> Double { min(max((e - leftAt) / leave, 0), 1) }
+    }
+
+    var leaving: () -> Void = {}
     var done: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @AppStorage("openedAt") private var openedAt = 0.0
     @State private var start = Date()
-    @State private var leaving = false
-    static let length = 1.9
+    @State private var clock: Clock?
+    @State private var leftAt: Double?
+    @State private var told = false
+    @State private var finished = false
 
     var body: some View {
-        TimelineView(.animation) { tl in
-            let t = reduceMotion ? 1 : min(1, tl.date.timeIntervalSince(start) / Self.length)
-            VStack(spacing: 18) {
-                Canvas { c, size in
-                    c.withCGContext { g in g.translateBy(x: 0, y: size.height); g.scaleBy(x: 1, y: -1); Logo.draw(g, side: size.width, t: t) }
-                }
-                .frame(width: 260, height: 260)
-                Text("MAILROOM").font(.title(34)).kerning(4).foregroundStyle(Color.paper)
-                    .opacity(Double(max(0, min(1, (t - 0.7) / 0.2))))
-                    .offset(y: CGFloat(max(0, 0.9 - t)) * 30)
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color(0x0B0003))
-            .onChange(of: t >= 1) { if t >= 1 { finish(after: reduceMotion ? 0.6 : 0.35) } }
+        TimelineView(.animation(paused: finished)) { tl in
+            let c = clock ?? Clock(calm: reduceMotion)
+            let e = tl.date.timeIntervalSince(start), at = leftAt ?? c.leaves
+            let x = c.x(e, leftAt: at)
+            Frame(t: c.t(e), x: x, calm: c.calm)
+                .onChange(of: e >= at) { _, now in if now { begin() } }
+                .onChange(of: x >= 1) { _, now in if now, !finished { finished = true; done() } }
         }
-        .opacity(leaving ? 0 : 1)
         .contentShape(Rectangle())
-        .onTapGesture { finish(after: 0) }
+        .onTapGesture { guard !told else { return }; leftAt = Date().timeIntervalSince(start); begin() }
+        .allowsHitTesting(!told)
+        .onAppear {
+            let now = Date().timeIntervalSince1970
+            clock = Clock(quick: now - openedAt < 8 * 3600, calm: reduceMotion)
+            openedAt = now; start = Date()
+        }
         .accessibilityElement(children: .ignore).accessibilityLabel("Mailroom is opening")
         .accessibilityAddTraits(.isButton).accessibilityHint("Skips the opening")
     }
 
-    private func finish(after delay: Double) {
-        guard !leaving else { return }
-        DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
-            withAnimation(.easeOut(duration: reduceMotion ? 0.2 : 0.45)) { leaving = true }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: done)
+    private func begin() { guard !told else { return }; told = true; leaving() }
+
+    /// One moment of the opening: `t` runs the logo, `x` the step into the office, both 0 to 1.
+    struct Frame: View {
+        var t: Double, x: Double, calm = false
+        static let side: CGFloat = 260
+        /// Where the view heads as it steps in: the icon's doorway, as a share of the icon from its top left. The office lies through it.
+        static let focus = CGPoint(x: 0.65, y: 0.45)
+        /// The icon's artwork and its doorway, in its own 1024-pixel, top-down space.
+        static let art: CGImage? = {
+            let packaged = Bundle.main.url(forResource: "Mailroom", withExtension: "icns")
+            // Builds run from the source tree read the artwork the package is made from.
+            let source = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../../AppIcon-v5.png").standardized
+            for u in [packaged, source].compactMap({ $0 }) {
+                var r = CGRect(x: 0, y: 0, width: 1024, height: 1024)
+                if let c = NSImage(contentsOf: u)?.cgImage(forProposedRect: &r, context: nil, hints: nil) { return c }
+            }
+            return nil
+        }()
+        static let door = CGRect(x: 520, y: 225, width: 292, height: 472)
+        /// The doorway's sky, taken from the artwork's own blue pixels, so its light stops exactly at the envelope in front of it.
+        static let sky: CGImage? = {
+            guard let art else { return nil }
+            let n = 1024, rgb = CGColorSpace(name: CGColorSpace.sRGB)!
+            guard let c = CGContext(data: nil, width: n, height: n, bitsPerComponent: 8, bytesPerRow: n * 4, space: rgb, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue),
+                  let m = CGContext(data: nil, width: n, height: n, bitsPerComponent: 8, bytesPerRow: n, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return nil }
+            c.draw(art, in: CGRect(x: 0, y: 0, width: n, height: n))
+            let p = c.data!.bindMemory(to: UInt8.self, capacity: n * n * 4), q = m.data!.bindMemory(to: UInt8.self, capacity: n * n)
+            // Rows run from the top in both buffers, matching `door`.
+            for y in Int(door.minY)..<Int(door.maxY) {
+                for x in Int(door.minX)..<Int(door.maxX) {
+                    let i = (y * n + x) * 4, blue = Int(p[i + 2]) - Int(p[i])
+                    q[y * n + x] = UInt8(min(255, max(0, (blue - 70) * 3)))
+                }
+            }
+            return m.makeImage()
+        }()
+        /// The tile fills this share of the artwork, so the icon is drawn a little larger than `side` to make the tile `side` wide.
+        static let tile: CGFloat = 910 / 1024
+
+        /// A smooth rise to 1 that overshoots slightly before it rests.
+        private static func settle(_ v: Double) -> Double { let v = min(max(v, 0), 1); let c = 1.9; return 1 + (c + 1) * pow(v - 1, 3) + c * pow(v - 1, 2) }
+
+        /// Draws the icon into a y-up square of `side`, its doorway lighting up as `t` runs.
+        static func icon(_ g: CGContext, side: CGFloat, t: Double) {
+            let full = side / tile, inset = (full - side) / 2
+            let box = CGRect(x: -inset, y: -inset, width: full, height: full)
+            if let art { g.interpolationQuality = .high; g.draw(art, in: box) }
+            else { Logo.draw(g, side: side, t: t) }
+            // Daylight swells in the doorway, then settles to the icon's own blue.
+            let glow = ease((t - 0.3) / 0.18) - ease((t - 0.55) / 0.3)
+            guard let sky, glow > 0 else { return }
+            g.saveGState()
+            g.clip(to: box, mask: sky)
+            g.setFillColor(cg(0xFFFFFF, 0.55 * glow)); g.fill(box)
+            g.restoreGState()
+        }
+
+        private static func ease(_ v: Double) -> Double { let v = min(max(v, 0), 1); return v * v * (3 - 2 * v) }
+
+        /// Types out one letter at a time, like the room's dot-matrix signs. One run of text, so the face's letters join as it designs them.
+        private static func name(_ t: Double) -> Text {
+            "MAILROOM".enumerated().reduce(Text("")) { line, l in
+                line + Text(String(l.element)).foregroundColor(Color.paper.opacity(ease((t - 0.66 - Double(l.offset) * 0.03) / 0.08)))
+            }
+        }
+
+        var body: some View {
+            GeometryReader { geo in
+                let w = geo.size.width, h = geo.size.height, side = Self.side
+                let logo = CGRect(x: w / 2 - side / 2, y: h / 2 - side / 2 - 34, width: side, height: side)
+                // Grows until the logo's room is far wider than the window, so its edges leave before it has faded.
+                let reach = max(w, h) * 2.2 / side
+                let grow = calm ? 1 : 1 + (reach - 1) * pow(x, 1.6)
+                ZStack {
+                    // The icon is nearly gone before the room shows through, so the two are never both half there.
+                    Color(0x0B0003).opacity(1 - Self.ease((x - 0.1) / 0.45))
+                    Canvas { c, _ in
+                        c.withCGContext { g in
+                            let f = CGPoint(x: logo.minX + Self.focus.x * side, y: logo.minY + Self.focus.y * side)
+                            g.translateBy(x: f.x, y: f.y); g.scaleBy(x: grow, y: grow); g.translateBy(x: -f.x, y: -f.y)
+                            // Rises into place with a little overshoot.
+                            let k = calm ? 1 : Self.ease(t / 0.38), pop = calm ? 1 : 0.88 + 0.12 * Self.settle(t / 0.42)
+                            g.translateBy(x: logo.midX, y: logo.midY + (1 - k) * 14); g.scaleBy(x: pop, y: -pop); g.translateBy(x: -side / 2, y: -side / 2)
+                            g.setAlpha(k)
+                            Self.icon(g, side: side, t: calm ? 1 : t)
+                        }
+                    }
+                    .opacity(calm ? 1 - Self.ease(x / 0.6) : 1 - Self.ease((x - 0.02) / 0.3))
+                    // Semibold: at this size the face's bolder weights show seams where its dot shapes overlap.
+                    Self.name(t).font(DisplayFont.ready ? .custom(DisplayFont.family, size: 46).weight(.semibold) : .title(34)).kerning(4)
+                    .position(x: w / 2, y: logo.maxY + 42)
+                    .opacity(1 - Self.ease(x / 0.3)).offset(y: 14 * x)
+                }
+            }
         }
     }
 }

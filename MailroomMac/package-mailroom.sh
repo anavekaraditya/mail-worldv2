@@ -1,11 +1,14 @@
 #!/bin/zsh
-# Builds dist/Mailroom.app, separate from the legacy Mailroom.app bundle.
+# Builds dist/Mailroom.app with the icon, font and (if present) your Google client inside.
 set -euo pipefail
 cd "$(dirname "$0")"
 swift build -c release --product Mailroom
 APP="dist/Mailroom.app"
 rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$(swift build -c release --show-bin-path)/Mailroom" "$APP/Contents/MacOS/Mailroom"
+# Handjet for headers, with the licence the OFL requires to travel with it.
+cp Sources/Mailroom/Fonts/Handjet.ttf "$APP/Contents/Resources/Handjet.ttf"
+cp Sources/Mailroom/Fonts/OFL.txt "$APP/Contents/Resources/Handjet-OFL.txt"
 # Use the approved Dock icon. Fall back to the drawn mark when the asset is absent.
 ICON="AppIcon-v5.icns"
 if [[ -f "$ICON" ]]; then

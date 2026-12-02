@@ -63,6 +63,21 @@ enum SelfTest {
         guard let real = try? OfficeModel(store: Store(path: realPath), isDemo: false, secrets: sharedKeys, makeClient: FakeJev.client) else { print("FAIL open"); return false }
         let app = AppSession(demo: m, gmail: GmailSync(model: real, secrets: sharedKeys, session: FakeGoogle.session)); app.openURL = FakeGoogle.approve; app.builtIn = FakeGoogle.client
         UserDefaults.standard.set(true, forKey: "welcomed")  // The welcome card would cover desks the test clicks.
+
+        // The opening hands over to the room: the room waits farther back, comes in while the opening steps into it, and settles where it always opens.
+        UserDefaults.standard.set(0.0, forKey: "openedAt")  // The full opening, not the shorter one for a second launch.
+        let o = TestWindow(contentRect: CGRect(x: 80, y: 80, width: 1280, height: 800), styleMask: [.titled], backing: .buffered, defer: false)
+        o.contentView = NSHostingView(rootView: RootView(app: app))
+        o.orderFrontRegardless(); await wait(0.8)
+        if let room = (find(SKView.self, in: o.contentView)?.scene as? OfficeScene) {
+            let home: CGFloat = 1.2, far = home * OfficeScene.farther
+            check("room waits farther back under the opening", abs(room.viewScale - far) < 0.01)
+            await wait(Splash.Clock.full + 0.3 - 0.8 + Splash.Clock.leave * 0.4)
+            check("room comes in as the opening leaves", room.viewScale < far - 0.02 && room.viewScale > home + 0.001)
+            await wait(Splash.Clock.leave + 0.5)
+            check("room settles at its usual framing", abs(room.viewScale - home) < 0.001)
+        } else { check("opening shows the room", false) }
+        o.orderOut(nil); o.contentView = nil
         let w = TestWindow(contentRect: CGRect(x: 80, y: 80, width: 1280, height: 800), styleMask: [.titled], backing: .buffered, defer: false)
         w.contentView = NSHostingView(rootView: RootView(app: app, splash: false))
         w.orderFrontRegardless(); await wait(2)
@@ -132,7 +147,7 @@ enum SelfTest {
         for _ in 0..<40 where scene.inAir > 0 { await wait(0.2) }
         check("every envelope lands and desks match saved mail", scene.inAir == 0 && scene.shownUnseen == m.desks.reduce(0) { $0 + $1.unseen } && rule())
 
-        // Create a person through the sheet.
+        // Create a person through the sheet. New person is the third button in the top bar's tool group.
         await wait(0.6)
         await click(w, self.at(w, 1200, 40)); await wait(0.9)
         if let s = w.attachedSheet {
@@ -167,7 +182,8 @@ enum SelfTest {
         m.selected = nil; await wait(0.8)
         await key(w, ",", 43, .command); await wait(0.9)
         if let s = w.attachedSheet {
-            // Jev sits below Gmail, so find its field rather than trust a position.
+            // Settings opens on General. Sorting is the third tab, measured from the settings render.
+            await click(s, self.at(s, 324, 72)); await wait(0.5)
             if let f = find(NSTextField.self, in: s.contentView) { await click(s, f.convert(CGPoint(x: f.bounds.midX, y: f.bounds.midY), to: nil)) }
             for ch in "simulated" { await key(s, String(ch)) }
             await key(s, "\r", 36); await wait(0.8)
@@ -187,8 +203,8 @@ enum SelfTest {
         // Gmail, simulated: connect, held backlog, new mail, expiry, disconnect.
         let demoLetters = m.letters, jevCalls = FakeJev.calls
         // One click on Connect Gmail in the demo's top bar, and the simulated browser approves.
-        // Measured from the top bar render: it sits left of Deliver demo mail, People, Settings and New person.
-        await click(w, self.at(w, 762, 40))
+        // Measured from the top bar render: it sits just left of the tool group (Deliver demo mail, People, New person, Settings).
+        await click(w, self.at(w, 1030, 40))
         for _ in 0..<40 where app.office !== real { await wait(0.1) }
         await wait(1.5)
         check("Connect Gmail button signs in with one click", app.signInError == nil && app.office === real && real.workers.map(\.name) == m.workers.map(\.name))

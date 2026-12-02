@@ -1,7 +1,7 @@
 #!/bin/zsh
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$(dirname "$0")" && pwd)"  # Archived: builds the pre-revamp app. Restore Sources/ into a package target to run it.
 cd "$ROOT"
 
 swift build -c release
