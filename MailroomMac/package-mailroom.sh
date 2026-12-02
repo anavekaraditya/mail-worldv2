@@ -20,16 +20,19 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 <key>CFBundleName</key><string>Mailroom</string>
 <key>CFBundleIconFile</key><string>Mailroom</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>1</string>
-<key>CFBundleShortVersionString</key><string>0.2.0</string>
+<key>CFBundleVersion</key><string>BUILD_NUMBER</string>
+<key>CFBundleShortVersionString</key><string>VERSION_NUMBER</string>
+<key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 PLIST
+# release.sh passes VERSION and BUILD. Local builds keep the defaults.
+sed -i '' -e "s/VERSION_NUMBER/${VERSION:-0.2.0}/" -e "s/BUILD_NUMBER/${BUILD:-1}/" "$APP/Contents/Info.plist"
 # Your Google client, if present, is built in so people only click "Sign in with Google". It is git-ignored.
 if [[ -f google-client.json ]]; then cp google-client.json "$APP/Contents/Resources/google-client.json"; echo "Built in Google client"
 else echo "No google-client.json: people will be asked to choose a client file"; fi
-# A stable identity lets Keychain recognise the app after every rebuild.
+# A stable identity lets Keychain recognise the app after every rebuild. release.sh re-signs for distribution.
 ID="$(security find-identity -v -p codesigning | awk '/Apple Development/ {print $2; exit}')"
 codesign --force --sign "${ID:--}" "$APP" || { echo "Signing failed, using an ad hoc signature"; codesign --force --sign - "$APP"; }
 echo "Packaged $PWD/$APP"

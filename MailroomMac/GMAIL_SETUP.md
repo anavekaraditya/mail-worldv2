@@ -57,7 +57,7 @@ Older unread mail waits on your Mac until you click **Sort them** or **Give to M
 
 While the project is in **Testing**, Google ends the sign-in after 7 days. Mailroom then shows **Sign in again**, which repeats steps 11 to 13.
 
-To stop that, go to **Audience** and click **Publish app**. The unverified warning stays, and Google limits unverified apps to about 100 users. This hasn't been tested with Mailroom. After publishing, sign in once more.
+To stop that, go to **Audience** and click **Publish app**. The unverified warning stays, and Google limits unverified apps to about 100 users. This hasn't been tested with Mailroom. After publishing, sign in once more. To let people you don't know sign in, see [RELEASE.md](RELEASE.md).
 
 ## If something goes wrong
 

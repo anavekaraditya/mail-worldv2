@@ -48,7 +48,7 @@ struct SummarySettings: View {
                 }
                 VStack(alignment: .leading, spacing: 4) {
                     Text("What leaves your Mac").font(.system(size: 13, weight: .semibold))
-                    small("For each email you open a desk for: sender, subject, date and up to 6,000 characters of text go to Anthropic. Briefs send the one-line summaries, not whole emails.")
+                    small("For each email you open a desk for: sender, subject, date and up to 4,000 characters of text go to Anthropic. Briefs send the one-line summaries, not whole emails.")
                 }.padding(12).frame(maxWidth: .infinity, alignment: .leading).well(10)
             default:
                 small("Desks show Gmail's preview line for each email.")
