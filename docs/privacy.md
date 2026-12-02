@@ -28,10 +28,12 @@ Nothing leaves your Mac unless you turn on one of these features with your own k
 
 | Feature | Sent to | What is sent | When |
 |---|---|---|---|
-| Sorting with Jev | TypeSafe (api.typesafe.ai) | Sender, subject, whether there is an unsubscribe link, and up to 2,000 characters of text, for each email | When new mail arrives. Mail that was already in your inbox is sent only after you agree. |
-| Summaries by Claude | Anthropic (api.anthropic.com) | Sender, subject, date and up to 4,000 characters of text, for each email at a desk you open. Briefs send the one-line summaries, not whole emails. | When you open a desk |
+| Sorting with Jev | TypeSafe (api.typesafe.ai) | Sender, recipients, subject, date sent, whether there is an unsubscribe link, and up to 2,000 characters of text, for each email. Also the name and description of each desk you created, so Jev knows where mail can go. | When new mail arrives. Mail that was already in your inbox is sent only after you agree. |
+| Summaries by Claude | Anthropic (api.anthropic.com), using Claude Haiku | Sender, subject, date and up to 4,000 characters of text, for each email at a desk you open. Briefs send each email's sender, subject, date and one-line summary, plus the desk's description, not whole emails. | When you open a desk |
 
 Summaries made **on this Mac** use Apple's on-device model and send nothing.
+
+**Security mail is never sent**, even with these features on. Emails that look like a sign-in code, sign-in link or password reset stay on your Mac: they wait with the manager instead of being sorted, and they are not summarized by Claude. A brief only says that one is there.
 
 These requests go straight from your Mac to the service, under your own account with that service, and are covered by its terms:
 

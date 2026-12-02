@@ -53,6 +53,7 @@ struct AppleSummarizer: Summarizer {
     let model = "apple-on-device"
     /// The on-device model works through one request at a time.
     let parallel = 1
+    let sendsMail = false
 
     private func run<T: Generable>(_ instructions: String, _ text: String, _ type: T.Type) async throws -> T {
         do { return try await LanguageModelSession(instructions: instructions).respond(to: text, generating: type).content }

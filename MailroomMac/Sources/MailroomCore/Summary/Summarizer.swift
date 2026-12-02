@@ -37,6 +37,8 @@ public enum SummaryError: Error, Equatable, Sendable {
     }
 }
 
+public extension Summarizer { var sendsMail: Bool { true } }
+
 public protocol Summarizer: Sendable {
     /// Shown beside every summary, so people know who wrote it.
     var label: String { get }
@@ -44,6 +46,8 @@ public protocol Summarizer: Sendable {
     var model: String { get }
     /// How many emails it may read at once.
     var parallel: Int { get }
+    /// False only when mail never leaves the Mac. Security mail is held back from any summariser that sends it.
+    var sendsMail: Bool { get }
     func line(_ m: Message) async throws -> String
     /// Returns points with the 1-based numbers of the items they come from.
     func brief(_ items: [BriefItem], person: Person) async throws -> [(text: String, refs: [Int])]

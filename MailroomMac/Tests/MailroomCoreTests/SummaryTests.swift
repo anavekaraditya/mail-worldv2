@@ -3,7 +3,7 @@ import XCTest
 
 private final class Notes: Summarizer, @unchecked Sendable {
     let label = "Test", model: String, parallel = 2
-    var lines: [String] = [], briefs = 0, refs: [Int] = [1, 99], fail: SummaryError?
+    var lines: [String] = [], subjects: [String] = [], briefs = 0, refs: [Int] = [1, 99], fail: SummaryError?
     let lock = NSLock()
     init(model: String = "test") { self.model = model }
     func line(_ m: Message) async throws -> String {
@@ -12,7 +12,8 @@ private final class Notes: Summarizer, @unchecked Sendable {
     }
     func brief(_ items: [BriefItem], person: Person) async throws -> [(text: String, refs: [Int])] {
         lock.withLock { briefs += 1 }
-        XCTAssertTrue(items.allSatisfy { $0.line.hasPrefix("Line for") })
+        XCTAssertTrue(items.allSatisfy { $0.line.hasPrefix("Line for") || $0.line == SecurityMail.note })
+        lock.withLock { subjects += items.map(\.subject) }
         return [("Pay the bill by Friday.", refs), ("Made up.", [42]), ("", [1])]
     }
 }
@@ -68,6 +69,25 @@ final class SummaryTests: XCTestCase {
         again.setSummaries("test", Notes(model: "other"))
         XCTAssertTrue(again.lines.isEmpty); XCTAssertNil(again.briefs[again.manager.id])
     }
+    func testSecurityMailIsNeverSentToTheSummariser() async throws {
+        let n = Notes(), o = try await demo(n), boss = o.manager
+        let reset = Message(id: "reset", threadId: "t", from: "Shop <help@shop.example>", subject: "Reset your password", snippet: "Click the link to choose a new password.")
+        await o.receive([reset]); XCTAssertTrue(o.briefMail(boss.id).contains { $0.id == "reset" })
+        await o.summarize(boss, force: true)
+        XCTAssertFalse(n.lines.contains("reset")); XCTAssertFalse(n.subjects.contains("Reset your password"))
+        XCTAssertEqual(o.lines["reset"], SecurityMail.note)
+    }
+    func testSecurityMailPatterns() {
+        func m(_ subject: String, _ snippet: String = "") -> Message { Message(id: "x", threadId: "t", from: "a", subject: subject, snippet: snippet) }
+        for s in ["Your verification code", "Your Slack code is 123-456", "Sign-in link for Notion", "Password reset requested",
+                  "Reset your password", "Your one-time passcode", "Login code: 8812", "Your OTP for payment", "Two-factor authentication code"] {
+            XCTAssertTrue(SecurityMail.matches(m(s)), s)
+        }
+        XCTAssertTrue(SecurityMail.matches(m("Action needed", "Enter this security code to continue: 5521")))
+        for s in ["New sign-in detected", "Hotpot night on Friday", "Your order has shipped", "Code review for PR 12", "Invoice for October"] {
+            XCTAssertFalse(SecurityMail.matches(m(s)), s)
+        }
+    }
     func testFailureIsShownAndNothingSaved() async throws {
         let n = Notes(); n.fail = .busy
         let o = try await demo(n); await o.summarize(o.manager)
@@ -95,8 +115,8 @@ final class SummaryTests: XCTestCase {
         let (r, b) = API.seen[0]
         XCTAssertEqual(r.url?.absoluteString, "https://api.anthropic.com/v1/messages")
         XCTAssertEqual(r.value(forHTTPHeaderField: "x-api-key"), "k"); XCTAssertEqual(r.value(forHTTPHeaderField: "anthropic-version"), "2026-10-21")
-        XCTAssertEqual(r.value(forHTTPHeaderField: "anthropic-beta"), "server-side-fallback-2026-07-01")
-        XCTAssertEqual(b?["model"] as? String, "claude-opus-5-5"); XCTAssertEqual(b?["fallbacks"] as? String, "default")
+        XCTAssertNil(r.value(forHTTPHeaderField: "anthropic-beta"))
+        XCTAssertEqual(b?["model"] as? String, "claude-haiku-5-5"); XCTAssertNil(b?["fallbacks"])
         let oc = b?["output_config"] as? [String: Any]; XCTAssertEqual(oc?["effort"] as? String, "low")
         XCTAssertEqual((oc?["format"] as? [String: Any])?["type"] as? String, "json_schema")
         XCTAssertNil(b?["thinking"]); XCTAssertNil(b?["temperature"])

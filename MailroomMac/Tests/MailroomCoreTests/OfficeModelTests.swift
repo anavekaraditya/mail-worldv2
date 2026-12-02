@@ -11,6 +11,15 @@ private final class Hooked: Sorter, @unchecked Sendable {
     }
 }
 
+/// Remembers every email it was asked about, like a sorter that sends mail away.
+private final class Counting: Sorter, @unchecked Sendable {
+    let label = "x"; let lock = NSLock(); var asked: [String] = []
+    func judge(_ m: Message, people: [Person]) async throws -> Judgment {
+        lock.withLock { asked.append(m.id) }
+        return Judgment(probabilities: [:], choice: people.last!.id, confidence: 1, fitsAny: 1, needsReply: 0, urgency: 0, model: "t")
+    }
+}
+
 @MainActor
 final class OfficeModelTests: XCTestCase {
     private func demo() async throws -> OfficeModel { let o = try OfficeModel(store: Store()); await o.seedDemo(); return o }
@@ -103,6 +112,15 @@ final class OfficeModelTests: XCTestCase {
         let o = try OfficeModel(store: Store(), sorter: Flaky())
         await o.receive([DemoMail.message(0)])
         XCTAssertEqual(o.unsorted.count, 1); XCTAssertNil(o.problem)
+    }
+    func testSecurityMailIsNeverSentToTheSorter() async throws {
+        let c = Counting(), o = try OfficeModel(store: Store(), sorter: c); await o.seedDemo()
+        let code = Message(id: "code", threadId: "t", from: "Bank <no-reply@bank.example>", subject: "Your verification code", snippet: "Use 482913 to sign in.")
+        await o.receive([code, Message(id: "lunch", threadId: "u", from: "Ann", subject: "Lunch on Friday?", snippet: "Are you free?")])
+        XCTAssertFalse(c.asked.contains("code")); XCTAssertTrue(c.asked.contains("lunch"))
+        XCTAssertTrue(o.unsorted.contains { $0.id == "code" }, "it waits with the manager")
+        _ = await o.trial(o.workers[0], limit: 50); XCTAssertEqual(c.asked.filter { $0 == "code" }.count, 0)
+        await o.resortUnsorted(all: true); XCTAssertFalse(c.asked.contains("code"))
     }
     func testResetDemo() async throws {
         let o = try await demo(); o.remove(o.workers[0]); await o.resetDemo()

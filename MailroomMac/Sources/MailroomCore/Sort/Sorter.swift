@@ -3,12 +3,17 @@ import Foundation
 public protocol Sorter: Sendable {
     /// Shown in the interface, so nobody mistakes demo matching for Jev.
     var label: String { get }
+    /// False only when mail never leaves the Mac. Security mail is held back from any sorter that sends it.
+    var sendsMail: Bool { get }
     func judge(_ message: Message, people: [Person]) async throws -> Judgment
 }
+
+public extension Sorter { var sendsMail: Bool { true } }
 
 /// Keyword matching for demo mode only. It is not a preview of Jev's accuracy.
 public struct DemoSorter: Sorter {
     public let label = "Demo keyword match"
+    public let sendsMail = false
     public init() {}
 
     private static let stop: Set<String> = ["anything", "about", "from", "that", "this", "with", "need", "needs", "mail", "email", "emails", "something", "updates", "product", "confirmations"]

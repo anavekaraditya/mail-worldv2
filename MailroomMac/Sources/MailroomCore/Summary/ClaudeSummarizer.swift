@@ -2,9 +2,11 @@ import Foundation
 
 /// Summaries from Claude through Anthropic's Messages API. Never logs the key, mail or responses.
 public struct ClaudeSummarizer: Summarizer {
-    public static let modelID = "claude-opus-5-5"
+    /// Haiku: a one-line summary or a short brief does not need a larger model.
+    public static let modelID = "claude-haiku-5-5"
     /// Published price per million tokens, for the estimate in Settings.
-    public static let price = (input: 4.0, output: 20.0)
+    /// Haiku's rate for prompts up to 100,000 tokens, which every summary request stays under.
+    public static let price = (input: 0.10, output: 0.50)
     public let label = "Claude"
     public var model: String { Self.modelID }
     public let parallel = 4
@@ -55,10 +57,8 @@ public struct ClaudeSummarizer: Summarizer {
         var r = URLRequest(url: Self.url); r.httpMethod = "POST"
         headers(&r)
         r.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        // If a safety check declines, the API retries on a fallback model it chooses by category.
-        r.setValue("server-side-fallback-2026-07-01", forHTTPHeaderField: "anthropic-beta")
         let body: [String: Any] = [
-            "model": Self.modelID, "max_tokens": 4000, "system": system, "fallbacks": "default",
+            "model": Self.modelID, "max_tokens": 4000, "system": system,
             "output_config": ["effort": "low", "format": ["type": "json_schema", "schema": schema]],
             "messages": [["role": "user", "content": text]]
         ]

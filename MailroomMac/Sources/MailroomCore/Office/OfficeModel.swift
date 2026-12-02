@@ -272,13 +272,16 @@ public final class OfficeModel: ObservableObject {
     /// Up to four at a time. Returns the ids that were not sorted.
     private func sort(_ messages: [Message]) async -> Set<String> {
         let sorter = self.sorter, roster = people, call = !workers.isEmpty
+        // Security mail is placed with the manager without asking a sorter that would send it away.
+        let hold = { (m: Message) in sorter.sendsMail && SecurityMail.matches(m) }
         var left = messages[...], done: Set<String> = []
         await withTaskGroup(of: (Message, Result<Judgment?, Error>).self) { @MainActor group in
             var running = 0
             while true {
                 while running < 4, !erasing, sortIssue?.stops != true, let m = left.popFirst() {
                     running += 1
-                    group.addTask { do { return (m, .success(call ? try await sorter.judge(m, people: roster) : nil)) } catch { return (m, .failure(error)) } }
+                    let ask = call && !hold(m)
+                    group.addTask { do { return (m, .success(ask ? try await sorter.judge(m, people: roster) : nil)) } catch { return (m, .failure(error)) } }
                 }
                 guard let (m, result) = await group.next() else { break }
                 running -= 1
@@ -394,7 +397,10 @@ public final class OfficeModel: ObservableObject {
         let mailHere = briefMail(p.id), basis = Self.basis(mailHere)
         if mailHere.isEmpty || (!force && briefs[p.id]?.basis == basis) { return }
         summaryIssue[p.id] = nil
-        let todo = mailHere.filter { lines[$0.id] == nil }
+        // Security mail is never sent to a summariser that would send it away. Its note stands in for a summary.
+        let held = Set(s.sendsMail ? mailHere.filter { SecurityMail.matches($0.message) }.map(\.id) : [])
+        for id in held where lines[id] != SecurityMail.note { lines[id] = SecurityMail.note; try? store.setSummary(id, SecurityMail.note, model: s.model) }
+        let todo = mailHere.filter { lines[$0.id] == nil && !held.contains($0.id) }
         reading[p.id] = (0, todo.count)
         defer { reading[p.id] = nil }
         do {
@@ -411,7 +417,8 @@ public final class OfficeModel: ObservableObject {
             }
             let items = mailHere.map { l in
                 BriefItem(from: l.message.from.split(separator: "<").first.map { $0.trimmingCharacters(in: .whitespaces) } ?? l.message.from,
-                          subject: l.message.subject, line: lines[l.id] ?? l.message.snippet, date: l.message.date,
+                          subject: held.contains(l.id) ? "Security email" : l.message.subject,
+                          line: held.contains(l.id) ? SecurityMail.note : lines[l.id] ?? l.message.snippet, date: l.message.date,
                           needsReply: (l.assignment.judgment?.needsReply ?? 0) >= 0.6, urgent: (l.assignment.judgment?.urgency ?? 0) >= 2.5)
             }
             let raw = try await s.brief(items, person: p)
@@ -460,8 +467,8 @@ public final class OfficeModel: ObservableObject {
     /// Shows where recent mail would go with this draft in the office. Saves nothing.
     public func trial(_ draft: Person, limit: Int = 8) async -> Result<[Trial], JevError> {
         let office = people.filter { $0.id != draft.id } + [draft]
-        let recent = letters.filter { !$0.message.done }.prefix(limit).map(\.message)
         let sorter = self.sorter
+        let recent = letters.filter { !$0.message.done && !(sorter.sendsMail && SecurityMail.matches($0.message)) }.prefix(limit).map(\.message)
         var out: [Trial] = []
         do {
             for m in recent {
