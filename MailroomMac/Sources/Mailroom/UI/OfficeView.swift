@@ -88,6 +88,7 @@ struct OfficeView: View {
     @State private var draft: Draft?
     @State private var showPeople = false
     @State private var showSettings = false
+    @AppStorage("welcomed") private var welcomed = false
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
@@ -101,6 +102,9 @@ struct OfficeView: View {
                 } else { Spacer(minLength: 0) }
             }.padding(14)
             VStack(alignment: .leading, spacing: 10) {
+                if !welcomed && model.isDemo && model.selected == nil {
+                    WelcomeCard(model: model, add: { draft = Draft(person: nil) }) { welcomed = true }.transition(.opacity)
+                }
                 if let g = app?.gmail, !model.isDemo {
                     GmailBar(gmail: g, app: app) { showSettings = true }
                     if model.held > 0 { BacklogBar(model: model, gmail: g) { showSettings = true } }

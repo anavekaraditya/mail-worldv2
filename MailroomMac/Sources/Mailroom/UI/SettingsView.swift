@@ -16,7 +16,7 @@ struct SettingsView: View {
         VStack(spacing: 0) {
             HStack { Text("Settings").font(.title(18)); Spacer() }.padding(24)
             ScrollView {
-                VStack(alignment: .leading, spacing: 28) { if let app { GmailSettings(app: app) }; jev; SummarySettings(model: model, app: app); if model.usesJev || model.sortIssue?.badKey == true { certainty; usage } }
+                VStack(alignment: .leading, spacing: 28) { if let app { GmailSettings(app: app) }; mac; jev; SummarySettings(model: model, app: app); if model.usesJev || model.sortIssue?.badKey == true { certainty; usage } }
                     .padding(.horizontal, 24).padding(.bottom, 24).frame(maxWidth: .infinity, alignment: .leading)
             }
             HStack { Spacer(); Button("Done") { key = ""; dismiss() }.buttonStyle(PaperButton(prominent: true)).keyboardShortcut(.cancelAction) }
@@ -31,6 +31,15 @@ struct SettingsView: View {
     }
 
     private func small(_ s: String) -> some View { Text(s).font(.system(size: 13)).foregroundStyle(Color.soft).fixedSize(horizontal: false, vertical: true) }
+
+    @AppStorage("menuBar") private var menuBar = true
+    private var mac: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("On your Mac").font(.title(15))
+            Toggle("Show new mail in the menu bar", isOn: $menuBar).toggleStyle(.switch).font(.system(size: 13))
+            small("The Dock icon shows how many emails are new. When Mailroom is in the background, new Gmail sends one notification per person.")
+        }
+    }
 
     @ViewBuilder private var jev: some View {
         VStack(alignment: .leading, spacing: 12) {

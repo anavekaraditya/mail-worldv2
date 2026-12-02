@@ -62,6 +62,7 @@ enum SelfTest {
         let realPath = path + "-real"
         guard let real = try? OfficeModel(store: Store(path: realPath), isDemo: false, secrets: sharedKeys, makeClient: FakeJev.client) else { print("FAIL open"); return false }
         let app = AppSession(demo: m, gmail: GmailSync(model: real, secrets: sharedKeys, session: FakeGoogle.session)); app.openURL = FakeGoogle.approve; app.builtIn = FakeGoogle.client
+        UserDefaults.standard.set(true, forKey: "welcomed")  // The welcome card would cover desks the test clicks.
         let w = TestWindow(contentRect: CGRect(x: 80, y: 80, width: 1280, height: 800), styleMask: [.titled], backing: .buffered, defer: false)
         w.contentView = NSHostingView(rootView: RootView(app: app, splash: false))
         w.orderFrontRegardless(); await wait(2)
@@ -94,6 +95,21 @@ enum SelfTest {
         }
         await wait(0.8); w.makeFirstResponder(view); await key(w, "\u{1b}", 53); await wait()
         check("escape closes drawer", m.selected == nil)
+
+        // Dock badge and the Go menu's email commands, which reach the open drawer.
+        let total = m.desks.reduce(0) { $0 + $1.unseen }
+        check("Dock badge counts new mail", NSApp.dockTile.badgeLabel == (total > 0 ? "\(total)" : nil))
+        m.selected = m.manager.id; await wait(0.8)
+        let maras = m.mail(for: m.manager.id).filter { !$0.message.done }
+        MacBridge.shared.commands.send(.nextMail); await wait()
+        check("next email opens the first one and reads it", m.letters.first { $0.id == maras.first?.id }?.message.seen == true)
+        MacBridge.shared.commands.send(.nextMail); await wait()
+        check("next email moves down the list", maras.count < 2 || m.letters.first { $0.id == maras[1].id }?.message.seen == true)
+        MacBridge.shared.commands.send(.markDone); await wait()
+        check("mark done finishes the open email", maras.count < 2 || m.letters.first { $0.id == maras[1].id }?.message.done == true)
+        m.setDone(m.letters.filter { $0.id == maras[1].id }, false); await wait()
+        check("Dock badge follows reading", NSApp.dockTile.badgeLabel == { let n = m.desks.reduce(0) { $0 + $1.unseen }; return n > 0 ? "\(n)" : nil }())
+        m.selected = nil; await wait(0.7)
 
         // Brightness must mean new mail, wherever the desk is. Mara's desk is in the doorway light.
         func rule() -> Bool { m.desks.allSatisfy { d in scene.lighting(d.person.id).map { $0.spot == (d.unseen > 0) && ($0.dim == 0) == (d.unseen > 0) } ?? false } }

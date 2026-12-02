@@ -12,6 +12,7 @@ struct MailDrawer: View {
     @State private var query = ""
     @State private var picking = false
     @State private var picked: Set<String> = []
+    @FocusState private var searching: Bool
 
     enum Filter: String, CaseIterable { case all = "All", new = "New", reply = "Needs reply", urgent = "Urgent" }
     private func keep(_ l: Letter) -> Bool { keep(l, filter) }
@@ -46,12 +47,36 @@ struct MailDrawer: View {
             }
             if mail.isEmpty { empty("Nothing here yet", person.isManager ? "Mail with no clear desk lands here." : "New \(person.category.lowercased()) mail will arrive at this desk.") }
             else if open.isEmpty && done.isEmpty { empty("Nothing matches", "Try another filter or search.") }
-            else if scrolls { ScrollView { list(open, done) } } else { list(open, done); Spacer(minLength: 0) }
+            else if scrolls {
+                ScrollViewReader { reader in
+                    ScrollView { list(open, done) }
+                        .onChange(of: opened) { if let id = opened { withAnimation(.easeOut(duration: 0.15)) { reader.scrollTo(id) } } }
+                }
+            } else { list(open, done); Spacer(minLength: 0) }
             if picking { bulk(open) }
         }
         .frame(width: 400).frame(maxHeight: .infinity)
         .clipShape(RoundedRectangle(cornerRadius: 14)).inked(14).foregroundStyle(Color.paper)
         .accessibilityElement(children: .contain).accessibilityLabel("\(person.name)'s mail")
+        .onReceive(MacBridge.shared.commands) { run($0, open) }
+    }
+
+    /// Keyboard commands from the Go menu, acting on the emails as they are listed.
+    private func run(_ c: DrawerCommand, _ shown: [Letter]) {
+        if c == .search { searching = true; return }
+        guard !picking, !shown.isEmpty else { return }
+        let i = shown.firstIndex { $0.id == opened }
+        func go(_ l: Letter) { opened = l.id; if !l.message.seen { model.markSeen([l.id]) } }
+        switch c {
+        case .nextMail: go(shown[i.map { min($0 + 1, shown.count - 1) } ?? 0])
+        case .previousMail: go(shown[i.map { max($0 - 1, 0) } ?? 0])
+        case .markDone:
+            guard let i else { return }
+            let next = shown.indices.contains(i + 1) ? shown[i + 1] : i > 0 ? shown[i - 1] : nil
+            model.setDone(shown[i], true)
+            if let next { go(next) } else { opened = nil }
+        case .search: break
+        }
     }
 
     private func header(_ open: [Letter]) -> some View {
@@ -86,7 +111,7 @@ struct MailDrawer: View {
             HStack(spacing: 8) {
             HStack(spacing: 8) {
                 Image(systemName: "magnifyingglass").foregroundStyle(Color.soft).accessibilityHidden(true)
-                TextField("Search", text: $query, prompt: Text("Search \(person.name)'s mail").foregroundStyle(Color.soft.opacity(0.8))).textFieldStyle(.plain).font(.system(size: 13))
+                TextField("Search", text: $query, prompt: Text("Search \(person.name)'s mail").foregroundStyle(Color.soft.opacity(0.8))).textFieldStyle(.plain).font(.system(size: 13)).focused($searching)
                 if !query.isEmpty { Button { query = "" } label: { Image(systemName: "xmark.circle.fill") }.buttonStyle(.plain).foregroundStyle(Color.soft).accessibilityLabel("Clear search") }
             }.padding(.horizontal, 10).frame(height: 32).well(8)
                 Button(picking ? "Cancel" : "Select") { picking.toggle(); picked = []; opened = nil }.buttonStyle(PaperButton(prominent: picking))
@@ -199,7 +224,7 @@ struct MailDrawer: View {
             }.buttonStyle(.plain).accessibilityHint(picking ? "Select" : isOpen ? "Collapse" : "Open").accessibilityAddTraits(picking && picked.contains(l.id) ? .isSelected : []).accessibilityValue(fresh ? "Unread" : "Read")
             if isOpen && !picking { detail(l) } else if !picking, let s = model.suggestion(l) { suggest(l, s).padding(.leading, 34).padding(.bottom, 12) }
             Rectangle().fill(Color.ink.opacity(0.6)).frame(height: 1.5).padding(.leading, 34)
-        }.background(isOpen ? Color.well : .clear)
+        }.background(isOpen ? Color.well : .clear).id(l.id)
     }
 
     private func sender(_ l: Letter) -> String {

@@ -24,6 +24,7 @@ enum Launcher {
 
 struct MailroomApp: App {
     @State private var session = Result { try AppSession.open() }
+    @AppStorage("menuBar") private var menuBar = true
     init() { NSApplication.shared.setActivationPolicy(.regular); NSApplication.shared.activate() }
     var body: some Scene {
         Window("Mailroom", id: "main") {
@@ -35,18 +36,28 @@ struct MailroomApp: App {
             }
         }
         .defaultSize(width: 1280, height: 800)
-        .commands { CommandMenu("Office") { if case .success(let s) = session { OfficeMenu(app: s) } } }
+        .commands {
+            CommandMenu("Office") { if case .success(let s) = session { OfficeMenu(app: s) } }
+            CommandMenu("Go") { if case .success(let s) = session { GoMenu(app: s) } }
+            // The standard Find menu claims ⌘F, ⌘E and ⌘J. Mailroom has no documents to find in, so those keys go to the office.
+            CommandGroup(replacing: .textEditing) { if case .success(let s) = session { SearchCommand(app: s) } }
+        }
+        MenuBarExtra(isInserted: Binding(get: { menuBar && (try? session.get()) != nil }, set: { menuBar = $0 })) {
+            if case .success(let s) = session { MenuBarMenu(app: s) }
+        } label: { MenuBarLabel() }
     }
 }
 
 struct RootView: View {
     @ObservedObject var app: AppSession
     @State var splash = true
+    @Environment(\.openWindow) private var openWindow
     var body: some View {
         ZStack {
             OfficeView(model: app.office, app: app).id(ObjectIdentifier(app.office))
             if splash { Splash { splash = false }.transition(.identity) }
         }
+        .onAppear { MacBridge.shared.attach(app); MacBridge.shared.openMain = { openWindow(id: "main") } }
     }
 }
 

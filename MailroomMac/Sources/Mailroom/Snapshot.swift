@@ -32,6 +32,7 @@ enum Snapshot {
             room("spotlight.png", CGSize(width: 1280, height: 800), quiet)
             let fin = m.workers.first { $0.name == "Fin" }!
             await panel("bar.png", CGSize(width: 960, height: 90), TopBar(model: m, add: {}, showPeople: .constant(false)).padding(14))
+            await panel("welcome.png", CGSize(width: 460, height: 240), WelcomeCard(model: m, add: {}, close: {}).padding(20))
             await panel("people-list.png", CGSize(width: 320, height: 380), PeopleList(model: m, add: {}, close: {}))
             let d = CGSize(width: 440, height: 720)
             await panel("drawer-fin.png", d, MailDrawer(model: m, person: fin, opened: m.mail(for: fin.id).first?.id, scrolls: false) { _ in }.padding(14))
