@@ -258,10 +258,12 @@ final class OfficeScene: SKScene {
             .run { [weak group] in
                 guard let group else { return }
                 let l = SKLabelNode(attributedText: NSAttributedString(string: "z", attributes: [
-                    .font: NSFont.systemFont(ofSize: size, weight: .heavy), .foregroundColor: NSColor(cgColor: cg(Palette.paper, 0.85))!]))
+                    .font: NSFont.systemFont(ofSize: size, weight: .black), .foregroundColor: NSColor(cgColor: cg(Palette.paper))!,
+                    .strokeColor: NSColor(cgColor: cg(Palette.ink))!, .strokeWidth: -4]))
                 l.position = head; l.zPosition = z; l.alpha = 0; l.setScale(0.5)
                 group.addChild(l)
-                let rise = SKAction.moveBy(x: 16, y: 44, duration: 2.6); rise.timingMode = .easeOut
+                // Drifts out to the right so it clears the name tag above the head.
+                let rise = SKAction.moveBy(x: 40, y: 34, duration: 2.6); rise.timingMode = .easeOut
                 let sway = SKAction.sequence([.rotate(toAngle: 0.25, duration: 1.3), .rotate(toAngle: -0.15, duration: 1.3)])
                 l.run(.sequence([
                     .group([rise, sway, .scale(to: 1, duration: 1.2), .sequence([.fadeIn(withDuration: 0.4), .wait(forDuration: 1.2), .fadeOut(withDuration: 1)])]),
@@ -269,7 +271,7 @@ final class OfficeScene: SKScene {
             }
         }
         group.run(.sequence([.wait(forDuration: .random(in: 0...2.5)), .repeatForever(.sequence([
-            puff(11), .wait(forDuration: 0.7), puff(14), .wait(forDuration: 0.7), puff(17), .wait(forDuration: 3, withRange: 2)]))]))
+            puff(18), .wait(forDuration: 0.7), puff(23), .wait(forDuration: 0.7), puff(29), .wait(forDuration: 3, withRange: 2)]))]))
     }
 
     /// Wisps rising from a hot mug.
@@ -282,10 +284,10 @@ final class OfficeScene: SKScene {
         let rise = SKAction.run { [weak group] in
             guard let group else { return }
             let s = SKSpriteNode(texture: wisp, size: CGSize(width: 16, height: 30)); s.anchorPoint = CGPoint(x: 0.5, y: 0.07)
-            s.position = CGPoint(x: mug.x + .random(in: -3...3), y: mug.y + 14); s.zPosition = z; s.alpha = 0; s.setScale(0.5)
+            s.position = CGPoint(x: mug.x + .random(in: -3...3), y: mug.y + 14); s.zPosition = z; s.alpha = 0; s.setScale(0.7)
             group.addChild(s)
-            s.run(.sequence([.group([.moveBy(x: .random(in: -4...4), y: 18, duration: 1.8), .scaleX(to: 0.8, y: 1, duration: 1.8),
-                                     .sequence([.fadeAlpha(to: 0.45, duration: 0.5), .fadeOut(withDuration: 1.3)])]), .removeFromParent()]))
+            s.run(.sequence([.group([.moveBy(x: .random(in: -4...4), y: 18, duration: 1.8), .scaleX(to: 1.1, y: 1.3, duration: 1.8),
+                                     .sequence([.fadeAlpha(to: 0.8, duration: 0.5), .fadeOut(withDuration: 1.3)])]), .removeFromParent()]))
         }
         group.run(.sequence([.wait(forDuration: .random(in: 0...1)), .repeatForever(.sequence([rise, .wait(forDuration: 0.9, withRange: 0.6)]))]))
     }
@@ -337,7 +339,7 @@ final class OfficeScene: SKScene {
             let inhale = SKAction.scaleY(to: 1.025, duration: 1.7), exhale = SKAction.scaleY(to: 1, duration: 2.1)
             inhale.timingMode = .easeInEaseOut; exhale.timingMode = .easeInEaseOut
             person.run(.sequence([.wait(forDuration: .random(in: 0...1.5)), .repeatForever(.sequence([inhale, exhale]))]))
-            snooze(from: CGPoint(x: seat.x + 8, y: seat.y + 108), in: group, z: seatZ + 5)
+            snooze(from: CGPoint(x: seat.x + 30, y: seat.y + 112), in: group, z: seatZ + 5)
         }
         if state.open > 0 { put(ArtKit.papers(state.open), Iso.p(1.42, 0.48, 64), deskZ + 3) }
         let mug = Iso.p(1.80, 0.22, 64)
