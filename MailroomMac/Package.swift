@@ -4,18 +4,13 @@ import PackageDescription
 let package = Package(
     name: "MailroomMac",
     platforms: [.macOS(.v14)],
-    products: [.executable(name: "MailroomMac", targets: ["MailroomMac"])],
+    products: [
+        .executable(name: "Mailroom", targets: ["Mailroom"])
+    ],
     targets: [
-        .executableTarget(
-            name: "MailroomMac",
-            path: "Sources/MailroomMac",
-            exclude: [
-                "Resources/characters-normalized/manifest.json",
-                "Resources/slices/room-kit/manifest.json",
-                "Resources/slices/furniture-kit/manifest.json",
-                "Resources/slices/mail-states/manifest.json"
-            ],
-            resources: [.process("Resources")]
-        )
+        .target(name: "MailroomCore", linkerSettings: [.linkedLibrary("sqlite3")]),
+        // Fonts are copied into the app by package-mailroom.sh and registered at launch, not compiled.
+        .executableTarget(name: "Mailroom", dependencies: ["MailroomCore"], exclude: ["Fonts"]),
+        .testTarget(name: "MailroomCoreTests", dependencies: ["MailroomCore"])
     ]
 )

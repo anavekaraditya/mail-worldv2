@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+.build/
+*.app/
+*.dSYM/
+# Credentials never belong in the repo
+client_secret*.json
+.env*
+google-client.json
+dist/
+
+# Generated launch videos and local tool settings
+brag-output/
+.claude/settings.local.json
